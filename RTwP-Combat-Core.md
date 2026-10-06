@@ -1,61 +1,137 @@
-[[Home]] > [[Core Pillars]] > [[RTwP Combat Core]]
+[[Home]] > [[RTwP Combat Core]]
 
 # RTwP Combat Core
 
-This page defines the real-time-with-pause simulation layer. All combat interactions—player, ally, enemy, environmental—are governed by these rules. This system must be fully functional before [[Classless Characters]], [[AI Directives]], or [[Equipment & Build Synergy]] can be meaningfully prototyped.
+This page defines the real-time-with-pause simulation layer. All combat interactions—player, ally, enemy, environmental—are governed by these rules. This system must be stable before [[Classless Characters]], [[AI Directives]], [[Equipment & Build Synergy]], and [[Enemy Design & Threat]] can be meaningfully built.
 
-## Global Cooldown (GCD)
-The GCD prevents ability spam while enabling fluid combos. It is a *soft* cooldown applied per-unit after most actions.
--   **Base Duration:** 1.2 seconds (tunable via `combat_globals.gd` Resource).
--   **Exceptions:** Dodges, interrupts, and movement do not trigger GCD. Some abilities may have “No GCD” tag.
--   **Visual Feedback:** Subtle radial sweep on unit portrait + controller haptic pulse on activation.
--   **Data Structure:** `GCDController` node attached to every combatant. Exposes `time_remaining`, `is_active`, and `override()` for pause commands.
+## Global Cooldown
 
-## Telegraphs & Positioning
+The GCD prevents ability spam while enabling fluid combos. It is a soft cooldown applied per-unit after most actions.
+
+-   **Base Duration:** 1.2 seconds, tunable.
+-   **Exceptions:** Movement, dodges, interrupts, and abilities tagged `No GCD` do not trigger the GCD.
+-   **Visibility:** The UI must clearly show remaining GCD for the selected unit and party frames where useful.
+-   **Pause Interaction:** Pause commands do not bypass the GCD. If a commanded action is legally usable outside the GCD, it may execute immediately. Otherwise, it waits until the unit can legally perform it.
+
+## Telegraphs & Readability
+
 All significant enemy actions and player abilities must communicate intent clearly. Readability trumps realism.
--   **AoE Indicators:** High-contrast shapes (circle, cone, rect) with color-coded threat levels (yellow = warning, red = imminent). Must render above terrain occlusion.
--   **Cast Bars:** Visible for all channeled/charged abilities. Interruptible window marked distinctly.
--   **Positional Bonuses:** Flanking (+15% damage), rear (+25%), elevated (+10%). Calculated via dot-product + height delta. No hidden modifiers.
--   **Line of Sight:** Required for ranged attacks/spells. Blocked by geometry, not allies. Visual raycast debug toggle available in-editor.
+
+-   **AoE Indicators:** High-contrast shapes such as circles, cones, and rectangles.
+-   **Threat Colors:** Warning states and imminent states should be visually distinct.
+-   **Occlusion:** Important telegraphs should render clearly even when partially behind terrain.
+-   **Audio Support:** Telegraphs should include audio cues where helpful.
+-   **No Hidden Mechanics:** If an action can be reacted to, the player must be given a readable indication of it.
+
+## Cast Bars & Casting States
+
+Cast bars are part of the core combat simulation because they define timing, interrupts, and action locks.
+
+-   **Visible Cast Times:** Major spells, heals, channels, and other timed abilities display cast bars.
+-   **Full Cast Interruptibility:** A cast is interruptible for its full duration unless the cast or caster has an explicit uninterruptible property.
+-   **No Nested Timing Windows:** Interrupts are not based on a hidden sub-window inside the cast bar.
+-   **Cast Locks:** While casting, a unit may be prevented from taking other actions unless an ability specifically allows it.
+-   **Failure Feedback:** Failed casts must clearly state why they failed: interrupted, out of range, insufficient resource, on cooldown, disabled by status, etc.
+
+## Positioning & Facing
+
+Positioning matters, but it should not become a universal global damage tax.
+
+-   **Melee vs Ranged:** Range matters for attacks, spells, and abilities.
+-   **Line of Sight:** Ranged attacks and spells require line of sight unless an ability says otherwise.
+-   **Facing Queries:** The combat system provides facing and position queries for skills that care about them.
+-   **No Global Positional Bonuses:** There are no automatic global flanking, rear, or height bonuses.
+-   **Skill-Granted Positional Effects:** Positional bonuses exist only when granted by skills, passives, equipment, or status effects.
+-   **Height Bonus Deferred:** Height-based modifiers are not part of the core MVP and may be revisited later.
+
+Example future behavior:
+
+> A skill may say, “Deal bonus damage when attacking from behind.”  
+> That is a skill-specific positional rule, not a global combat rule.
+
+## Defensive Rolls
+
+Dodge, parry, and block are defensive probability rolls, not resource costs.
+
+-   **Percentage-Based:** Unless an ability explicitly guarantees or disables them, dodge, parry, and block resolve by percentage chance.
+-   **No Default Stamina Cost:** Dodge, parry, and block do not consume Stamina unless an ability specifically says so.
+-   **Dodge as Baseline Avoidance:** For MVP, Dodge is the primary avoidance stat used against default hit chance.
+-   **Parry/Block Details Later:** The exact outcomes of parry and block—avoidance, damage reduction, stagger, counterattack, etc.—will be defined during ability and defensive system design.
 
 ## Pause Commands
-Pause is a *tactical tool*, not a crutch. Commands issued during pause override active [[AI Directives]] temporarily.
--   **Command Types:** Move To, Attack Target, Cast Ability, Use Item, Hold Position, Revive Ally.
--   **Override Duration:** Until command completes or is manually cancelled. AI resumes Directive evaluation afterward.
--   **Queue Limit:** Max 3 queued commands per unit to prevent macro abuse.
--   **Input:** Radial menu (gamepad) / hotkeys (KB/M). Must be accessible within 0.3s of pause trigger.
+
+Pause is a tactical tool for issuing immediate corrections. It is not a free-cast cheat and it does not bypass core combat legality.
+
+When the game is paused, a Command Menu opens automatically. The same pause button cancels or backs out of the menu.
+
+### Command Flow
+
+1.  Pause the game.
+2.  Command Menu appears.
+3.  Select a party member from a simple scroll list.
+4.  Select a command from a simple scroll list.
+5.  Choose target, point, item, or ability if required.
+6.  Queue the command.
+7.  Continue issuing commands or unpause.
+
+### Available Commands
+
+-   **Move To:** Move to a point, ally, or enemy position.
+-   **Attack Target:** Attack the selected target. This covers immediate focus needs during pause.
+-   **Cast Ability:** Use a specific ability on self, target, or point as appropriate.
+-   **Use Item:** Use a consumable or usable item.
+-   **Hold Position:** Do not move. Other behavior may continue according to Directives unless further ordered.
+-   **Retreat:** Move a tunable long distance away from enemies using valid navigation.
+-   **Stop / Cancel Order:** Clear queued pause commands and return the unit to normal [[AI Directives|Directive]] behavior.
+
+### Command Rules
+
+-   Pause commands temporarily override [[AI Directives]].
+-   Commands still obey GCD, cast locks, resources, range, status locks, cooldowns, and ability availability.
+-   Each unit can queue a maximum of **3 pause commands** for now.
+-   A queue limit of **1 per unit** should be prototyped later to compare feel.
+-   After queued commands complete or expire, the unit returns to normal Directive behavior.
+-   Focus-like targeting during pause is handled by **Attack Target**.
+-   Persistent focus logic belongs in [[AI Directives]].
+-   Mark-type effects, such as a status that increases damage against a marked target, will be defined during ability design.
 
 ## Dual Resource System
-Every unit manages two independent pools. Classless builds mix these freely.
--   **Stamina:** Physical actions, dodges, parries, heavy armor penalties. Regenerates quickly when inactive (2s delay → 15%/sec). Blocked by exhaustion debuff.
--   **Mana:** Spells, buffs, heals, rituals. Regenerates slowly (1%/sec base) or via items/skills. Not blocked by exhaustion.
--   **Resource Gates:** Abilities declare required resource type + cost. Insufficient resources = greyed-out UI + audio cue. No partial casts.
--   **Data Structure:** `ResourcePool` Resource with `type`, `max`, `regen_rate`, `regen_delay`. Attached to unit as child node.
 
-## Buffs, Debuffs & Status Effects
-Statuses are runtime state modifiers defined as data, not code. They are central to [[AI Directives]] condition checking and [[Equipment & Build Synergy]] modifiers.
--   **Unified StatusEffect Resource:** All statuses (Haste, Fear, Poison, Stun, Taunt) share one schema:
-    -   `id`: StringName
-    -   `duration`: float
-    -   `stack_type`: NONE / REFRESH / STACK / INDEPENDENT
-    -   `modifiers`: Array of StatModifier Resources
-    -   `tags`: Array[String] (e.g., "movement_lock", "interruptible", "magic")
-    -   `on_apply` / `on_remove`: Callable hooks (optional)
--   **Priority System:** Higher-priority statuses override lower ones (e.g., Stun > Slow). Priority defined in `status_priority.tres`.
--   **Directive Integration:** Conditions like `Self Has Status Tag [movement_lock]` query this system directly. Enemy and player units use identical logic.
--   **Visual Feedback:** Icon row above unit head. Tooltip shows remaining duration + source. Color-coded by category (green=buff, red=debuff, purple=control).
+The resource system is extensible. Stamina and Mana are the initial built-in resources, but the framework should allow additional resource types later if needed.
 
-## Interrupt Mechanics
-Interrupts are a core tactical interaction. Success depends on timing, not RNG.
--   **Interrupt Window:** Defined per ability in its cast bar data. Visually marked as white segment on cast bar.
--   **Interrupt Sources:** Specific abilities tagged `interrupt:true`. Not all attacks interrupt.
--   **Success Guarantee:** If input lands within window, interrupt occurs. No dodge/parry roll. Audio + VFX confirmation.
--   **Failure Feedback:** Clear “Too Early/Late” indicator if mistimed. No silent failures.
+### Stamina
 
-## Implementation Scaffolding Notes
-*(Aligned with [[Coding Principles]])*
--   All tunable values (GCD, regen rates, positional bonuses) live in `CombatGlobals` Resource. Editable in Inspector.
--   `StatusEffect` and `ResourcePool` are custom Resources. New statuses/pools created via right-click > Create New in FileSystem dock.
--   Combat state exposed via signals (`status_applied`, `resource_changed`, `gcd_started`) for UI/Directive consumption. No polling.
--   Debug overlay toggles: GCD timers, LOS rays, positional bonus zones, status stack traces. Essential for solo testing.
--   Unit-agnostic design: Player, ally, and enemy nodes inherit same `CombatantBase` class. No special-case code.
+Stamina represents physical exertion and martial endurance.
+
+-   **Baseline Maximum:** 100.
+-   **Consumed By:** Physical and martial abilities that explicitly cost Stamina.
+-   **Regeneration:** Regenerates quickly after a short delay.
+-   **Modifier Support:** Maximum Stamina and regeneration can be modified by stats, gear, skills, or status effects where those systems specify it.
+-   **Not a Defense Tax:** Stamina is not consumed by dodge, parry, or block unless an ability explicitly says so.
+
+### Mana
+
+Mana represents magical power and spellcasting reserve.
+
+-   **Consumed By:** Spells, magical buffs, magical debuffs, healing magic, and other explicitly mana-cost abilities.
+-   **Regeneration:** Regenerates more slowly than Stamina.
+-   **Modifier Support:** Maximum Mana and regeneration are derived from stats, gear, skills, and other systems where specified.
+
+Hybrid abilities that use both Stamina and Mana may exist later, but they belong in ability design rather than this core resource definition.
+
+## Hit Resolution
+
+Hit chance should be important, but it should not become the primary gate for all tactical utility.
+
+-   **Default Hit Chance:** 100%.
+-   **Avoidance:** Default hit chance is reduced by the target’s Dodge chance.
+-   **Accuracy Modifiers:** Accuracy effects may increase hit chance where defined.
+-   **Clamping:** Final hit chance is normally clamped between 0% and 100% unless a special rule says otherwise.
+
+Example:
+
+```text
+Base Hit Chance: 100%
+Target Dodge: 12%
+Accuracy Modifiers: +0%
+Final Hit Chance: 88%
