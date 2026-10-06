@@ -21,7 +21,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
 * `duration_type` (Enum: Timed, Until Removed, Until Trigger): Defines how the status ends.
     * *Timed*: Ends after a set duration expires.
     * *Until Removed*: Persists until removed by a dispel, ability, or rule.
-    * *Until Trigger*: Persists until a defined break condition is met (requires at least one Break Condition).
+    * *Until Trigger*: Persists until a defined break condition is met. *(Note: If this is selected, `Breaks` must be included in the `features` array, otherwise the status will persist indefinitely).*
     * `duration` (Float): Base duration in seconds. *(Shows if duration_type == Timed)*
 * `stack_mode` (Enum: None, Refresh, Stack, Independent): Defines how multiple applications of the same status interact.
     * *None*: New applications are ignored while the status is active.
