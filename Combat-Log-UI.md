@@ -8,139 +8,74 @@ Core combat simulation rules live in [[RTwP Combat Core]].
 
 ## Purpose
 
-The combat log exists to support:
-
--   Tactical readability.
--   AI debugging.
--   Build verification.
--   Damage/healing review.
--   Status interaction clarity.
--   Player trust in simulation rules.
-
-Because the player programs party behavior through [[AI Directives]], the log must make cause and effect explicit. If an ally acts, fails to act, interrupts, dies, or removes a status, the player should be able to inspect why.
+The combat log exists to support tactical readability, AI debugging, build verification, damage/healing review, status interaction clarity, and player trust in simulation rules. Because the player programs party behavior through [[AI Directives]], the log must make cause and effect explicit.
 
 ## Log Entry Structure
 
 Each combat log entry should include enough data to support filtering, sorting, tooltips, and explanation.
 
 Recommended entry fields:
-
 -   **Timestamp:** Combat time or real time.
 -   **Message:** Human-readable summary.
 -   **Tags:** One or more filter tags.
--   **Source Unit:** Unit that caused the event, where relevant.
--   **Target Unit:** Unit affected by the event, where relevant.
+-   **Source Unit / Target Unit:** Units involved.
 -   **Ability Reference:** Ability, item, status, or effect involved.
--   **Value:** Damage, healing, threat, resource amount, duration, or stack count where relevant.
+-   **Value:** Damage, healing, threat, resource amount, duration, or stack count.
+-   **Resolution Type:** Explicitly states if the event was a **Guaranteed Utility** (e.g., Guaranteed Interrupt, Guaranteed Heal) or a **Rolled Avoidance** (e.g., Dodged, Resisted, Parried). This prevents player confusion regarding hit chance vs. guaranteed mechanics.
 -   **Directive Reference:** Matched Directive rule, if the action came from [[AI Directives]].
 -   **Failure Reason:** Reason an action failed, if applicable.
 
-Not every entry requires every field, but the log system should support them.
-
 ## Entry Tags
 
-Every combat log entry should have one or more type tags. Tags make filtering and custom tabs easy.
+Every combat log entry should have one or more type tags to make filtering easy.
+-   `ability`, `damage`, `healing`, `resource`, `status`, `interrupt`, `revive`, `downed`, `threat`, `directive`, `command`, `movement`, `high_frequency`.
 
-Expected tag categories:
-
--   `ability`
--   `damage`
--   `healing`
--   `resource`
--   `status`
--   `interrupt`
--   `revive`
--   `downed`
--   `threat`
--   `directive`
--   `command`
--   `movement`
--   `high_frequency`
-
-Entries may have multiple tags.
-
-Example:
-
-> An interrupt ability could be tagged as both `ability` and `interrupt`.
-
-Example:
-
-> A Directive-triggered heal could be tagged as `ability`, `healing`, and `directive`.
+Entries may have multiple tags (e.g., an interrupt ability is both `ability` and `interrupt`).
 
 ## Default Visible Events
 
-The default combat log should show meaningful discrete events.
-
 Default log-worthy events include:
-
--   Ability used
--   Ability failed
--   Damage dealt
--   Healing done
+-   Ability used / Ability failed
+-   Damage dealt / Healing done
 -   Resource insufficient
--   Status applied
--   Status removed
--   Status resisted
--   Status dispelled
+-   Status applied / removed / resisted / dispelled
 -   Cast interrupted
--   Unit downed
--   Revive completed
+-   Unit downed / Revive completed
 -   Threat forced by taunt
 -   Pause command issued
 -   Directive action executed
 
-These entries should be readable without being overwhelming.
-
 ## High-Frequency Events
 
-High-frequency events may be available as optional filters, but they should be disabled by default.
-
-Examples:
-
--   GCD started
--   GCD ended
+Available as optional filters, disabled by default:
+-   GCD started/ended
 -   Resource regeneration tick
 -   Minor threat value changes
--   Periodic status tick damage where not user-relevant
+-   Periodic status tick damage (where not user-relevant)
 -   Movement path updates
 -   Repeated Directive evaluation attempts
-
-These options support debugging and specialized player preferences, but they should not clutter the default experience.
 
 ## Filtering
 
 Players should be able to filter log entries using checkboxes for each entry tag.
-
-Filtering requirements:
-
--   Simple checkbox list.
--   Controller-friendly navigation.
--   Grouped categories where useful.
--   Search field optional but desirable.
+-   Simple checkbox list, controller-friendly navigation.
+-   Grouped categories (Combat, Status, Resources, AI, Movement).
 -   Select all / deselect all options.
 -   Saveable filter presets.
 
-Example filter groups:
+## Tabs and Windows
 
+Players should be able to create multiple combat log views.
+-   Multiple tabs and multiple detachable windows.
+-   Each tab/window can have its own filter set.
+-   Windows should be movable and separatable where feasible.
+-   Players may maintain several logs at once (e.g., one for damage, one for AI directives, one for verbose debugging).
+
+## Directive Explanations
+
+When an ally acts because of [[AI Directives]], the combat log must explain why.
+
+Example success:
 ```text
-Combat:
-  ability
-  damage
-  healing
-  interrupt
-  downed
-  revive
-
-Status:
-  status
-
-Resources:
-  resource
-  high_frequency
-
-AI:
-  directive
-  command
-
-Movement:
-  movement
+Ally A interrupted Enemy B. (Guaranteed Utility)
+Directive Rule #3 matched: Enemy Casting.
