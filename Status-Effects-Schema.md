@@ -1,9 +1,3 @@
-
----
-
-# STATUS EFFECTS SCHEMA — Current Full Text
-
-```markdown
 [[Home]] > [[RTwP Combat Core]] > [[Status Effects Schema]]
 
 # Status Effects Schema
