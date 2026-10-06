@@ -79,6 +79,8 @@ Example success:
 ```text
 Ally A interrupted Enemy B. (Guaranteed Utility)
 Directive Rule #3 matched: Enemy Casting.
+
+Example failure:
 Ally C failed to cast Heal.
 Reason: Insufficient Mana.
 Directive Rule #2 matched: Ally Health < 40%.
