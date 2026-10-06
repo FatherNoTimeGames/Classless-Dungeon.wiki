@@ -28,6 +28,8 @@ All significant enemy actions and player abilities must communicate intent clear
 -   **Occlusion:** Important telegraphs should render clearly even when partially behind terrain.
 -   **Audio Support:** Telegraphs should include audio cues where helpful.
 -   **No Hidden Mechanics:** If an action can be reacted to, the player must be given a readable indication of it.
+-   **Floating Text Feedback:** When an ability fails due to a target's immunity, floating text must appear above the target in the game world (e.g., "Immune: Poison", "Immune: Stun", "Immune: Dispel", "Immune: Interrupt") to provide immediate visual confirmation alongside the combat log.
+-   **Information Gathering:** Enemy immunities are not revealed on the target frame by default. Revealing pre-emptive immunity transparency requires the use of a specific preparation/information-gathering skill (to be defined in [[Classless Characters]] or [[Equipment & Build Synergy]]). 
 
 ## Cast Bars & Casting States
 
@@ -58,6 +60,7 @@ Example future behavior:
 Dodge, parry, and block are defensive probability rolls, not resource costs.
 
 -   **Percentage-Based:** Unless an ability explicitly guarantees or disables them, dodge, parry, and block resolve by percentage chance.
+-   **Pseudo-Random Distribution (PRNG):** To prevent frustrating "bad luck" streaks (e.g., an enemy dodging three crucial attacks in a row), all avoidance and mitigation rolls use PRNG. The underlying probability shifts slightly after every success or failure to normalize the distribution over time, ensuring statistical fairness without removing the tension of RNG.
 -   **No Default Stamina Cost:** Dodge, parry, and block do not consume Stamina unless an ability specifically says so.
 -   **Dodge (Primary Avoidance):** Dodge is the primary avoidance stat used against default hit chance. It has a maximum cap, exact value TBD during balancing.
 -   **Parry (Secondary Avoidance):** Parry acts as a secondary, lower-chance mitigation source evaluated after dodge. If a parry triggers, it **fully mitigates** the incoming damage.
@@ -126,7 +129,7 @@ Stamina represents physical exertion and martial endurance.
 -   **Regeneration:** Regenerates quickly after a short delay.
 -   **Modifier Support:** Maximum Stamina and regeneration can be modified by stats, gear, skills, or status effects where those systems specify it.
 -   **Equipment Penalties:** Armor or equipment may add Stamina costs or regeneration penalties where explicitly defined by [[Equipment & Build Synergy]].
--   **Not a Defense Tax:** Stamina is not consumed by dodge, parry, or block unless an ability specifically says so.
+-   **Not a Defense Tax:** Stamina is not consumed by dodge, parry, or block unless an ability explicitly says so.
 
 ### Mana
 
