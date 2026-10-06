@@ -4,6 +4,12 @@
 
 This page defines the real-time-with-pause simulation layer. All combat interactions—player, ally, enemy, environmental—are governed by these rules. This system must be stable before [[Classless Characters]], [[AI Directives]], [[Equipment & Build Synergy]], and [[Enemy Design & Threat]] can be meaningfully built.
 
+## Subpages
+- [[Buffs List]]
+- [[Debuffs List]]
+- [[Status Effects Schema]]
+- [[Combat Log UI]]
+
 ## Global Cooldown
 
 The GCD prevents ability spam while enabling fluid combos. It is a soft cooldown applied per-unit after most actions.
@@ -29,7 +35,6 @@ Cast bars are part of the core combat simulation because they define timing, int
 
 -   **Visible Cast Times:** Major spells, heals, channels, and other timed abilities display cast bars.
 -   **Full Cast Interruptibility:** A cast is interruptible for its full duration unless the cast or caster has an explicit uninterruptible property.
--   **No Nested Timing Windows:** Interrupts are not based on a hidden sub-window inside the cast bar.
 -   **Cast Locks:** While casting, a unit may be prevented from taking other actions unless an ability specifically allows it.
 -   **Failure Feedback:** Failed casts must clearly state why they failed: interrupted, out of range, insufficient resource, on cooldown, disabled by status, etc.
 
@@ -40,14 +45,13 @@ Positioning matters, but it should not become a universal global damage tax.
 -   **Melee vs Ranged:** Range matters for attacks, spells, and abilities.
 -   **Line of Sight:** Ranged attacks and spells require line of sight unless an ability says otherwise.
 -   **Facing Queries:** The combat system provides facing and position queries for skills that care about them.
--   **No Global Positional Bonuses:** There are no automatic global flanking, rear, or height bonuses.
+-   **No Global Positional Bonuses:** There are no automatic global flanking, rear, blind spot, or height bonuses.
 -   **Skill-Granted Positional Effects:** Positional bonuses exist only when granted by skills, passives, equipment, or status effects.
 -   **Height Bonus Deferred:** Height-based modifiers are not part of the core MVP and may be revisited later.
 
 Example future behavior:
 
-> A skill may say, “Deal bonus damage when attacking from behind.”  
-> That is a skill-specific positional rule, not a global combat rule.
+> A skill may say, “Deal bonus damage when attacking from behind.” That is a skill-specific positional rule, not a global combat rule.
 
 ## Defensive Rolls
 
@@ -55,8 +59,22 @@ Dodge, parry, and block are defensive probability rolls, not resource costs.
 
 -   **Percentage-Based:** Unless an ability explicitly guarantees or disables them, dodge, parry, and block resolve by percentage chance.
 -   **No Default Stamina Cost:** Dodge, parry, and block do not consume Stamina unless an ability specifically says so.
--   **Dodge as Baseline Avoidance:** For MVP, Dodge is the primary avoidance stat used against default hit chance.
--   **Parry/Block Details Later:** The exact outcomes of parry and block—avoidance, damage reduction, stagger, counterattack, etc.—will be defined during ability and defensive system design.
+-   **Dodge (Primary Avoidance):** Dodge is the primary avoidance stat used against default hit chance. It has a maximum cap, exact value TBD during balancing.
+-   **Parry (Secondary Avoidance):** Parry acts as a secondary, lower-chance mitigation source evaluated after dodge. If a parry triggers, it **fully mitigates** the incoming damage.
+-   **Block (Partial Mitigation):** If a block triggers, it **partially mitigates** the incoming damage.
+-   **Counterplay Opportunities:** Both parry and block are open to creating counterplay opportunities, such as triggering a counter-attack, generating a resource, or applying a debuff to the attacker. Specific interactions will be defined during ability design.
+
+## Threat & Aggro
+
+Threat is the combat system’s targeting pressure layer. It is exposed to [[AI Directives]] and enemy behavior.
+
+-   **Threat Tables:** Each enemy maintains a threat table of valid hostile units.
+-   **Threat Generation:** Damage, healing, taunts, and explicit effects generate or modify threat.
+-   **Default Targeting:** By default, an enemy targets the highest valid threat unless overridden by statuses, abilities, or behavior effects.
+-   **Taunt Effects:** Taunt effects can force target, add threat, or set threat to a defined value.
+-   **Threat Reduction:** Threat reduction, threat transfer, and threat decay are possible through abilities, gear, or status effects where explicitly defined.
+-   **Inspectable Values:** Threat values must be inspectable in debug and usable by Directive conditions.
+-   **No Class Assumptions:** Threat behavior emerges from builds, abilities, gear, and Directives—not from class labels.
 
 ## Pause Commands
 
@@ -81,7 +99,7 @@ When the game is paused, a Command Menu opens automatically. The same pause butt
 -   **Cast Ability:** Use a specific ability on self, target, or point as appropriate.
 -   **Use Item:** Use a consumable or usable item.
 -   **Hold Position:** Do not move. Other behavior may continue according to Directives unless further ordered.
--   **Retreat:** Move a tunable long distance away from enemies using valid navigation.
+-   **Retreat:** Automatically move a tunable long distance away from enemies using valid navigation.
 -   **Stop / Cancel Order:** Clear queued pause commands and return the unit to normal [[AI Directives|Directive]] behavior.
 
 ### Command Rules
@@ -107,7 +125,8 @@ Stamina represents physical exertion and martial endurance.
 -   **Consumed By:** Physical and martial abilities that explicitly cost Stamina.
 -   **Regeneration:** Regenerates quickly after a short delay.
 -   **Modifier Support:** Maximum Stamina and regeneration can be modified by stats, gear, skills, or status effects where those systems specify it.
--   **Not a Defense Tax:** Stamina is not consumed by dodge, parry, or block unless an ability explicitly says so.
+-   **Equipment Penalties:** Armor or equipment may add Stamina costs or regeneration penalties where explicitly defined by [[Equipment & Build Synergy]].
+-   **Not a Defense Tax:** Stamina is not consumed by dodge, parry, or block unless an ability specifically says so.
 
 ### Mana
 
@@ -116,8 +135,15 @@ Mana represents magical power and spellcasting reserve.
 -   **Consumed By:** Spells, magical buffs, magical debuffs, healing magic, and other explicitly mana-cost abilities.
 -   **Regeneration:** Regenerates more slowly than Stamina.
 -   **Modifier Support:** Maximum Mana and regeneration are derived from stats, gear, skills, and other systems where specified.
+-   **Restoration:** Mana may be restored by items, skills, or status effects where explicitly defined.
 
 Hybrid abilities that use both Stamina and Mana may exist later, but they belong in ability design rather than this core resource definition.
+
+### Resource Checks
+
+-   Abilities declare required resource type and cost.
+-   If a unit lacks sufficient resource, the action is blocked.
+-   Resource insufficiency must be clearly communicated through UI, audio, and combat log feedback.
 
 ## Hit Resolution
 
