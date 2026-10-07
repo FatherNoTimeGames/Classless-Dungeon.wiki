@@ -6,10 +6,10 @@ This page defines the foundational rules for character identity, party managemen
 
 ## Subpages
 
-- [[Core Stats & Progression]]
-- [[Resources: Stamina & Mana]]
-- [[Skills & Proficiencies]]
-- [[Abilities & Spells]]
+- [[Core Stats & Progression]]: Defines the six core attributes, base stat generation, diminishing returns, and skill-driven stat growth.
+- [[Resources: Stamina & Mana]]: Details the dual-resource system, including the martial Stamina pool, the magical Mana pool, and hybrid resource mechanics.
+- [[Skills & Proficiencies]]: Outlines how weapon, armor, and magic proficiencies level through use and govern cross-category synergies.
+- [[Abilities & Spells]]: Explains the discovery system, ability points (mastery), mid-run leveling, and the active/passive loadout rules.
 
 ## Direct Control & The Party
 
