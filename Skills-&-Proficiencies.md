@@ -4,14 +4,15 @@
 
 This page defines the proficiency system. In **Classes Dungeon**, a "Skill" represents a character's foundational training in a specific weapon type, armor type, or magic school (e.g., *Sword, 2-Handed, Heavy Armor, Fire Magic*). 
 
-## Leveling Through Use
+## Skill Caps and Thresholds
 
-Skills level up strictly through active use in combat. 
-- Swinging a sword increases the *Sword* skill.
-- Taking hits while wearing plate mail increases the *Heavy Armor* skill.
-- Casting spells increases the associated magic school skill.
+Skills have a maximum level cap of at least **20**. The gap between skill level thresholds required to unlock new abilities widens as the skill increases, ensuring that mastering a skill tree is a long-term campaign investment.
 
-Leveling a Skill increases the baseline damage, accuracy, or efficacy of all [[Abilities & Spells]] tied to that Skill, and grants minor stat growth bonuses as defined in [[Core Stats & Progression]].
+## Leveling Through Use & Catch-Up
+
+Skills level up strictly through active use in combat. However, to prevent players from feeling "locked in" to a single weapon type when facing specific enemy immunities (e.g., Skeletons resisting Slash damage), the game provides **Catch-Up Mechanics**.
+- **Hub Training Grounds:** Players can spend resources in the Hub to rapidly train secondary weapon skills to match their character's baseline level, allowing for tactical pivots between expeditions.
+- **Gear Affixes:** Equipment may grant temporary "+X to Skill Level" bonuses, allowing a character to punch above their weight class with an unfamiliar weapon.
 
 ## Weapon Types vs. Use Case
 
