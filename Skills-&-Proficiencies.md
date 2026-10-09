@@ -4,6 +4,10 @@
 
 This page defines the proficiency system. In **Classes Dungeon**, a "Skill" represents a character's foundational training in a specific weapon type, armor type, or magic school (e.g., *Sword, 2-Handed, Heavy Armor, Fire Magic*). 
 
+# Subpages
+
+- [[Skill List]]
+
 ## Skill Caps and Thresholds
 
 Skills have a maximum level cap of at least **20**. The gap between skill level thresholds required to unlock new abilities widens as the skill increases, ensuring that mastering a skill tree is a long-term campaign investment.
