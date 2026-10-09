@@ -2,7 +2,9 @@
 
 # Skill List
 
-This page catalogs all trainable Skills in **Classes Dungeon**. A "Skill" represents a character's foundational training in a specific weapon type, support stance, armor type, magic school, or utility discipline. Skills level up through active use in combat (or field use), grant specific combat benefits, and provide permanent `accumulated_skill_bonus` growth to linked stats via a 70/30 primary/secondary split (see [[Stat Math & Derived Values]]).
+This page catalogs all trainable Skills in **Classes Dungeon**. A "Skill" represents a character's foundational training in a specific weapon type, support stance, armor type, magic school, or utility discipline. Skills level up through active use in combat (or field use), grant specific combat benefits, and provide permanent `accumulated_skill_bonus` growth to linked stats. 
+
+All skills in the game universally use a **70/30 primary/secondary stat split**. This ensures the growth engine is consistently fed by every playstyle, and guarantees that specialized archetypes naturally develop the secondary stats required to sustain their core mechanics (see [[Stat Math & Derived Values]]).
 
 ## Weapon Skills (Martial & Ranged)
 Weapon skills govern the use of physical tools. They dictate auto-attack delivery, physical damage types (Slash, Pierce, Blunt), and stat scaling.
@@ -39,20 +41,21 @@ Armor skills govern survivability, mitigation layers, and avoidance. All armor s
 - **Light Armor:** Grants scaling Evasion (Bonus Dodge Chance). Scales 70 AGI / 30 WIS.
 
 ## Magic Schools
-Magic schools govern elemental damage, healing, buffs, and debuffs. *(Note: Secondary stat splits proposed below for system consistency; subject to review).*
+Magic schools govern elemental damage, healing, buffs, debuffs, and summoning. Hybridization occurs when a player combines a magic school with a weapon or support skill.
 
-- **Fire Magic:** Direct damage and DoTs. Scales 70 INT / 30 WIS.
-- **Light/Holy Magic:** Healing, buffs, and Holy damage. Scales 70 WIS / 30 INT.
-- **Frost Magic:** Slows, crowd control, and damage. Scales 70 INT / 30 AGI.
-- **Shadow Magic:** Debuffs, curses, and lifesteal. Scales 70 INT / 30 WIS.
+- **Fire Magic:** Pure burst damage and DoTs. Scales 70 INT / 30 WIS.
+- **Frost Magic:** Slows, crowd control, and damage. Scales 70 INT / 30 AGI. *(Design Note: Must include a 0-cast-time directional "Ice Slide" movement ability to facilitate kiting).*
+- **Lightning Magic:** Volatile damage, chain effects, and shocks. Scales 70 INT / 30 LCK. (Luck represents the volatile, unpredictable nature of lightning arcs and critical chain-reactions).
+- **Light Magic:** Healing, buffs, and Light damage. Scales 70 WIS / 30 INT.
 - **Nature/Earth Magic:** Physical buffs, armor generation, and HoTs. Scales 70 WIS / 30 VIT.
+- **Shadow Magic:** Debuffs, shadow damage, and magical cloaking/invisibility. Scales 70 WIS / 30 INT.
+- **Blood Magic:** Lifesteal, sustain, health-as-a-resource mechanics, and DoTs (Bleeds). Scales 70 VIT / 30 WIS. *(Design Note: Must include an ability that changes DoT damage scaling for Bleed to VIT for this skill).*
+- **Dark Magic:** Summoning minions, bone armor, and soul manipulation. Scales 70 INT / 30 VIT. (Distinct from Fire's INT/WIS split; reflects the physical toll of necromancy and bone-crafting).
 
 ## Utility Skills
 Non-combat, tactical, or field-support skills that manipulate the battlefield, information, or party state outside of direct damage/mitigation.
 
 - **Scout / Perception:** Information gathering, enemy marking, and threat manipulation. Scales 70 DEX / 30 WIS.
 - **First Aid:** Out-of-combat healing, applying bandages, and curing physical ailments. Scales 70 WIS / 30 DEX.
-
-## V1 Prototype Skill List
-The following skills are included in the V1 Prototype to test the core combat math, damage types, and mitigation layers before the implementation of Party AI:
-- *[Pending User Selection]*
+- **Beast Taming:** Taming, commanding, and synergizing with animal companions. Scales 70 WIS / 30 AGI.
+- **Stealth:** Physical concealment, sneaking, backstabs, and shadowmelding. Scales 70 AGI / 30 DEX. (Distinct from the magical cloaking of Shadow Magic).
