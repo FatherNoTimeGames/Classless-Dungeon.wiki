@@ -1,4 +1,4 @@
-[[Home]] > [[Classless Characters]] > [[Skill List]]
+[[Home]] > [[Classless Characters]] > [[Skills & Proficiencies]] > [[Skill List]]
 
 # Skill List
 
