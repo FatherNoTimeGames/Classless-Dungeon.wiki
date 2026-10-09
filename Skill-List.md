@@ -9,53 +9,113 @@ All skills in the game universally use a **70/30 primary/secondary stat split**.
 ## Weapon Skills (Martial & Ranged)
 Weapon skills govern the use of physical tools. They dictate auto-attack delivery, physical damage types (Slash, Pierce, Blunt), and stat scaling.
 
-- **Sword:** Versatile melee (Slash/Pierce). Scales 70 STR / 30 DEX.
-- **Axe:** Heavy melee (Slash/Blunt). Scales 70 STR / 30 VIT.
-- **Club:** Bruiser melee (Blunt). Scales 70 STR / 30 WIS.
-- **Dagger:** Fast, precision melee (Pierce). Scales 70 DEX / 30 AGI.
-- **Polearm/Spear:** Reach melee (Pierce/Slash). Scales 70 DEX / 30 STR.
-- **Bow:** Sustained ranged (Pierce). Scales 70 DEX / 30 STR.
-- **Crossbow:** Burst ranged (Pierce). Scales 70 DEX / 30 AGI.
-- **Unarmed/Fists:** Baseline melee (Blunt). Scales 70 STR / 30 AGI. *(Inherent to all characters).*
+- **Sword**
+  - **Scales:** 70 STR / 30 DEX
+  - **Description:** Versatile melee (Slash/Pierce).
+- **Axe**
+  - **Scales:** 70 STR / 30 VIT
+  - **Description:** Heavy melee (Slash/Blunt).
+- **Club**
+  - **Scales:** 70 STR / 30 WIS
+  - **Description:** Bruiser melee (Blunt).
+- **Dagger**
+  - **Scales:** 70 DEX / 30 AGI
+  - **Description:** Fast, precision melee (Pierce).
+- **Polearm/Spear**
+  - **Scales:** 70 DEX / 30 STR
+  - **Description:** Reach melee (Pierce/Slash).
+- **Bow**
+  - **Scales:** 70 DEX / 30 STR
+  - **Description:** Sustained ranged (Pierce).
+- **Crossbow**
+  - **Scales:** 70 DEX / 30 AGI
+  - **Description:** Burst ranged (Pierce).
+- **Unarmed/Fists**
+  - **Scales:** 70 STR / 30 AGI
+  - **Description:** Baseline melee (Blunt). *(Inherent to all characters).*
 
 ## Caster Weapons
 Magic weapons provide auto-attacks and scaling for spellcasters.
 
-- **Staff:** 2-Handed melee magic (Blunt/Magic). Scales 70 WIS / 30 INT.
-- **Wand:** 1-Handed ranged magic filler. Scales 70 INT / 30 WIS.
+- **Staff**
+  - **Scales:** 70 WIS / 30 INT
+  - **Description:** 2-Handed melee magic (Blunt/Magic).
+- **Wand**
+  - **Scales:** 70 INT / 30 WIS
+  - **Description:** 1-Handed ranged magic filler.
 
 ## Support Skills
 Support skills govern *how* a weapon is wielded. They level up concurrently with the equipped Weapon Skill. Because 1-Handed users can equip a secondary support skill (like Shield or Fencer), the 2-Handed skill grants **1.5x the normal `accumulated_skill_bonus`** per level to balance the stat growth economy.
 
-- **1-Handed:** Levels when wielding any 1H weapon (including Unarmed). Scales 70 VIT / 30 AGI. Reduces the Stamina cost of 1H martial abilities.
-- **Shield:** Levels when wielding a Shield in the off-hand. Scales 70 VIT / 30 STR. Increases Block mitigation value and unlocks Shield-specific abilities.
-- **Fencer:** Levels when wielding a 1H weapon (or Unarmed) with an **empty** off-hand. Scales 70 AGI / 30 DEX. Grants baseline Dodge and Crit bonuses, and unlocks mobility/parry abilities.
-- **Dual Wield:** Levels when wielding two 1H weapons. Scales 70 DEX / 30 AGI. Grants guaranteed off-hand strikes but applies a scaling damage penalty per hit.
-- **2-Handed:** Levels when wielding a 2H weapon. Scales 70 STR / 30 VIT. Multiplies base damage, increases AoE weapon ability radius, and generates extra Threat. Grants 1.5x normal skill growth.
+- **1-Handed**
+  - **Scales:** 70 VIT / 30 AGI
+  - **Description:** Levels when wielding any 1H weapon (including Unarmed). Reduces the Stamina cost of 1H martial abilities.
+- **Shield**
+  - **Scales:** 70 VIT / 30 STR
+  - **Description:** Levels when wielding a Shield in the off-hand. Increases Block mitigation value and unlocks Shield-specific abilities.
+- **Fencer**
+  - **Scales:** 70 AGI / 30 DEX
+  - **Description:** Levels when wielding a 1H weapon (or Unarmed) with an **empty** off-hand. Grants baseline Dodge and Crit bonuses, and unlocks mobility/parry abilities.
+- **Dual Wield**
+  - **Scales:** 70 DEX / 30 AGI
+  - **Description:** Levels when wielding two 1H weapons. Grants guaranteed off-hand strikes but applies a scaling damage penalty per hit.
+- **2-Handed**
+  - **Scales:** 70 STR / 30 VIT
+  - **Description:** Levels when wielding a 2H weapon. Multiplies base damage, increases AoE weapon ability radius, and generates extra Threat. Grants 1.5x normal skill growth.
 
 ## Armor Skills
 Armor skills govern survivability, mitigation layers, and avoidance. All armor skills grant scaling Anti-Crit and feed the stat growth engine based on the physical demands of the armor type.
 
-- **Heavy Armor:** Grants scaling Armor Rating (Physical Mitigation). Scales 70 STR / 30 VIT.
-- **Medium Armor:** Grants scaling Maximum Health. Scales 70 VIT / 30 AGI.
-- **Light Armor:** Grants scaling Evasion (Bonus Dodge Chance). Scales 70 AGI / 30 WIS.
+- **Heavy Armor**
+  - **Scales:** 70 STR / 30 VIT
+  - **Description:** Grants scaling Armor Rating (Physical Mitigation).
+- **Medium Armor**
+  - **Scales:** 70 VIT / 30 AGI
+  - **Description:** Grants scaling Maximum Health.
+- **Light Armor**
+  - **Scales:** 70 AGI / 30 WIS
+  - **Description:** Grants scaling Evasion (Bonus Dodge Chance).
 
 ## Magic Schools
 Magic schools govern elemental damage, healing, buffs, debuffs, and summoning. Hybridization occurs when a player combines a magic school with a weapon or support skill.
 
-- **Fire Magic:** Pure burst damage and DoTs. Scales 70 INT / 30 WIS.
-- **Frost Magic:** Slows, crowd control, and damage. Scales 70 INT / 30 AGI. *(Design Note: Must include a 0-cast-time directional "Ice Slide" movement ability to facilitate kiting).*
-- **Lightning Magic:** Volatile damage, chain effects, and shocks. Scales 70 INT / 30 LCK. (Luck represents the volatile, unpredictable nature of lightning arcs and critical chain-reactions).
-- **Light Magic:** Healing, buffs, and Light damage. Scales 70 WIS / 30 INT.
-- **Nature/Earth Magic:** Physical buffs, armor generation, and HoTs. Scales 70 WIS / 30 VIT.
-- **Shadow Magic:** Debuffs, shadow damage, and magical cloaking/invisibility. Scales 70 WIS / 30 INT.
-- **Blood Magic:** Lifesteal, sustain, health-as-a-resource mechanics, and DoTs (Bleeds). Scales 70 VIT / 30 WIS. *(Design Note: Must include an ability that changes DoT damage scaling for Bleed to VIT for this skill).*
-- **Dark Magic:** Summoning minions, bone armor, and soul manipulation. Scales 70 INT / 30 VIT. (Distinct from Fire's INT/WIS split; reflects the physical toll of necromancy and bone-crafting).
+- **Fire Magic**
+  - **Scales:** 70 INT / 30 WIS
+  - **Description:** Pure burst damage and DoTs.
+- **Frost Magic**
+  - **Scales:** 70 INT / 30 AGI
+  - **Description:** Slows, crowd control, and damage. *(Design Note: Must include a 0-cast-time directional "Ice Slide" movement ability to facilitate kiting).*
+- **Lightning Magic**
+  - **Scales:** 70 INT / 30 LCK
+  - **Description:** Volatile damage, chain effects, and shocks. (Luck represents the unpredictable nature of lightning arcs).
+- **Light Magic**
+  - **Scales:** 70 WIS / 30 INT
+  - **Description:** Healing, buffs, and Light damage.
+- **Nature/Earth Magic**
+  - **Scales:** 70 WIS / 30 VIT
+  - **Description:** Physical buffs, armor generation, and HoTs.
+- **Shadow Magic**
+  - **Scales:** 70 INT / 30 WIS
+  - **Description:** Debuffs, afflictions, curses, and shadow damage.
+- **Blood Magic**
+  - **Scales:** 70 VIT / 30 WIS
+  - **Description:** Lifesteal, sustain, health-as-a-resource mechanics, and DoTs (Bleeds). *(Design Note: Must include an ability that changes DoT damage scaling for Bleed to VIT for this skill).*
+- **Dark Magic**
+  - **Scales:** 70 INT / 30 VIT
+  - **Description:** Summoning minions, bone armor, and soul manipulation. (Distinct from Fire's INT/WIS split; reflects the physical toll of necromancy and bone-crafting).
 
 ## Utility Skills
 Non-combat, tactical, or field-support skills that manipulate the battlefield, information, or party state outside of direct damage/mitigation.
 
-- **Scout / Perception:** Information gathering, enemy marking, and threat manipulation. Scales 70 DEX / 30 WIS.
-- **First Aid:** Out-of-combat healing, applying bandages, and curing physical ailments. Scales 70 WIS / 30 DEX.
-- **Beast Taming:** Taming, commanding, and synergizing with animal companions. Scales 70 WIS / 30 AGI.
-- **Stealth:** Physical concealment, sneaking, backstabs, and shadowmelding. Scales 70 AGI / 30 DEX. (Distinct from the magical cloaking of Shadow Magic).
+- **Scout / Perception**
+  - **Scales:** 70 DEX / 30 WIS
+  - **Description:** Information gathering, enemy marking, and threat manipulation.
+- **First Aid**
+  - **Scales:** 70 WIS / 30 DEX
+  - **Description:** Out-of-combat healing, applying bandages, and curing physical ailments.
+- **Beast Taming**
+  - **Scales:** 70 WIS / 30 AGI
+  - **Description:** Taming, commanding, and synergizing with animal companions.
+- **Stealth**
+  - **Scales:** 70 AGI / 30 DEX
+  - **Description:** Physical concealment, sneaking, backstabs, and trap disarming. (Distinct from the magical cloaking of Shadow Magic).
