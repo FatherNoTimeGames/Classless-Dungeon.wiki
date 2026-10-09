@@ -10,6 +10,7 @@ This page defines the foundational rules for character identity, party managemen
 - [[Resources: Stamina & Mana]]: Details the dual-resource system, including the martial Stamina pool, the magical Mana pool, and hybrid resource mechanics.
 - [[Skills & Proficiencies]]: Outlines how weapon, armor, and magic proficiencies level through use and govern cross-category synergies.
 - [[Abilities & Spells]]: Explains the discovery system, ability points (mastery), mid-run leveling, and the active/passive loadout rules.
+- [[Stat math & Derived Values]]
 
 ## Direct Control & The Party
 
