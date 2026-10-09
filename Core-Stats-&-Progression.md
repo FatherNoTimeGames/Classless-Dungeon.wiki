@@ -23,12 +23,14 @@ To ensure fairness and eliminate "gearing taxes", Accuracy and Mitigation are de
 - **Accuracy (Chance to Hit):** Derived entirely from **Skill Level**. A character with Level 30 *Sword* has 30 Accuracy; a character with Level 30 *Fire Magic* has 30 Accuracy when casting direct Fire spells. This rolls against the target's AGI (Dodge).
 - **Status Application:** To eliminate "Double-RNG", statuses do not have a separate proc chance. If an ability explicitly states it applies a status "On Hit" (e.g., a Fireball applying Burn), the status is guaranteed to apply as long as the attack successfully bypasses the target's Dodge.
 
-## Damage Types & Resistances
+## Damage Types & Split Calculation
 
-Damage and mitigation are split into **Physical** and **Elemental** categories to encourage tactical weapon swapping and build diversity.
+Damage and mitigation are split into **Physical** and **Elemental** categories. 
 
-- **Physical Types:** Slash, Pierce, Blunt. (e.g., Skeletons may resist Slash/Pierce but take extra damage from Blunt).
+- **Physical Types:** Slash, Pierce, Blunt.
 - **Elemental Types:** Fire, Frost, Lightning, Holy, Shadow, etc.
+- **No Damage Immunities:** Enemies may have high Resistances or Vulnerabilities to specific damage types, but they are **never 100% immune** to damage. (Only Crowd Control and Status Effects may possess 100% Immunity or Thresholds).
+- **Hybrid Weapons & Split Calculation:** Many weapons deal hybrid damage (e.g., a Sword might deal 70% Slash / 30% Pierce). To prevent hybrid weapons from trivializing the damage type system, the combat engine uses **Split Calculation**. The base damage is divided into separate "pockets" based on the weapon's percentages, and enemy resistances/vulnerabilities are applied to each pocket individually. This makes hybrid weapons reliable "generalist" tools, while 100% pure-damage weapons (like a 100% Blunt Hammer) serve as specialized "boss-killers" against vulnerable enemies.
 - **Mitigation:** Physical damage is mitigated by **Armor** (gained from gear and Heavy Armor proficiency). Elemental damage is mitigated by **Magic Resistance** (governed by the WIS stat).
 
 ## Armor Proficiencies & Anti-Crit
@@ -37,7 +39,7 @@ Because VIT only governs Health, survivability and specialized mitigation are ha
 
 - **Heavy Armor:** Grants scaling **Armor Rating** (Physical Mitigation) and Anti-Crit.
 - **Medium Armor:** Grants scaling **Maximum Health** bonuses and Anti-Crit.
-- **Light Armor:** Grants scaling **Evasion (Bonus Dodge Chance)** and Anti-Crit. Enables the Dodge Tank archetype when paired with high AGI.
+- **Light Armor:** Grants scaling **Evasion (Bonus Dodge Chance)** and Anti-Crit. Enables the Dodge Tank archetype when paired with high AGI, and provides excellent survivability for spellcasters.
 
 ## Stat Progression & Growth
 
