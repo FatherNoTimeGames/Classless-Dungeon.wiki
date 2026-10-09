@@ -7,7 +7,7 @@ This page defines executable actions and spells. Unlike [[Skills & Proficiencies
 ## Discovery & Default Spells
 
 - **Martial/Utility Discovery:** Reaching specific milestones in a Skill *reveals* new Abilities in the character's sheet, making them available to learn. The character has proven they understand the physical concepts required to execute the skill.
-- **Magic Defaults:** To ensure mages are immediately viable and can begin leveling their magic skills, every magic Skill grants at least **one Level 1 spell unlocked by default** upon hiring or learning the skill. 
+- **Magic Defaults & Cantrip Guideline:** To ensure mages are immediately viable and can begin leveling their magic skills, every magic Skill grants at least **one Level 1 spell unlocked by default** upon hiring or learning the skill. This default spell should be designed as a **low-mana-cost, ranged cantrip**. This gives staff (melee magic weapon) users a reason and a means to cast from range, and gives all casters a cheap filler between high-cost casts.
 
 ## Ability Points (Mastery)
 
