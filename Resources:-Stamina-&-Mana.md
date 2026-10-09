@@ -16,7 +16,7 @@ Stamina functions as a fast-cycling utility pool for physical and martial abilit
 
 Mana is the deep reserve required for spellcasting and magical manipulation.
 
-- **Maximum Mana:** Scales primarily with **INT** (Intelligence). Characters who rely on massive, burst-damage spells or heavy shields require high INT.
+- **Maximum Mana:** Scales primarily with **INT** (Intellect). Characters who rely on massive, burst-damage spells or heavy shields require high INT.
 - **Mana Regeneration:** Scales primarily with **WIS** (Wisdom). Characters who rely on sustained healing, continuous buffing, or rapid debuffing require high WIS.
 
 ## Hybrid Mechanics
