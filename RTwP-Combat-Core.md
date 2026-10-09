@@ -60,16 +60,23 @@ Example future behavior:
 
 ## Defensive Rolls
 
-Dodge, parry, and block are defensive probability rolls, not resource costs.
+When an incoming attack successfully bypasses a target's Dodge (Avoidance), it is evaluated against secondary mitigation layers in the following strict order: Parry, Block, and finally Armor/Resistance.
 
-- **Percentage-Based:** Unless an ability explicitly guarantees or disables them, dodge, parry, and block resolve by percentage chance.
-- **Pseudo-Random Distribution (PRNG):** To prevent frustrating "bad luck" streaks (e.g., an enemy dodging three crucial attacks in a row), all avoidance and mitigation rolls use PRNG. The underlying probability shifts slightly after every success or failure to normalize the distribution over time, ensuring statistical fairness without removing the tension of RNG.
-- **No Default Stamina Cost:** Dodge, parry, and block do not consume Stamina unless an ability specifically says so.
-- **Dodge (Primary Avoidance):** Dodge is the primary avoidance stat used against default hit chance. It is derived from **AGI** and **Light Armor proficiency** (see [[Core Stats & Progression]]). It has a maximum cap, exact value TBD during balancing.
-- **Parry (Secondary Avoidance):** Parry acts as a secondary, lower-chance mitigation source evaluated after dodge. If a parry triggers, it **fully mitigates** the incoming damage.
-- **Block (Partial Mitigation):** If a block triggers, it **partially mitigates** the incoming damage.
-- **Critical Strikes:** Critical strike chance is governed by the attacker's **LCK** and applies universally to physical attacks, spells, DoTs, and HoTs. A defender's **Anti-Crit** (granted by armor proficiency) reduces incoming critical strike chance. See [[Core Stats & Progression]].
-- **Counterplay Opportunities:** Both parry and block are open to creating counterplay opportunities, such as triggering a counter-attack, generating a resource, or applying a debuff to the attacker. Specific interactions will be defined during ability design.
+- **Dodge (Primary Avoidance):** Governed by **AGI** and **Light Armor proficiency**. If Dodge triggers, the attack is fully avoided. (See [[Stat Math & Derived Values]] for exact formulas and caps).
+- **Parry (Secondary Avoidance):** Governed strictly by the target's **equipped Weapon Skill Level**.
+  - *Formula:* `Weapon Skill Level × 0.5`. Cap: 25%.
+  - *Effect:* If Parry triggers, it **fully mitigates** the incoming damage. A character may unlock a passive ability (via [[Abilities & Spells]]) that grants a free counter-attack or GCD reset upon a successful Parry.
+- **Block (Partial Mitigation):** Governed by the **Block Rating** of an equipped Shield.
+  - *Formula:* `Shield Block Rating / 2`. 
+  - *Effect:* If Block triggers, it **mitigates 50%** of the incoming damage. 
+- **Armor (Physical Mitigation):** Applied after avoidance rolls. Governed by equipped Armor pieces and **Heavy Armor proficiency**.
+  - *Formula:* `(Total Armor Rating / 2) + (Heavy Armor Skill Level × 0.5)`. Cap: 75%.
+  - *Effect:* Reduces incoming Physical damage (Slash, Pierce, Blunt) by the calculated percentage.
+- **Magic Resistance (Elemental Mitigation):** Applied against magical damage (Fire, Frost, etc.).
+  - *Blanket Mitigation:* Governed by **WIS** (`WIS × 1.5`, Cap 40%). Applies to all elemental damage types.
+  - *Specific Mitigation:* Specific elemental resistances (e.g., +20% Fire Resist) are not derived from stats. They are granted exclusively by specific gear affixes, passives, or status effects.
+  - *Total Element Cap:* The sum of Blanket and Specific resistance for any single element is capped at **75%**.
+- **Critical Strikes:** Critical strike chance is governed by the attacker's **LCK** and applies universally. A defender's **Anti-Crit** (granted by armor proficiency) reduces incoming critical strike chance before the damage calculation occurs.
 
 ## Threat & Aggro
 
