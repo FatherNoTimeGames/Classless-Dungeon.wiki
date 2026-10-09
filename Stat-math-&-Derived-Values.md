@@ -13,39 +13,42 @@ To protect the leveling curve from being distorted by loot, stats are split into
 ## Growth Formula
 
 - `stat_growth = (stat_base × 1.0 ÷ (stat_current + 5)) + accumulated_skill_bonus`
-- **`stat_base`:** The innate foundation of the character in that stat, established at hire/creation. This never changes.
-- **`stat_current`:** The character's **Inherent Stat** value right now, before the level-up. (Gear bonuses are strictly excluded from this value).
+- **`stat_base`:** The innate foundation of the character in that stat, established at hire/creation. This never changes. (Min: 3, Max: 10).
+- **`stat_current`:** The character's **Inherent Stat** value right now, before the level-up. (Gear bonuses are strictly excluded).
 - **`stat_growth`:** The exact amount added to `stat_current` upon leveling up.
-- **`accumulated_skill_bonus`:** The permanent, non-decaying sum of all historical skill investments linked to this stat. 
+- **`accumulated_skill_bonus`:** The permanent, non-decaying sum of all historical **combat-earned** skill investments linked to this stat. 
 
 ### Skill Permanence & The Veteran Advantage
-Skill levels are permanent. The `accumulated_skill_bonus` granted by a skill is permanently added to the character's growth pool, **even if they unequip the weapon or switch to a different skill**. 
-- *Example:* If a character levels Sword to 10, they gain a permanent +0.05 `accumulated_skill_bonus` to STR/DEX. If they later switch to a Staff (INT/WIS), they continue to receive that +0.05 STR/DEX bonus every time they level up. This mathematically rewards long-term investment in veteran recruits.
+Skill levels earned in combat are permanent. The `accumulated_skill_bonus` granted by an earned skill is permanently added to the character's growth pool, **even if they unequip the weapon or switch to a different skill** (including Unarmed/Fists). 
+- **Weighted Split:** The bonus is split by the skill's scaling weights. If Sword scales 70% STR / 30% DEX, earning Sword Level 10 grants a permanent +0.035 STR and +0.015 DEX per level-up.
+- **Earned vs. Bought:** To prevent meta-gaming (e.g., buying throwaway skills just to boost growth rates), **Hub Catch-Up Training does NOT grant the permanent `accumulated_skill_bonus`.** Bought skill levels grant all combat benefits (Accuracy, Damage Scaling, Unlocked Abilities), but they do not alter the character's innate, long-term biological growth curve. The veteran advantage is earned through combat, not gold.
+- **Deferred:** A reset or respec mechanic interacting with earned vs. bought skill levels may be explored in a future design pass.
 
 ### New Hire Minimums
-To prevent "dead" recruits during generation, character creation enforces two safety nets:
-- **Stat Floor:** No `stat_base` can be generated lower than **3**. This ensures a minimum viable growth curve for every attribute.
-- **Total Pool Minimum:** The sum of all 7 `stat_base` values must meet a minimum threshold (e.g., 28 total points), preventing characters from rolling entirely minimum stats.
+- **Stat Floor:** No `stat_base` can be generated lower than **3**. 
+- **Stat Ceiling:** No `stat_base` can be generated higher than **10**.
+- **Total Pool Minimum:** The sum of all 7 `stat_base` values must be at least **28**.
 
-Reference curve (sample recruit, growth only, no active skill bonuses, multiplier 1.0):
+Exact reference curve (closed-form: `stat(t) = sqrt(2 × stat_base × t + (stat_base + 5)^2) - 5`):
 
 | Level | STR(8) | DEX(6) | VIT(7) | AGI(9) | INT(3) | WIS(4) | LCK(5) |
 |---|---|---|---|---|---|---|---|
 | 1 | 8.0 | 6.0 | 7.0 | 9.0 | 3.0 | 4.0 | 5.0 |
-| 10 | 12.7 | 10.0 | 11.5 | 14.3 | 5.5 | 7.0 | 8.7 |
-| 20 | 16.5 | 13.4 | 15.2 | 18.6 | 7.6 | 9.6 | 11.9 |
-| 30 | 19.7 | 16.2 | 18.3 | 22.1 | 9.4 | 11.8 | 14.5 |
-| 40 | 22.5 | 18.6 | 20.9 | 25.2 | 10.9 | 13.6 | 16.7 |
-| 50 | 25.0 | 20.7 | 23.2 | 27.8 | 12.2 | 15.2 | 18.6 |
+| 10 | 13.1 | 10.8 | 12.0 | 14.3 | 7.2 | 8.5 | 9.9 |
+| 20 | 17.1 | 14.8 | 16.2 | 18.7 | 10.2 | 11.9 | 13.7 |
+| 30 | 20.5 | 18.1 | 19.7 | 22.4 | 12.8 | 14.9 | 17.0 |
+| 40 | 23.4 | 21.0 | 22.8 | 25.6 | 15.1 | 17.4 | 19.9 |
+| 50 | 26.1 | 23.6 | 25.6 | 28.5 | 17.2 | 19.7 | 22.6 |
+*(Note: A base 10 stat reaches ~30.0 at level 50).*
 
 ## Derived Stat Conversions
 
-- **Dodge Chance:** AGI × 2, plus Light Armor proficiency at 0.5% per skill level. Cap: 60% total.
-- **Critical Strike Chance:** LCK × 4. Cap: 75%, reduced by the target's Anti-Crit.
+- **Dodge Chance:** AGI × 1.5, plus Light Armor proficiency at 0.5% per skill level. Cap: 75% total.
+- **Critical Strike Chance:** LCK × 3. Cap: 75%, reduced by the target's Anti-Crit.
 - **Critical Multiplier:** 2.0×, uniform across physical attacks, spells, DoTs, and HoTs.
 - **Maximum Health:** 50 + VIT × 10 + Level × 5.
 - **Maximum Mana:** 50 + INT × 10.
-- **Mana Regeneration:** 1 + WIS × 0.4 per second. Stamina regeneration baseline (fast, after a short delay) to be set in prototype.
+- **Mana Regeneration:** 1 + WIS × 0.4 per second.
 - **Magic Resistance:** WIS × 1.5. Cap: 40% total.
 - **Accuracy:** Equal to the relevant Skill Level, plus flat modifiers from gear/statuses. Trades 1:1 against Dodge. Final hit chance clamped 5–95%.
 - **Anti-Crit:** 0.25% per armor skill level (all armor types), plus explicit gear and passives.
@@ -57,12 +60,15 @@ Reference curve (sample recruit, growth only, no active skill bonuses, multiplie
 - **Parallel Enemy Curve:** Enemy accuracy and damage scale on the same level curve (defined in [[Enemy Design & Threat]]), so upgrades read as pulling ahead in chosen lanes rather than treadmill parity.
 - **Headroom Audit:** If any derived stat sits within 10% of its cap for a typical build, revisit the conversion or the cap before adding content that pushes it further.
 
-## Feel Targets (Prototype Calibration Hypotheses)
+## Feel Targets & UI Transparency
 
 - **Pacing:** Trash enemy time-to-kill is ~30 seconds under party focus. Boss fights run up to 3 minutes.
 - **Dodge Tank Survivability:** Enemies successfully hit a dodge-focused tank only 40–60% of the time.
 - **Crit Frequency:** A dedicated LCK build reaches ~60–75% crit frequency in the late game, making the sacrifice of flat damage mathematically and visually worthwhile.
-- **Resource Flow (Sustain vs. Burst):** A WIS-focused support sustains its casting rotation ~90% of a fight due to high mana regeneration. An INT-focused burst caster sustains its rotation ~40% of the time, relying on a massive mana pool to dump high-impact spells before waiting for slow regeneration or using potions.
+- **Resource Flow (Sustain vs. Burst):** A WIS-focused support sustains its casting rotation ~90% of a fight due to high mana regeneration. An INT-focused burst caster sustains its rotation ~40% of the time.
+- **Transparency UI (Dodge Tooltip):** The Character Sheet displays the character's total Dodge Chance as a single number. Inspecting that number (hover on mouse; a Details/inspect button on controller, per the Controller-First platform priority) opens a tooltip showing the practical outcome against bosses:
+  - **In the Hub:** The tooltip lists the expected enemy hit chance against the boss of each available mission, enabling side-by-side expedition planning.
+  - **During a Mission:** The tooltip shows only the current mission's boss.
 
 ## Tuning Protocol
 
