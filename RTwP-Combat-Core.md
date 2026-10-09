@@ -65,10 +65,13 @@ When an incoming attack successfully bypasses a target's Dodge (Avoidance), it i
 - **Dodge (Primary Avoidance):** Governed by **AGI** and **Light Armor proficiency**. If Dodge triggers, the attack is fully avoided. (See [[Stat Math & Derived Values]] for exact formulas and caps).
 - **Parry (Secondary Avoidance):** Governed strictly by the target's **equipped Weapon Skill Level**.
   - *Formula:* `Weapon Skill Level × 0.5`. Cap: 25%.
-  - *Effect:* If Parry triggers, it **fully mitigates** the incoming damage. A character may unlock a passive ability (via [[Abilities & Spells]]) that grants a free counter-attack or GCD reset upon a successful Parry.
-- **Block (Partial Mitigation):** Governed by the **Block Rating** of an equipped Shield.
-  - *Formula:* `Shield Block Rating / 2`. 
-  - *Effect:* If Block triggers, it **mitigates 50%** of the incoming damage. 
+  - *Effect:* If Parry triggers, it **fully mitigates** the incoming damage. Parry itself grants no counter-attack or GCD reset by default. A character may unlock a passive ability (via [[Abilities & Spells]]) that grants a free counter-attack or GCD reset upon a successful Parry.
+- **Block (Partial Mitigation):** Governed by the base **Block Chance** of an equipped Shield, plus any modifiers from abilities or gear.
+  - *Cap:* 30% total Block Chance.
+  - *Effect:* If Block triggers, it **mitigates 50%** of the incoming damage. Block does **not** prevent "On Hit" status application: the weapon still made contact, so On-Hit statuses apply at full strength and duration.
+- **Attack Tags:** Attacks and abilities may carry defensive bypass tags that override the rolls above. Tags must be communicated via telegraphs per the readability rules.
+  - `Unblockable`: ignores Block (typically telegraphed boss heavy attacks).
+  - `Unavoidable`: ignores Dodge, Parry, and Block; resolves directly against mitigation. Ground-targeted AoE effects are inherently Unavoidable.
 - **Armor (Physical Mitigation):** Applied after avoidance rolls. Governed by equipped Armor pieces and **Heavy Armor proficiency**.
   - *Formula:* `(Total Armor Rating / 2) + (Heavy Armor Skill Level × 0.5)`. Cap: 75%.
   - *Effect:* Reduces incoming Physical damage (Slash, Pierce, Blunt) by the calculated percentage.
@@ -83,7 +86,8 @@ When an incoming attack successfully bypasses a target's Dodge (Avoidance), it i
 Threat is the combat system's targeting pressure layer. It is exposed to [[AI Directives]] and enemy behavior.
 
 - **Threat Tables:** Each enemy maintains a threat table of valid hostile units.
-- **Threat Generation:** Damage, healing, taunts, and explicit effects generate or modify threat.
+- **Baseline Threat Generation:** 1 point of damage dealt generates 1 point of threat on the target hit. 1 point of **effective** healing generates **1.5 points of threat**, split evenly across all enemies currently in combat. Overhealing generates no threat. This makes healers naturally attractive targets in single-target fights (the tank must work to hold aggro) while remaining manageable in multi-target packs.
+- **Threat Generation (Other):** Taunts and explicit effects generate or modify threat. Tank-oriented abilities may carry threat multipliers or flat threat additions; these belong to ability design ([[Abilities & Spells]]).
 - **Default Targeting:** By default, an enemy targets the highest valid threat unless overridden by statuses, abilities, or behavior effects.
 - **Taunt Effects:** Taunt effects can force target, add threat, or set threat to a defined value.
 - **Threat Reduction:** Threat reduction, threat transfer, and threat decay are possible through abilities, gear, or status effects where explicitly defined.
@@ -179,3 +183,27 @@ Attacker Accuracy (Sword Skill Level 15 + 0 modifiers): 15
 Target Dodge (AGI + Light Armor): 25%
 Final Hit Chance: 100% + 15 - 25 = 90%
 ```
+
+## Damage Calculation Order
+
+When an attack lands (bypasses Dodge), the engine resolves damage in this strict order:
+
+1. **Raw Damage:** Base weapon or spell damage + stat scaling + ability multipliers. Hybrid damage types use Split Calculation here (see [[Core Stats & Progression]]).
+2. **Critical Strike Check:** Attacker's LCK-derived crit chance vs defender's Anti-Crit. On crit, damage is multiplied by the critical multiplier (2.0×).
+3. **Parry Check:** If triggered, damage becomes 0 and the attack ends.
+4. **Block Check:** If triggered, damage is reduced by 50%.
+5. **Mitigation Check:** Remaining damage is reduced by Armor % (physical types) or Magic Resistance % (elemental types, including specific elemental resistances).
+6. **Flat Effects (last):** Shields/absorbs (see [[Status Effects Schema]]) and any future flat damage modifiers apply after all percentage steps, because flat effects are order-sensitive.
+7. **Final Damage:** Applied to the target's health pool.
+
+_Note on order:_ Steps 2–5 are purely multiplicative, so their sequence does not change the final number (multiplication is commutative). The documented order exists for combat-log readability and to define where flat effects (step 6) slot in.
+
+## Auto-Attack
+
+Every unit has a default Auto-Attack using their equipped weapon (or the Unarmed/Fists skill if unarmed).
+
+- **Cost:** 0 Stamina, 0 Mana.
+- **GCD:** Triggers the standard Global Cooldown.
+- **Damage:** 100% of the equipped weapon's base damage range, scaled by that weapon's stat scaling profile.
+- **Range & Delivery:** Determined by the equipped weapon. Melee weapons deliver melee auto-attacks; wands, bows, and crossbows deliver ranged auto-attacks (projectiles, subject to Accuracy vs Dodge and line of sight). Staves are melee weapons.
+- **Caster Filler:** Auto-attacks guarantee that resource-starved casters always contribute baseline damage. Magic weapons scale like any other weapon (e.g., wand INT profile; staff WIS/INT or WIS/VIT profiles).
