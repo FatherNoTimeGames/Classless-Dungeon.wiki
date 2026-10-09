@@ -26,3 +26,10 @@ Abilities that perform general functions are designed to be as universally appli
 - The **Unlock Path** determines *how* you discover the ability.
 - The **Ability Logic** determines *where* it can be used.
 - *Example:* If a character unlocks *Mighty Strike* (an ability that guarantees a hit and crit on the next attack) via the *2-Handed* skill, they can still use it to modify their next shot if they later equip a Bow. The ability's logic applies universally, regardless of the skill tree that unlocked it.
+
+## Information Gathering: Scout & Hub Intel
+
+Transparency is a core design pillar, but information must be earned rather than free. Information gathering exists on two layers:
+
+- **Scout / Perception Skill (In-Run, Specific):** A utility skill that levels through use like any other. Abilities revealed by this skill allow a character to inspect **individual enemies** during a mission (resistances, vulnerabilities, status immunities, threat tendencies). See [[RTwP Combat Core]] for the readability rules this supports.
+- **Hub Intel Upgrade (Pre-Expedition, General):** A Hub-side upgrade, documented in [[Hub & Persistence]], purchased between expeditions. It provides **general information** about the enemies expected in a mission before departure (composition and tendencies), but not per-enemy exact values.
