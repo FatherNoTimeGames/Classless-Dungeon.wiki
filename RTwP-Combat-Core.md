@@ -32,7 +32,7 @@ All significant enemy actions and player abilities must communicate intent clear
 - **Floating Text Feedback (Resists vs Immunities):**
   - *Damage:* Enemies are never 100% immune to damage. If an attack hits a heavy resistance, floating text or the combat log should indicate **"Resisted"** (or show reduced damage numbers). If it hits a vulnerability, it indicates **"Vulnerable"**.
   - *Status/CC:* If a status effect or crowd control ability fails due to a target's complete immunity (or Boss Threshold), floating text must appear above the target (e.g., "Immune: Stun", "Immune: Charm") to provide immediate visual confirmation.
-- **Information Gathering:** Enemy resistances and immunities are not revealed on the target frame by default. Revealing pre-emptive transparency requires the use of a specific preparation/information-gathering skill (home page for this skill TBD: candidate locations are [[Abilities & Spells]] or [[Equipment & Build Synergy]]).
+- **Information Gathering:** Enemy resistances and immunities are not revealed on the target frame by default. The **Scout / Perception** skill (see [[Skills & Proficiencies]]) reveals per-enemy information during a mission. A **Hub Intel Upgrade** (see [[Hub & Persistence]]) reveals general enemy information about a mission before the expedition begins.
 
 ## Cast Bars & Casting States
 
@@ -161,7 +161,7 @@ Hit chance should be important, but it should not become the primary gate for al
 - **Accuracy Modifiers:** Gear, statuses, or abilities may grant flat Accuracy bonuses that add to the Skill Level-derived value.
 - **Avoidance (Defender):** The target's Dodge Chance, derived from **AGI** and **Light Armor proficiency**. Protects against both physical attacks and projectile magic. AoE/ground-targeted effects cannot be dodged.
 - **Resolution Formula:** Final Hit Chance = 100% + Attacker Accuracy − Defender Dodge Chance.
-- **Clamping:** Final hit chance is normally clamped between 0% and 100% unless a special rule says otherwise.
+- **Clamping:** Final hit chance is always clamped between **5% and 95%**. No attack is ever guaranteed to hit, and no attack is ever guaranteed to miss.
 - **No Double-RNG:** If an ability explicitly states it applies a status "On Hit", the status is guaranteed to apply as long as the initial hit roll succeeds. There is no secondary proc roll.
 - **Magic vs Physical:** Projectile magic uses the same Accuracy-vs-Dodge roll, with Accuracy derived from the magic school skill. AoE magic always hits and is instead mitigated by Magic Resistance (**WIS**). See [[Core Stats & Progression]].
 
