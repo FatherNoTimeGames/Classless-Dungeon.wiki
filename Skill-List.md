@@ -6,8 +6,8 @@ This page catalogs all trainable Skills in **Classes Dungeon**. A "Skill" repres
 
 All skills in the game universally use a **70/30 primary/secondary stat split**. This ensures the growth engine is consistently fed by every playstyle, and guarantees that specialized archetypes naturally develop the secondary stats required to sustain their core mechanics (see [[Stat Math & Derived Values]]).
 
-## Weapon Skills (Martial & Ranged)
-Weapon skills govern the use of physical tools. They dictate auto-attack delivery, physical damage types (Slash, Pierce, Blunt), and stat scaling.
+## Weapon Skills (Melee)
+Melee weapon skills govern close-quarters physical tools and caster staves. They dictate auto-attack delivery, physical damage types (Slash, Pierce, Blunt), and stat scaling.
 
 - **Sword**
   - **Scales:** 70 STR / 30 DEX
@@ -24,22 +24,28 @@ Weapon skills govern the use of physical tools. They dictate auto-attack deliver
 - **Polearm/Spear**
   - **Scales:** 70 DEX / 30 STR
   - **Description:** Reach melee (Pierce/Slash).
+- **Whip**
+  - **Scales:** 70 DEX / 30 LCK
+  - **Description:** Mid-range melee (Slash). High utility and critical synergy. *(Design Note: Deals ~25% less base damage to balance LCK scaling; subject to prototype tuning).*
+- **Unarmed/Fists**
+  - **Scales:** 70 STR / 30 AGI
+  - **Description:** Baseline melee (Blunt). *(Inherent to all characters).*
+- **Staff**
+  - **Scales:** 70 WIS / 30 INT
+  - **Description:** 2-Handed melee magic (Blunt/Magic).
+
+## Weapon Skills (Ranged)
+Ranged weapon skills govern projectiles and caster wands. 
+
 - **Bow**
   - **Scales:** 70 DEX / 30 STR
   - **Description:** Sustained ranged (Pierce).
 - **Crossbow**
   - **Scales:** 70 DEX / 30 AGI
   - **Description:** Burst ranged (Pierce).
-- **Unarmed/Fists**
-  - **Scales:** 70 STR / 30 AGI
-  - **Description:** Baseline melee (Blunt). *(Inherent to all characters).*
-
-## Caster Weapons
-Magic weapons provide auto-attacks and scaling for spellcasters.
-
-- **Staff**
-  - **Scales:** 70 WIS / 30 INT
-  - **Description:** 2-Handed melee magic (Blunt/Magic).
+- **Throwing**
+  - **Scales:** 70 DEX / 30 LCK
+  - **Description:** Ranged projectiles (Pierce/Blunt). High utility and critical synergy. *(Design Note: Deals ~25% less base damage to balance LCK scaling; subject to prototype tuning).*
 - **Wand**
   - **Scales:** 70 INT / 30 WIS
   - **Description:** 1-Handed ranged magic filler.
@@ -87,11 +93,11 @@ Magic schools govern elemental damage, healing, buffs, debuffs, and summoning. H
   - **Description:** Slows, crowd control, and damage. *(Design Note: Must include a 0-cast-time directional "Ice Slide" movement ability to facilitate kiting).*
 - **Lightning Magic**
   - **Scales:** 70 INT / 30 LCK
-  - **Description:** Volatile damage, chain effects, and shocks. (Luck represents the unpredictable nature of lightning arcs).
+  - **Description:** Volatile damage, chain effects, and shocks. *(Design Note: Deals ~25% less base damage to balance LCK scaling; subject to prototype tuning).*
 - **Light Magic**
   - **Scales:** 70 WIS / 30 INT
   - **Description:** Healing, buffs, and Light damage.
-- **Nature/Earth Magic**
+- **Nature Magic**
   - **Scales:** 70 WIS / 30 VIT
   - **Description:** Physical buffs, armor generation, and HoTs.
 - **Shadow Magic**
@@ -102,7 +108,7 @@ Magic schools govern elemental damage, healing, buffs, debuffs, and summoning. H
   - **Description:** Lifesteal, sustain, health-as-a-resource mechanics, and DoTs (Bleeds). *(Design Note: Must include an ability that changes DoT damage scaling for Bleed to VIT for this skill).*
 - **Dark Magic**
   - **Scales:** 70 INT / 30 VIT
-  - **Description:** Summoning minions, bone armor, and soul manipulation. (Distinct from Fire's INT/WIS split; reflects the physical toll of necromancy and bone-crafting).
+  - **Description:** Summoning minions, bone armor, and soul manipulation.
 
 ## Utility Skills
 Non-combat, tactical, or field-support skills that manipulate the battlefield, information, or party state outside of direct damage/mitigation.
