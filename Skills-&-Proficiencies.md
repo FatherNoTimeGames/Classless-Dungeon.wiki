@@ -8,11 +8,11 @@ This page defines the proficiency system. In **Classes Dungeon**, a "Skill" repr
 
 Skills have a maximum level cap of at least **20**. The gap between skill level thresholds required to unlock new abilities widens as the skill increases, ensuring that mastering a skill tree is a long-term campaign investment.
 
-## Leveling Through Use & Catch-Up
+## Leveling Through Use & Hub Catch-Up
 
-Skills level up strictly through active use in combat. However, to prevent players from feeling "locked in" to a single weapon type when facing specific enemy immunities (e.g., Skeletons resisting Slash damage), the game provides **Catch-Up Mechanics**.
-- **Hub Training Grounds:** Players can spend resources in the Hub to rapidly train secondary weapon skills to match their character's baseline level, allowing for tactical pivots between expeditions.
-- **Gear Affixes:** Equipment may grant temporary "+X to Skill Level" bonuses, allowing a character to punch above their weight class with an unfamiliar weapon.
+Skills level up strictly through active use in combat. However, to prevent players from feeling "locked in" to a single weapon type when facing specific enemy resistances, the game provides **Hub Catch-Up Mechanics**.
+- **Idle Training:** Recruits left behind in the Hub can be assigned to the Training Grounds to passively gain Skill XP in a chosen weapon/armor while the active party is in the dungeon.
+- **Resource Buy-In:** Players can spend a significant amount of gold/resources to instantly train a secondary skill. To preserve the value of active gameplay, this instant training is **capped at 50% of the character's highest skill level**. The final tiers of mastery must still be earned in the dungeon.
 
 ## Weapon Types vs. Use Case
 
