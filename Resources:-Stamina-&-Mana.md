@@ -2,7 +2,7 @@
 
 # Resources: Stamina & Mana
 
-This page details the dual-resource system used to fuel abilities in **Classes Dungeon**, bridging the gap between martial and magical combat. Core combat simulation rules for resource checks live in [[RTwP Combat Core]].
+This page details the dual-resource system used to fuel abilities in **Classless Dungeon**, bridging the gap between martial and magical combat. Core combat simulation rules for resource checks live in [[RTwP Combat Core]].
 
 ## Stamina (The Martial Pool)
 
