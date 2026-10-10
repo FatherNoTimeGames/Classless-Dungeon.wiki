@@ -2,7 +2,7 @@
 
 # Combat Log UI
 
-This page defines the player-facing combat log system. The combat log is a core transparency tool for **Classes Dungeon**. It must explain what happened, why it happened, and which system caused it.
+This page defines the player-facing combat log system. The combat log is a core transparency tool for **Classless Dungeon**. It must explain what happened, why it happened, and which system caused it.
 
 Core combat simulation rules live in [[RTwP Combat Core]].
 
