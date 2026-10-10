@@ -32,92 +32,60 @@ A block is a reusable `AffixBlock` Resource. Proposed Inspector field order:
 
 **Magnitude is fixed per block, not scaled per item.** A "+2 STR" block and a "+5 STR" block are two distinct authored blocks. This keeps authoring WYSIWYG in the Inspector (you see exactly what the item grants) at the cost of a larger library; we mitigate by only authoring the magnitudes we actually need. **[PROPOSED — low risk, but it is a library‑size tradeoff; say the word if you'd rather blocks carry a tier and read magnitude from a table.]**
 
-## [PROPOSED] Tier System & Per‑Item Budget
-
-Blocks are tiered so authored balance is a *counting* problem, not a spreadsheet problem. Each item has a Quality Tier (1–5); the tier caps how many blocks of each class it may carry.
-
-| Item Quality Tier | Minor | Major | Signature | Feel |
-|---|---|---|---|---|
-| 1 – Starter | 1 | 0 | 0 | one clean trick |
-| 2 – Standard | 2 | 0 | 0 | solid, unfocused |
-| 3 – Refined | 2 | 1 | 0 | a real build piece |
-| 4 – Notable | 1 | 2 | 1 | build‑defining |
-| 5 – Relic | 1 | 2 | 2 | the wow‑item |
-
-- **Minor** = small, safe, stat/utility nudges (+1/+2 stat, +5% speed).
-- **Major** = the workhorse modifiers (+10–15% conditional damage, +8% resist, resource cost cuts).
-- **Signature** = the rule‑benders (auto‑attack status override, on‑parry triggers, "Fireball costs 0 mana"). Limited to 1–2 per item *by design*, which is what keeps them feeling special without a numeric budget model.
-- The engine still hard‑clamps every cap (Dodge 75%, Crit 75% net, element 75%, Armor 75%) no matter how blocks stack — Band Discipline ([[Stat Math & Derived Values]]) is enforced at resolution, not authoring.
-
-This replaces a per‑item "power score" with a human‑readable quota. **[PROPOSED — confirm the shape, or tell me you'd rather have an explicit numeric budget per item.]**
-
 ## [PROPOSED] Tag Taxonomy
 
-`scope_tags` draw from orthogonal axes. A block lists **every axis it touches**; the engine matches an ability/item against all of them (AND). Blocks are not filed in a single bucket — a block can be skill-scoped *and* resource-modifying *and* status-conditioned at once. Every example below is tier-labeled (Minor / Major / Signature) so the relationship between *what a tag can express* and *how much power it carries* is visible at a glance. The seed list is expandable; this is the foundation.
+A block's `scope_tags` draw from orthogonal axes. A block lists **every scope axis it touches**; the engine matches an ability/item against all of them (AND). The "Axes Touched" column in the catalog below is *scope only* — what a block *changes* is its effect type (next section) and appears in the block text, not the axis cell. Global blocks carry no scope tag and read `— (global)`. Every example is tier-labeled so the link between *what a tag can express* and *how much power it carries* is visible at a glance. Seed lists are expandable.
 
-### Axis 1 — skill (merged: former school + weapon + support + armor)
-Values are the canonical entries of [[Skill List]] (sword, axe, club, dagger, polearm, whip, unarmed, staff, bow, crossbow, throwing, wand, 1h, shield, fencer, dual_wield, 2h, heavy_armor, medium_armor, light_armor, fire_magic, frost_magic, lightning_magic, light_magic, nature_magic, shadow_magic, blood_magic, dark_magic, perception, first_aid, beast_taming, stealth). One axis serves all four former categories because all skills behave identically. Tooltip prefix: **"Your [Skill] abilities…"**
+### Part A — Axis Reference (the grammar contract)
 
-| Tier | Example block |
-|---|---|
-| Minor | "Your Shield abilities generate +25% Threat." |
-| Minor | "Stamina costs of your 1-Handed abilities −10%." *(skill + resource)* |
-| Major | "Your Sword abilities deal +10% damage." |
-| Major | "Your Fire Magic abilities cost 15% less Mana." *(skill + resource)* |
-| Major | "Your Heavy Armor abilities grant +10 additional Armor Rating." |
-| Major | "Your Light Magic heals restore +10% more." *(skill + function)* |
-| Signature | "Spend Health instead of Mana for your Fire Magic abilities." *(skill + resource — the wow conversion)* |
+The prefix a block uses tells the player *exactly* how wide its net is. This is the layer that makes the system legible enough to headline.
 
-### Axis 2 — damage type
-Values are the damage types of [[Core Stats & Progression]] (slash, pierce, blunt, fire, frost, lightning, holy, shadow, nature, blood, dark). Scopes to **all damage of that type the character deals, including auto-attacks** — this is the axis that deliberately crosses the auto-attack boundary (auto-attacks deal damage; they just never apply status, which is Axis 3's job). Tooltip prefix: **"[Type] damage you deal…"**
+| Axis | Scope values (seed) | How to read the prefix |
+|---|---|---|
+| **skill** | every [[Skill List]] entry (sword, axe, club, dagger, polearm, whip, unarmed, staff, bow, crossbow, throwing, wand, 1h, shield, fencer, dual_wield, 2h, heavy_armor, medium_armor, light_armor, fire_magic, frost_magic, lightning_magic, light_magic, nature_magic, shadow_magic, blood_magic, dark_magic, perception, first_aid, beast_taming, stealth) | **"Your [Skill] abilities …"** — one skill line only; never touches auto-attacks, never touches other lines that share a damage type. |
+| **damage type** | the [[Core Stats & Progression]] types (slash, pierce, blunt, fire, frost, lightning, holy, shadow, nature, blood, dark) | **"[Type] damage you deal …"** — global to that type, *including* auto-attacks of that type (the one axis that deliberately crosses the auto-attack boundary; it boosts auto-attack *damage*, never status — see QD). |
+| **status** | ids/categories from [[Status Effects Schema]] (burn, bleed, stun, poison, marked, …) | as a *condition*: **"Against [Status] targets …"**; as an *object of apply/consume* it appears inside the sentence, not as a prefix. |
+| **function** | damage, heal, buff, debuff, cc, dot, hot, shield, mobility, summon, info, threat, resource | **"Your [function] abilities …"** — by what an ability *does*, across all skill lines. |
+| **resource** | stamina, mana, health | as a *filter*: **"Abilities that [resource condition] …"**; as the *thing modified* (cost/regen/pool) it appears inside the sentence. |
+| **— (global)** | no scope tag | plain statement; applies to the character everywhere (flat stats, global mitigation, trigger blocks). Slot restrictions are a separate field and do not appear here. |
 
-| Tier | Example block |
-|---|---|
-| Minor | "Slash damage you deal +5%." |
-| Major | "Fire damage you deal +12%." |
-| Signature | "Pierce damage you deal ignores 10% of the target's Armor." |
+### Part B — Block Catalog (sorted by tier)
 
-### Axis 3 — status
-Values are status ids or status *categories* from [[Status Effects Schema]] (burn, bleed, stun, poison, marked, …). Covers three verbs: **apply** (grant an ability a status), **interact** (extend/modify an existing status), and **condition-on** (read a status off a target to gate an effect — this is where "vs Burning" lives). Consume/transfer blocks **must name the payoff**; a dangling "consume X" is invalid authoring. Tooltip prefixes: **"Your [scope] abilities apply [Status] on hit."** / **"Against [Status] targets, …"** / **"On [event], consume all [Status] stacks to [payoff]."**
+| Tier | Axes Touched | Example Block |
+|---|---|---|
+| Minor | skill | "Your Shield abilities generate +25% Threat." |
+| Minor | skill | "Stamina costs of your 1-Handed abilities −10%." |
+| Minor | damage type | "Slash damage you deal +5%." |
+| Minor | status | "Your Burn effects last +2s." |
+| Minor | function | "Your mobility abilities have 10% less cooldown." |
+| Minor | — (global) | "+2 DEX." *(slot-restricted to weapons via slot_restrictions, not via scope)* |
+| Minor | — (global) | "Physical damage taken −5%." |
+| Major | skill | "Your Sword abilities deal +10% damage." |
+| Major | skill | "Your Fire Magic abilities cost 15% less Mana." |
+| Major | skill | "Your Heavy Armor abilities grant +5% physical damage reduction." *(derived % per QB)* |
+| Major | skill, function | "Your Light Magic heals restore +10% amount." |
+| Major | damage type | "Fire damage you deal +12%." |
+| Major | status | "Against Burning targets, damage +15%." |
+| Major | function | "Your heal abilities restore +10% amount." |
+| Major | function | "Your mobility abilities have 15% less cooldown." |
+| Major | resource | "Spells that cost Mana have their cooldown reduced 10%." |
+| Major | — (global) | "+8% Magic Resist." |
+| Signature | skill | "Spend Health instead of Mana for your Fire Magic abilities." |
+| Signature | damage type | "Pierce damage you deal ignores 10% of the target's Armor." |
+| Signature | function | "Your CC abilities +1s duration." *(CC duration is potent → top tier)* |
+| Signature | — (global) | "On crit, consume all Burn stacks to deal +200% weapon damage." *(consume names its payoff — authoring rule)* |
+| Signature | — (global) | "Your abilities apply Poison on hit." *(apply is an effect; scope is global)* |
 
-| Tier | Example block |
-|---|---|
-| Minor | "Your Burn effects last +2s." *(interact/extend)* |
-| Major | "Against Burning targets, damage +15%." *(condition-on — the relocated "vs Burning")* |
-| Major | "Your Sword abilities apply Bleed on hit." *(apply — abilities may carry status; auto-attacks still may not)* |
-| Signature | "On crit, consume all Burn stacks to deal +200% weapon damage." *(consume + payoff)* |
-| Signature | "Your abilities apply Poison on hit." *(apply, broad scope)* |
+### Tooltip Grammar Contract
 
-### Axis 4 — ability function
-Values: damage, heal, buff, debuff, cc, dot, hot, shield, mobility, summon, info, threat, resource. Scopes by *what an ability does*, independent of which skill line or damage type it carries. Tooltip prefix: **"Your [function] abilities…"**
+- **"Your [Skill] abilities …"** → one skill line's abilities only.
+- **"[Type] damage you deal …"** → that damage type everywhere, auto-attacks included.
+- **"Your [function] abilities …"** → by what the ability does, across lines.
+- **"Against [Status] targets …"** → a condition gate.
+- **"On [event], consume all [Status] stacks to [payoff]."** → consume blocks always state the buy; a dangling "consume X" is invalid authoring.
+- **Mitigation blocks** read in derived % by default ("Physical damage taken −5%"); the player-facing **Total Armor Rating** is surfaced transparently in a mitigation breakdown tooltip (mirroring the locked Dodge tooltip), not on the block itself.
 
-| Tier | Example block |
-|---|---|
-| Minor | "Your mobility abilities have 10% less cooldown." |
-| Major | "Your heal abilities restore +10% amount." |
-| Major | "Your mobility abilities have 15% less cooldown." |
-| Signature | "Your CC abilities +1s duration." *(CC duration is potent → top tier)* |
-
-### Axis 5 — resource
-Values: stamina, mana, health. Modifies cost, regeneration, or pool, optionally scoped by another axis. Tooltip prefix varies with scope.
-
-| Tier | Example block |
-|---|---|
-| Minor | "Mana regeneration +5%." *(unscoped/global)* |
-| Major | "Mana costs of your Fire Magic abilities −10%." *(resource + skill)* |
-| Signature | "Your next ability after consuming a Health orb costs 0 Mana." *(resource + trigger-style)* |
-
-### Tooltip Grammar (the readability contract)
-The prefix a block uses tells the player *exactly* how wide its net is. This is the part that makes the system a selling point rather than a footnote:
-
-- **"Your [Skill] abilities …"** → scoped to one skill line's abilities only. Does not touch auto-attacks, does not touch other lines that happen to share a damage type.
-- **"[Type] damage you deal …"** → global to that damage type, *including* auto-attacks of that type.
-- **"Your [function] abilities …"** → scoped by what the ability does, across all lines.
-- **"Against [Status] targets …"** → a condition gate; the effect fires only when the target carries that status.
-- **"On [event], consume all [Status] stacks to [payoff]."** → consume blocks always state the buy.
-- **Mitigation blocks** express the **player-facing derived value** by default ("Physical damage taken −5%", "Fire damage taken −8%") rather than raw Armor Rating, because the derived number is what the player feels and what the Dodge/Armor tooltips already speak in. Flat-input phrasing ("+X Armor Rating") is reserved for blocks that are explicitly feeding the armor formula and is labeled as such. *(Micro-decision — see Q-B.)*
-
-A block may carry tags on several axes at once; the tooltip reads as one sentence, the engine reads it as an AND across axes. That composition is the depth: a single "Fire Magic" item and a single "fire damage" item behave differently *because the tags differ*, not because the engine has special cases.
+A block may carry tags on several scope axes at once; the tooltip reads as one sentence, the engine reads it as an AND across axes. That composition is the depth: a "Fire Magic" item and a "fire damage" item behave differently *because the tags differ*, not because the engine has special cases.
 
 ## [PROPOSED] Effect Library (Seed Categories)
 
