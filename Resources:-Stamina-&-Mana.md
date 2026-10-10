@@ -8,7 +8,7 @@ This page details the dual-resource system used to fuel abilities in **Classless
 
 Stamina functions as a fast-cycling utility pool for physical and martial abilities.
 
-- **Base Capacity:** 100.
+- **Base Capacity:** 100. Stamina is intentionally flat and rarely increased by gear or stats.
 - **Regeneration:** Fast base regeneration rate. It is not governed by a core stat.
 - **Usage:** Consumed by martial abilities that explicitly cost Stamina.
 - **Auto-Attacks:** Auto-attacks cost 0 Stamina.
@@ -20,8 +20,8 @@ Stamina functions as a fast-cycling utility pool for physical and martial abilit
 
 Mana is the deep reserve required for spellcasting and magical manipulation.
 
-- **Maximum Mana:** Scales primarily with **INT** (Intellect).
-- **Mana Regeneration:** Scales primarily with **WIS** (Wisdom).
+- **Maximum Mana:** Scales primarily with **INT** (Intellect). Characters who rely on large burst spells, expensive AoEs, or deep magical reserves benefit most from INT.
+- **Mana Regeneration:** Scales primarily with **WIS** (Wisdom). Characters who rely on sustained healing, continuous buffing, frequent debuffing, or long magical uptime benefit most from WIS.
 - **Usage:** Consumed by spells, magical buffs, magical debuffs, healing magic, and other explicitly mana-cost abilities.
 - **Regeneration Pace:** Mana regenerates more slowly than Stamina.
 - **Modifier Support:** Maximum Mana and regeneration can be modified by gear, skills, or status effects where specified.
