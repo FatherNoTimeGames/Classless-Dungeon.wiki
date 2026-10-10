@@ -2,7 +2,7 @@
 
 # Design Principles
 
-This page defines the non-negotiable creative and systemic tenets of **Classes Dungeon**. All design decisions, feature requests, and content additions must align with these principles. If a proposal conflicts with them, it requires explicit justification and team consensus to proceed.
+This page defines the non-negotiable creative and systemic tenets of **Classless Dungeon**. All design decisions, feature requests, and content additions must align with these principles. If a proposal conflicts with them, it requires explicit justification and team consensus to proceed.
 
 ## Core Philosophy
 - **Systems Mastery Over Narrative:** The primary player satisfaction comes from understanding, optimizing, and executing interlocking systems—not from story beats or character arcs. Lore serves context, not motivation.
