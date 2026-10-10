@@ -17,7 +17,7 @@ The GCD prevents ability spam while enabling fluid combos. It is a soft cooldown
 
 - **Scope:** The GCD governs abilities, consumables, and activated items. It does **not** govern auto-attacks, which run on an independent per-weapon auto-attack timer (see [[Weapon Data Model]]). The two systems are orthogonal: a unit can auto-attack on its weapon timer while simultaneously being on GCD for abilities.
 - **Base Duration:** 1.2 seconds, tunable.
-- **Exceptions:** Movement, dodges, interrupts, auto-attacks, and abilities tagged `No GCD` do not trigger the GCD.
+- **Exceptions:** Movement, dodges, interrupts, auto-attacks, auto-attack toggles, and abilities tagged `No GCD` do not trigger the GCD.
 - **Visibility:** The UI must clearly show remaining GCD for the selected unit and party frames where useful.
 - **Pause Interaction:** Pause commands do not bypass the GCD. If a commanded action is legally usable outside the GCD, it may execute immediately. Otherwise, it waits until the unit can legally perform it.
 
@@ -67,16 +67,20 @@ When an incoming attack successfully bypasses a target's Dodge (Avoidance), it i
 - **Parry (Secondary Avoidance):** Governed strictly by the target's **equipped Weapon Skill Level**.
   - *Formula:* `Weapon Skill Level × 0.5`. Cap: 25%.
   - *Effect:* If Parry triggers, it **fully mitigates** the incoming damage. Parry itself grants no counter-attack or GCD reset by default. A character may unlock a passive ability (via [[Abilities & Spells]]) that grants a free counter-attack upon a successful Parry. The counter-attack is a **free instant attack** that bypasses both the GCD and the auto-attack timer.
-- **Block (Partial Mitigation):** Governed by the base **Block Chance** of an equipped Shield, plus any modifiers from abilities or gear.
-  - *Cap:* 30% total Block Chance.
-  - *Effect:* If Block triggers, it **mitigates 50%** of the incoming damage. Block does **not** prevent "On Hit" status application: the weapon still made contact, so On-Hit statuses apply at full strength and duration.
+- **Block (Partial Mitigation):** Governed by the base **Block Chance** of an equipped Shield, plus any modifiers from abilities, gear, or passives.
+  - *Block Chance Cap:* 30% total Block Chance.
+  - *Base Block Mitigation:* 30%.
+  - *Shield Support Skill Bonus:* +1% Block Mitigation per Shield skill level, max +20% at skill level 20.
+  - *Permanent Soft Cap:* 60% Block Mitigation from permanent sources such as Shield skill, gear affixes, and passives.
+  - *Absolute Hard Cap:* 75% Block Mitigation. Temporary long-cooldown abilities may exceed the 60% soft cap, but never the 75% hard cap.
+  - *Effect:* If Block triggers, it mitigates incoming damage by the unit's current Block Mitigation value. Block does **not** prevent "On Hit" status application: the weapon still made contact, so On-Hit statuses apply at full strength and duration.
 - **Attack Tags:** Attacks and abilities may carry defensive bypass tags that override the rolls above. Tags must be communicated via telegraphs per the readability rules.
   - `Unblockable`: ignores Block (typically telegraphed boss heavy attacks).
   - `Unavoidable`: ignores Dodge, Parry, and Block; resolves directly against mitigation. Ground-targeted AoE effects are inherently Unavoidable.
 - **Armor (Physical Mitigation):** Applied after avoidance rolls. Governed by equipped Armor pieces and **Heavy Armor proficiency**.
   - *Formula:* `(Total Armor Rating / 2) + (Heavy Armor Skill Level × 0.5)`. Cap: 75%.
   - *Effect:* Reduces incoming Physical damage (Slash, Pierce, Blunt) by the calculated percentage.
-- **Magic Resistance (Elemental Mitigation):** Applied against magical damage (Fire, Frost, etc.).
+- **Magic Resistance (Elemental Mitigation):** Applied against magical damage (Fire, Frost, Lightning, Holy, Nature, Dark, etc.).
   - *Blanket Mitigation:* Governed by **WIS** (`WIS × 1.5`, Cap 40%). Applies to all elemental damage types.
   - *Specific Mitigation:* Specific elemental resistances (e.g., +20% Fire Resist) are not derived from stats. They are granted exclusively by specific gear affixes, passives, or status effects.
   - *Total Element Cap:* The sum of Blanket and Specific resistance for any single element is capped at **75%**.
@@ -114,7 +118,7 @@ When the game is paused, a Command Menu opens automatically. The same pause butt
 ### Available Commands
 
 - **Move To:** Move to a point, ally, or enemy position.
-- **Attack Target:** Attack the selected target. This covers immediate focus needs during pause.
+- **Attack Target:** Attack the selected target. This enables Auto-Attack against that target and covers immediate focus needs during pause. Issuing this command while Stealthed breaks Stealth unless the command or ability is explicitly tagged `stealth_safe`.
 - **Cast Ability:** Use a specific ability on self, target, or point as appropriate.
 - **Use Item:** Use a consumable or usable item. Items are drawn from the shared party inventory (see [[Classless Characters]]).
 - **Hold Position:** Do not move. Other behavior may continue according to Directives unless further ordered.
@@ -145,7 +149,7 @@ Stamina represents physical exertion and martial endurance.
 - **Regeneration:** Regenerates quickly after a short delay; faster than Mana regeneration.
 - **No Stat Governance:** No core stat governs Stamina capacity or regeneration. Modifications come only from explicit gear, skills, or status effects where those systems specify it.
 - **Equipment Penalties:** Armor or equipment may add Stamina costs or regeneration penalties where explicitly defined by [[Equipment & Build Synergy]].
-- **Not a Defense Tax:** Stamina is not consumed by dodge, parry, or block unless an ability explicitly says so.
+- **Not a Defense Tax:** Stamina is not consumed by dodge, parry, block, or auto-attack unless an ability explicitly says so.
 
 ### Mana
 
@@ -179,7 +183,7 @@ Hit chance should be important, but it should not become the primary gate for al
 
 Example:
 
-```
+```text
 Attacker Accuracy (Sword Skill Level 15 + 0 modifiers): 15
 Target Dodge (AGI + Light Armor): 25%
 Final Hit Chance: 100% + 15 - 25 = 90%
@@ -192,22 +196,56 @@ When an attack lands (bypasses Dodge), the engine resolves damage in this strict
 1. **Raw Damage:** Base weapon or spell damage + stat scaling + ability multipliers. Hybrid damage types use Split Calculation here (see [[Core Stats & Progression]]).
 2. **Critical Strike Check:** Attacker's LCK-derived crit chance vs defender's Anti-Crit. On crit, damage is multiplied by the critical multiplier (2.0×).
 3. **Parry Check:** If triggered, damage becomes 0 and the attack ends.
-4. **Block Check:** If triggered, damage is reduced by 50%.
+4. **Block Check:** If triggered, damage is reduced by the defender's current Block Mitigation value.
 5. **Mitigation Check:** Remaining damage is reduced by Armor % (physical types) or Magic Resistance % (elemental types, including specific elemental resistances).
 6. **Flat Effects (last):** Shields/absorbs (see [[Status Effects Schema]]) and any future flat damage modifiers apply after all percentage steps, because flat effects are order-sensitive.
 7. **Final Damage:** Applied to the target's health pool.
 
 _Note on order:_ Steps 2–5 are purely multiplicative, so their sequence does not change the final number (multiplication is commutative). The documented order exists for combat-log readability and to define where flat effects (step 6) slot in.
 
+## Periodic Effects (DoTs, HoTs, and Shields)
+
+Periodic effects are status effects that repeat over time, such as Burn, Bleed, healing-over-time effects, resource drains, resource gains, and shields. They are not attacks.
+
+- **No Hit Roll:** Periodic ticks do not roll to hit. They cannot be dodged, parried, or blocked. The original application already happened.
+- **Damage Tick Mitigation:**
+  - Physical damage ticks normally use the target's Armor mitigation.
+  - If the status has `ignores_armor = true`, physical damage ticks skip Armor.
+  - Elemental damage ticks normally use the target's Magic Resistance for that element.
+  - If the status has `ignores_magic_resistance = true`, elemental damage ticks skip Magic Resistance.
+  - After percentage mitigation, flat absorbs and shields apply last, following step 6 of the Damage Calculation Order.
+- **Critical Strikes:** If the status has `allow_crit = true`, each damage or healing tick can crit. Ticks use the source unit's Critical Strike Chance against the target's Anti-Crit. The critical multiplier is 2.0×.
+- **Threat:** Damage ticks generate threat normally: 1 damage = 1 threat. Healing ticks generate healing threat only for effective healing. Overhealing generates no threat.
+- **Resource Ticks:** Resource drain and resource gain ticks do not use mitigation or crit by default. They are utility effects, not damage or healing. If a future effect needs to crit or mitigate, it must be explicitly authored as an exception.
+- **Status Application Ticks:** If a periodic tick applies another status, that application is guaranteed subject to immunities and thresholds. There is no secondary proc roll.
+- **Shields/Absorbs:** Shield statuses reduce incoming damage after percentage mitigation. They deplete according to their authored absorb amount and categories.
+
 ## Auto-Attack
 
-Every unit has a default Auto-Attack using their equipped weapon (or the Unarmed/Fists skill if unarmed).
+Every unit has a default **Auto-Attack** using their equipped weapon, or the Unarmed/Fists skill if unarmed.
 
+- **Universal Toggleable Ability:** Auto-Attack is a universal ability. It can be assigned to the hotbar like any other ability.
+- **Toggle Behavior:** Right-clicking an enemy with mouse, or using the controller engage input, toggles Auto-Attack on against that target. Disengaging, losing range, or gaining Stealthed toggles Auto-Attack off.
 - **Cost:** 0 Stamina, 0 Mana.
-- **Auto-Attack Timer:** Each weapon authors an auto-attack speed (seconds per swing, see [[Weapon Data Model]]). Auto-attacks fire on this independent timer and do **not** trigger or respect the GCD. The GCD and the auto-attack timer are orthogonal systems.
+- **GCD:** Auto-attacks do **not** trigger or respect the GCD. They run on the weapon's independent auto-attack timer.
 - **Damage:** 100% of the equipped weapon's base damage range, scaled by that weapon's authored 70/30 stat profile. Formula: `base_damage × (0.7 × primary_stat/10 + 0.3 × secondary_stat/10)`. (Provisional; see [[Weapon Data Model]].)
-- **Status Effects:** Auto-attacks deal the weapon's authored damage type(s) but do **not** apply status effects. Status effects (DoTs, debuffs, buffs) are applied exclusively by abilities, consumables, and explicit effects. A weapon may deal Fire damage on auto-attack without applying Burn; Burn comes from a Fire Magic ability.
-- **Movement:** Movement does **not** cancel or pause the auto-attack timer. The rhythm continues while walking.
-- **Stealth:** Auto-attacks **break** Stealthed targeting state. A unit that is Stealthed and whose auto-attack timer fires will exit Stealth. Abilities that suppress the auto-attack timer (e.g., Feint) allow Stealth to persist until the unit takes a deliberate offensive action.
-- **Range & Delivery:** Determined by the equipped weapon. Melee weapons deliver melee auto-attacks; wands, bows, crossbows, and throwing weapons deliver ranged auto-attacks (projectiles, subject to Accuracy vs Dodge and line of sight). Staves are melee weapons.
-- **Caster Filler:** Auto-attacks guarantee that resource-starved casters always contribute baseline damage. Magic weapons scale like any other weapon (e.g., wand INT profile; staff WIS/INT profile).
+- **Status Effects:** Auto-attacks deal the weapon's authored damage type(s) but do **not** apply status effects. Status effects come exclusively from abilities, consumables, and explicit effects. A weapon may deal Fire damage on auto-attack without applying Burn; Burn comes from a Fire Magic ability.
+- **Movement:** Movement does **not** cancel or pause the auto-attack timer while Auto-Attack is enabled.
+- **Skill XP:** Auto-attacks count as use of the equipped weapon skill or Unarmed/Fists for the purposes of the [[Skills & Proficiencies]] Skill XP Pool, provided the Meaningful Contribution Threshold is met.
+- **Stealth Interaction:** Any Auto-Attack that deals damage breaks Stealthed. Gaining Stealthed disables Auto-Attack. Auto-Attack remains disabled while the unit is Stealthed. Removing Stealthed does not automatically re-enable Auto-Attack.
+
+## Stealth
+
+Stealth is a targeting state, not simply a visual effect. It is governed by the `Stealthed` value in `targeting_state` on [[Status Effects Schema]].
+
+- **Stealthed State:** A Stealthed unit is hidden from enemy AI and normal player reticles unless detected by an explicit effect, skill, or enemy behavior.
+- **Auto-Attack Suppression:** Gaining Stealthed disables Auto-Attack. Auto-Attack cannot fire while the unit is Stealthed.
+- **Breaking Stealth:** Stealthed is removed when the Stealthed unit:
+  - Takes damage from any source, including periodic damage ticks.
+  - Deals damage with an attack.
+  - Performs an attack, including an auto-attack, counter-attack, or ability attack.
+  - Uses an ability or item that is not explicitly tagged `stealth_safe`.
+  - Performs any other action designated as hostile or stealth-breaking.
+- **Stealth-Safe Actions:** Abilities, items, or commands may carry the `stealth_safe` tag. A `stealth_safe` action does not break Stealth by itself unless it also deals damage or is otherwise designated as stealth-breaking.
+- **Movement:** Ordinary movement does **not** break Stealth by default. This is a provisional prototype rule and may be tuned later. Movement abilities or forced-motion effects may break Stealth if explicitly authored.
+- **Re-Enablement:** Removing Stealthed does not automatically re-enable Auto-Attack. The player must re-engage the target or toggle Auto-Attack back on.
