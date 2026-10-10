@@ -98,6 +98,7 @@ Threat is the combat system's targeting pressure layer. It is exposed to [[AI Di
 - **Threat Reduction:** Threat reduction, threat transfer, and threat decay are possible through abilities, gear, or status effects where explicitly defined.
 - **Inspectable Values:** Threat values must be inspectable in debug and usable by Directive conditions.
 - **No Class Assumptions:** Threat behavior emerges from builds, abilities, gear, and Directives—not from class labels.
+- **Stealth and Threat:** Combat-forced Stealth does not clear threat. A Stealthed unit remains in threat tables but is not a valid target while Stealthed. Non-combat regular stealth does not alter threat.
 
 ## Pause Commands
 
@@ -238,14 +239,18 @@ Every unit has a default **Auto-Attack** using their equipped weapon, or the Una
 
 Stealth is a targeting state, not simply a visual effect. It is governed by the `Stealthed` value in `targeting_state` on [[Status Effects Schema]].
 
-- **Stealthed State:** A Stealthed unit is hidden from enemy AI and normal player reticles unless detected by an explicit effect, skill, or enemy behavior.
-- **Auto-Attack Suppression:** Gaining Stealthed disables Auto-Attack. Auto-Attack cannot fire while the unit is Stealthed.
+- **Stealth Sources:**
+  - **Non-combat regular stealth:** Every character has, or will have, a baseline regular stealth ability for out-of-combat use. It is disabled once combat begins and does not grant combat Stealthed. The exact ability entry is deferred to the ability design pass.
+  - **Combat stealth:** Granted only by explicit abilities, effects, or equipment. Combat stealth applies the `Stealthed` targeting state for its authored duration.
+- **Stealthed State:** A Stealthed unit is hidden from enemy AI and normal player reticles unless detected, and is not a valid target for normal combat targeting while Stealthed.
+- **Threat Preservation:** Combat stealth does not clear threat. The Stealthed unit remains in enemy threat tables, but cannot be selected as a valid target while Stealthed. When Stealth ends, or if an explicit effect detects or reveals the unit, normal threat targeting resumes.
+- **Auto-Attack Suppression:** Gaining Stealthed disables Auto-Attack. Auto-Attack cannot fire while Stealthed.
+- **Damage-over-Time Attribution:** Periodic damage already applied by the unit before it became Stealthed does not break Stealth when it ticks. Those ticks still count as damage dealt by the original source for threat generation and any damage tracking. Damage tracking systems may exist later, but the engine must preserve source attribution.
 - **Breaking Stealth:** Stealthed is removed when the Stealthed unit:
   - Takes damage from any source, including periodic damage ticks.
-  - Deals damage with an attack.
-  - Performs an attack, including an auto-attack, counter-attack, or ability attack.
+  - Performs an attack that deals damage, including an auto-attack, counter-attack, or ability attack.
   - Uses an ability or item that is not explicitly tagged `stealth_safe`.
   - Performs any other action designated as hostile or stealth-breaking.
 - **Stealth-Safe Actions:** Abilities, items, or commands may carry the `stealth_safe` tag. A `stealth_safe` action does not break Stealth by itself unless it also deals damage or is otherwise designated as stealth-breaking.
-- **Movement:** Ordinary movement does **not** break Stealth by default. This is a provisional prototype rule and may be tuned later. Movement abilities or forced-motion effects may break Stealth if explicitly authored.
+- **Movement:** Ordinary movement does not break Stealth by default. This is a provisional prototype rule and may be tuned later. Movement abilities or forced-motion effects may break Stealth if explicitly authored.
 - **Re-Enablement:** Removing Stealthed does not automatically re-enable Auto-Attack. The player must re-engage the target or toggle Auto-Attack back on.
