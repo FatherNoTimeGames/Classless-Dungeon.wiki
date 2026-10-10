@@ -80,7 +80,7 @@ When an incoming attack successfully bypasses a target's Dodge (Avoidance), it i
 - **Armor (Physical Mitigation):** Applied after avoidance rolls. Governed by equipped Armor pieces and **Heavy Armor proficiency**.
   - *Formula:* `(Total Armor Rating / 2) + (Heavy Armor Skill Level × 0.5)`. Cap: 75%.
   - *Effect:* Reduces incoming Physical damage (Slash, Pierce, Blunt) by the calculated percentage.
-- **Magic Resistance (Elemental Mitigation):** Applied against magical damage (Fire, Frost, Lightning, Holy, Nature, Dark, etc.).
+- **Magic Resistance (Magical Mitigation):** Applied against magical damage, including elemental types (Fire, Frost, Lightning, Holy, Nature, Dark) and generic magic effects with no specific element.
   - *Blanket Mitigation:* Governed by **WIS** (`WIS × 1.5`, Cap 40%). Applies to all elemental damage types.
   - *Specific Mitigation:* Specific elemental resistances (e.g., +20% Fire Resist) are not derived from stats. They are granted exclusively by specific gear affixes, passives, or status effects.
   - *Total Element Cap:* The sum of Blanket and Specific resistance for any single element is capped at **75%**.
