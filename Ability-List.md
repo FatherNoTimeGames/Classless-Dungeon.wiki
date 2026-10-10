@@ -26,7 +26,7 @@ The following abilities are implemented in the V1 Prototype to test the core com
 
 ### 4. Shield (Support)
 *   **Level 1 - Bulwark Slam (Active):** (Stamina) Blunt damage. Interrupts enemy casts and generates high Threat.
-*   **Level 2 Choice A - Aegis Interception (Active):** (Stamina) Targets an ally. Intercepts the next single-target physical attack directed at them, mitigating it with your Block/Armor.
+*   **Level 2 Choice A - Shield Charge (Active):** (Stamina) Dashes forward, dealing Blunt damage and applying `Stun` (CC Threshold check) to the first enemy hit.
 *   **Level 2 Choice B - Reinforced Bulwark (Passive):** Increases Block mitigation value from 50% to 60%.
 
 ### 5. Heavy Armor (Armor)
@@ -35,23 +35,23 @@ The following abilities are implemented in the V1 Prototype to test the core com
 *   **Level 2 Choice B - Unbreakable (Passive):** Grants immunity to Knockback and reduces Stun duration by 50%.
 
 ### 6. Light Armor (Armor)
-*   **Level 1 - Tumble (Active):** (Stamina) Rolls through enemies, granting 0.5s of invulnerability (i-frames).
+*   **Level 1 - Tumble (Active):** (Stamina) Rolls forward a set distance, passing through enemies.
 *   **Level 2 Choice A - Feint (Active):** (Stamina) Drops all Threat to 0. Grants `Stealthed` status (Untargetable) for 3 seconds.
 *   **Level 2 Choice B - Evasion Mastery (Passive):** Increases Dodge Chance cap by 5% and grants +5% Movement Speed.
 
 ### 7. Fire Magic (Magic)
-*   **Level 1 - Cinder Dart (Active / Cantrip):** (Mana) Ranged projectile. Deals Fire damage and applies `Burn` (Magical DoT).
+*   **Level 1 - Fireball (Active / Cantrip):** (Mana) Ranged projectile. Deals Fire damage and applies `Burn` (Magical DoT).
 *   **Level 2 Choice A - Magma Fissure (Active):** (Mana) AoE ground-targeted circle. Tagged **`Unavoidable`** (bypasses Dodge/Parry/Block).
 *   **Level 2 Choice B - Ignite (Passive):** Critical Strikes against Burning targets deal an additional 50% damage (2.5x total multiplier).
 
 ### 8. Light Magic (Magic)
-*   **Level 1 - Radiant Rebuke (Active / Cantrip):** (Mana) Ranged Holy projectile. Low cost, fast cast.
-*   **Level 2 Choice A - Sanctified Light (Active):** (Mana) Single-target large heal. Generates **1.5x Threat**, split evenly across engaged enemies.
+*   **Level 1 - Sanctified Light (Active):** (Mana) Single-target large heal. Generates **1.5x Threat**, split evenly across engaged enemies.
+*   **Level 2 Choice A - Radiant Rebuke (Active):** (Mana) Ranged Holy projectile. Low cost, fast cast.
 *   **Level 2 Choice B - Aura of Warding (Passive):** Grants a persistent aura that increases Magic Resistance for self and nearby allies by 5%.
 
 ### 9. Perception (Utility)
 *   **Level 1 - Scrutiny (Active):** (No Cost) Instantly reveals target's resistances, vulnerabilities, and immunities.
-*   **Level 2 Choice A - Target Painter (Active):** (Stamina) Applies `Marked` status. Target takes +10% damage, and party generates 20% less Threat against it.
+*   **Level 2 Choice A - Mark Target (Active):** (Stamina) Applies `Marked` status. Target takes +10% damage from the caster.
 *   **Level 2 Choice B - Weak Point Analysis (Passive):** Attacks against `Marked` or `Analyzed` targets gain +10% Accuracy and +10% Armor Penetration.
 
 ---
