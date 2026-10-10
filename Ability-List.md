@@ -34,6 +34,7 @@ The following abilities are implemented in the V1 Prototype to test the core com
 - **Damage Cantrips (5% of L1 Mana / ~4 Mana):** Highly spammable fillers that can be cast almost every GCD without draining the mana pool.
 - **Healing Cantrips (~15-20% of L1 Mana / ~12-15 Mana):** Slightly less spammable to prevent heal-spamming and manage healing threat.
 - **Heavy Hitters (30-40% of L1 Pool / 25-35 Stamina/Mana):** Cooldown-style abilities used 2 or 3 times per fight.
+- **Damage Classification:** Every damaging V1 ability should carry an innate `physical` or `magical` classification tag, or both if it has mixed damage pockets. Auto-attacks inherit their classification from the equipped weapon's authored damage pockets. Periodic damage effects inherit their classification from the status definition in [[Status Effects Schema]].
 
 ### 1. Sword (Weapon)
 
