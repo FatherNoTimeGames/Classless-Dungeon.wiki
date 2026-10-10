@@ -19,7 +19,7 @@ Every weapon item carries the following authored fields:
 
 ## Damage Formula (Auto-Attack)
 
-```
+```text
 auto_attack_damage = base_damage × (0.7 × primary_stat/10 + 0.3 × secondary_stat/10)
 ```
 
@@ -70,11 +70,15 @@ Individual items may deviate (e.g., a "Swift Rapier" at 0.7s, a "Colossal Maul" 
 
 ## Auto-Attack Rules
 
+- Auto-Attack is a universal toggleable ability. It can be assigned to the hotbar.
+- Right-clicking an enemy with mouse, or using the controller engage input, toggles Auto-Attack on against that target.
 - Auto-attacks fire on the weapon's independent timer. They do **not** trigger or respect the GCD.
-- Movement does **not** cancel or pause the auto-attack timer.
-- Auto-attacks **break** Stealthed targeting state. (Abilities that suppress the auto-attack timer, such as Feint, allow Stealth to persist.)
+- Movement does **not** cancel or pause the auto-attack timer while Auto-Attack is enabled.
+- Auto-attacks **break** Stealthed targeting state when they deal damage.
+- Gaining Stealthed disables Auto-Attack. Auto-Attack remains disabled while Stealthed. Removing Stealthed does not automatically re-enable Auto-Attack.
 - Auto-attacks deal the weapon's authored damage type(s) but do **not** apply status effects. Status effects come exclusively from abilities, consumables, and explicit effects.
 - Auto-attacks cost 0 Stamina and 0 Mana.
+- Auto-attacks count as use of the equipped weapon skill or Unarmed/Fists for the [[Skills & Proficiencies]] Skill XP Pool, provided the Meaningful Contribution Threshold is met.
 
 ## 2-Handed Interaction
 
