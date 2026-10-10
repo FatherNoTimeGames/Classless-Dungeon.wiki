@@ -2,7 +2,7 @@
 
 # Classless Characters
 
-This page defines the foundational rules for character identity, party management, and progression philosophy. In **Classes Dungeon**, there are no rigid classes. Characters are "blank slate" recruits whose roles emerge entirely from their equipped gear, learned abilities, and stat investments. This creates the core *Investment Dilemma*: players must constantly weigh the value of heavily investing in an established veteran recruit versus hiring and training a new, high-potential prodigy.
+This page defines the foundational rules for character identity, party management, and progression philosophy. In **Classless Dungeon**, there are no rigid classes. Characters are "blank slate" recruits whose roles emerge entirely from their equipped gear, learned abilities, and stat investments. This creates the core *Investment Dilemma*: players must constantly weigh the value of heavily investing in an established veteran recruit versus hiring and training a new, high-potential prodigy.
 
 ## Subpages
 
