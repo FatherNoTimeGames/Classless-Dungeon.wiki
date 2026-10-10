@@ -2,16 +2,26 @@
 
 # Abilities & Spells
 
-This page defines executable actions and spells. Unlike [[Skills & Proficiencies]] (which represent broad training), Abilities are specific moves (e.g., *Heroic Strike, Fireball, Heal*). Their power scales with the character's Stats, Gear, and the level of the associated Skill.
+This page defines executable actions and spells. Unlike [[Skills & Proficiencies]] (which represent broad training), Abilities are specific moves (e.g., *Strong Strike, Fireball, Mending Light*). Their power scales with the character's Stats, Gear, and the level of the associated Skill. The authored catalog, including V1 prototype test data, lives in [[Ability List]].
 
-# Subpages
+## Known, Not Equipped
 
-- [[Ability List]]
+Abilities, once learned, are permanently **known**. There is no equipping of abilities: the 10-slot hotbar is purely a quick-access convenience for real-time play, and every known ability remains usable at any time through the Pause Menu Command Menu (see [[Classless Characters]]). Learning, hotbar placement, and combat legality are separate concerns.
 
 ## Discovery & Default Spells
 
 - **Martial/Utility Discovery:** Reaching specific milestones in a Skill *reveals* new Abilities in the character's sheet, making them available to learn. The character has proven they understand the physical concepts required to execute the skill.
-- **Magic Defaults & Cantrip Guideline:** To ensure mages are immediately viable and can begin leveling their magic skills, every magic Skill grants at least **one Level 1 spell unlocked by default** upon hiring or learning the skill. This default spell should be designed as a **low-mana-cost, ranged cantrip**. This gives staff (melee magic weapon) users a reason and a means to cast from range, and gives all casters a cheap filler between high-cost casts.
+- **Universal Martial Baseline:** Every weapon skill (melee and ranged) grants **Strong Strike** at Skill Level 1: a guaranteed-hit, 1.2× damage modifier applied to the next auto-attack. It works for both melee and ranged weapons and applies Skill XP only to the equipped weapon's weapon skill. Thematic per-weapon upgrades to Strong Strike arrive at later thresholds (see [[Ability List]]).
+- **Universal Starting Spells:** Every recruit begins knowing the Level 1 default spell of every magic skill, so magical pivots are always viable from hire and switching schools mid-campaign never strands a character.
+- **Magic Defaults & Cantrip Guideline:** In addition, every magic Skill grants at least **one Level 1 spell unlocked by default** upon hiring or learning the skill. This default spell should be designed as a low-mana-cost filler. 
+  - For *damage-themed* magic schools (e.g., Fire, Frost), this default spell is a damaging cantrip. 
+  - For *healing-themed* magic schools (e.g., Light, Nature), this default spell is a low-capacity, low-mana-cost heal or Heal-over-Time (HoT).
+  - This gives staff (melee magic weapon) users a reason and a means to cast from range, and gives all casters a cheap filler between high-cost casts.
+
+## Threshold Choice Structure
+
+- At **Skill Level 2**, and intended for future thresholds, the player chooses between an **Active ability**, a **Passive ability**, or — at thresholds beyond Level 2 — an **upgrade or modified version of an already-known ability**.
+- At Skill Level 2 specifically, **Strong Strike upgrades are excluded** from the choice pool.
 
 ## Ability Points (Mastery)
 
