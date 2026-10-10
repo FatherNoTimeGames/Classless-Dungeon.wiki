@@ -13,10 +13,11 @@ This page defines the real-time-with-pause simulation layer. All combat interact
 
 ## Global Cooldown
 
-The GCD prevents ability spam while enabling fluid combos. It is a soft cooldown applied per-unit after most actions.
+The GCD prevents ability spam while enabling fluid combos. It is a soft cooldown applied per-unit after most **activated** actions.
 
+- **Scope:** The GCD governs abilities, consumables, and activated items. It does **not** govern auto-attacks, which run on an independent per-weapon auto-attack timer (see [[Weapon Data Model]]). The two systems are orthogonal: a unit can auto-attack on its weapon timer while simultaneously being on GCD for abilities.
 - **Base Duration:** 1.2 seconds, tunable.
-- **Exceptions:** Movement, dodges, interrupts, and abilities tagged `No GCD` do not trigger the GCD.
+- **Exceptions:** Movement, dodges, interrupts, auto-attacks, and abilities tagged `No GCD` do not trigger the GCD.
 - **Visibility:** The UI must clearly show remaining GCD for the selected unit and party frames where useful.
 - **Pause Interaction:** Pause commands do not bypass the GCD. If a commanded action is legally usable outside the GCD, it may execute immediately. Otherwise, it waits until the unit can legally perform it.
 
@@ -65,7 +66,7 @@ When an incoming attack successfully bypasses a target's Dodge (Avoidance), it i
 - **Dodge (Primary Avoidance):** Governed by **AGI** and **Light Armor proficiency**. If Dodge triggers, the attack is fully avoided. (See [[Stat Math & Derived Values]] for exact formulas and caps).
 - **Parry (Secondary Avoidance):** Governed strictly by the target's **equipped Weapon Skill Level**.
   - *Formula:* `Weapon Skill Level × 0.5`. Cap: 25%.
-  - *Effect:* If Parry triggers, it **fully mitigates** the incoming damage. Parry itself grants no counter-attack or GCD reset by default. A character may unlock a passive ability (via [[Abilities & Spells]]) that grants a free counter-attack or GCD reset upon a successful Parry.
+  - *Effect:* If Parry triggers, it **fully mitigates** the incoming damage. Parry itself grants no counter-attack or GCD reset by default. A character may unlock a passive ability (via [[Abilities & Spells]]) that grants a free counter-attack upon a successful Parry. The counter-attack is a **free instant attack** that bypasses both the GCD and the auto-attack timer.
 - **Block (Partial Mitigation):** Governed by the base **Block Chance** of an equipped Shield, plus any modifiers from abilities or gear.
   - *Cap:* 30% total Block Chance.
   - *Effect:* If Block triggers, it **mitigates 50%** of the incoming damage. Block does **not** prevent "On Hit" status application: the weapon still made contact, so On-Hit statuses apply at full strength and duration.
@@ -203,7 +204,10 @@ _Note on order:_ Steps 2–5 are purely multiplicative, so their sequence does n
 Every unit has a default Auto-Attack using their equipped weapon (or the Unarmed/Fists skill if unarmed).
 
 - **Cost:** 0 Stamina, 0 Mana.
-- **GCD:** Triggers the standard Global Cooldown.
-- **Damage:** 100% of the equipped weapon's base damage range, scaled by that weapon's stat scaling profile.
-- **Range & Delivery:** Determined by the equipped weapon. Melee weapons deliver melee auto-attacks; wands, bows, and crossbows deliver ranged auto-attacks (projectiles, subject to Accuracy vs Dodge and line of sight). Staves are melee weapons.
-- **Caster Filler:** Auto-attacks guarantee that resource-starved casters always contribute baseline damage. Magic weapons scale like any other weapon (e.g., wand INT profile; staff WIS/INT or WIS/VIT profiles).
+- **Auto-Attack Timer:** Each weapon authors an auto-attack speed (seconds per swing, see [[Weapon Data Model]]). Auto-attacks fire on this independent timer and do **not** trigger or respect the GCD. The GCD and the auto-attack timer are orthogonal systems.
+- **Damage:** 100% of the equipped weapon's base damage range, scaled by that weapon's authored 70/30 stat profile. Formula: `base_damage × (0.7 × primary_stat/10 + 0.3 × secondary_stat/10)`. (Provisional; see [[Weapon Data Model]].)
+- **Status Effects:** Auto-attacks deal the weapon's authored damage type(s) but do **not** apply status effects. Status effects (DoTs, debuffs, buffs) are applied exclusively by abilities, consumables, and explicit effects. A weapon may deal Fire damage on auto-attack without applying Burn; Burn comes from a Fire Magic ability.
+- **Movement:** Movement does **not** cancel or pause the auto-attack timer. The rhythm continues while walking.
+- **Stealth:** Auto-attacks **break** Stealthed targeting state. A unit that is Stealthed and whose auto-attack timer fires will exit Stealth. Abilities that suppress the auto-attack timer (e.g., Feint) allow Stealth to persist until the unit takes a deliberate offensive action.
+- **Range & Delivery:** Determined by the equipped weapon. Melee weapons deliver melee auto-attacks; wands, bows, crossbows, and throwing weapons deliver ranged auto-attacks (projectiles, subject to Accuracy vs Dodge and line of sight). Staves are melee weapons.
+- **Caster Filler:** Auto-attacks guarantee that resource-starved casters always contribute baseline damage. Magic weapons scale like any other weapon (e.g., wand INT profile; staff WIS/INT profile).
