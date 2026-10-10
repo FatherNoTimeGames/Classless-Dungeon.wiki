@@ -2,7 +2,7 @@
 
 # Skills & Proficiencies
 
-This page defines the proficiency system. In **Classes Dungeon**, a "Skill" represents a character's foundational training in a specific weapon type, support stance, armor type, magic school, or utility discipline (full catalog: [[Skill List]]). Skills level through use, grant combat benefits, and feed permanent stat growth via `accumulated_skill_bonus` (see [[Stat Math & Derived Values]]).
+This page defines the proficiency system. In **Classless Dungeon**, a "Skill" represents a character's foundational training in a specific weapon type, support stance, armor type, magic school, or utility discipline (full catalog: [[Skill List]]). Skills level through use, grant combat benefits, and feed permanent stat growth via `accumulated_skill_bonus` (see [[Stat Math & Derived Values]]).
 
 ## Skill Caps and Thresholds
 
