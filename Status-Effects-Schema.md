@@ -51,6 +51,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
   - `periodic_amount` (Float): Base amount used by the periodic action. _(Shows if action == Damage, Heal, or Resource)_
   - `periodic_scaling` (Enum/Resource): Optional source used for scaling the periodic amount, such as caster stats or weapon damage. _(Shows if action == Damage or Heal)_
     - **Periodic Scaling Sources:** Physical DoTs (e.g., Bleed) scale via weapon damage or STR/DEX. Magical DoTs (e.g., Ignite) scale via INT. Healing-over-Time scales via WIS. See [[Core Stats & Progression]].
+- `ignores_armor: true` — Bleed damage bypasses the target's Armor mitigation entirely (an internal wound is not stopped by plate). Bleed is still reduced by flat absorbs/shields (see Damage Calculation Order, step 6) but not by Armor % or Magic Resist %. This is the linchpin of Blood Magic's identity: blood *direct* damage is physical (Armor eats it), while blood *bleed* ignores Armor — two lanes, opposite mitigations, one school.
   - `periodic_resource_type` (Enum: Stamina, Mana): Which resource is drained or gained. _(Shows if action == Resource Drain/Gain)_
   - `periodic_apply_status` (StatusEffect Resource): Reference to the StatusEffect Resource applied each tick. _(Shows if action == Apply Status)_
   - `absorb_amount` (Float): Base amount of damage this shield can absorb before depleting. _(Shows if features includes Shield)_
