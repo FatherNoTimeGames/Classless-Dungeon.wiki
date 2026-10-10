@@ -2,7 +2,7 @@
 
 # Coding Principles
 
-This page defines the technical tenets that govern how **Classes Dungeon** is built. These principles prioritize developer sustainability, artist-friendly workflows, and long-term maintainability over premature optimization or industry-standard complexity. All code architecture decisions must serve these goals.
+This page defines the technical tenets that govern how **Classless Dungeon** is built. These principles prioritize developer sustainability, artist-friendly workflows, and long-term maintainability over premature optimization or industry-standard complexity. All code architecture decisions must serve these goals.
 
 ## Platform Priority Hierarchy
 Development and testing follow this strict order. Features must be fully functional and performant on higher-priority platforms before lower-priority ones are considered:
