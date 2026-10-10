@@ -7,7 +7,7 @@
 ## Inherent vs. Effective Stats
 
 To protect the leveling curve from being distorted by loot, stats are split into two categories:
-- **Inherent Stats:** The character's "flesh and blood" baseline. This is the sum of their `stat_base` and all accumulated `stat_growth`. 
+- **Inherent Stats:** The character's "flesh and blood" baseline. This is the sum of their `stat_base` and all accumulated `stat_growth`.
 - **Effective Stats:** The character's Inherent Stats PLUS all bonuses from gear, buffs, and passives. Effective Stats are used for all combat calculations (damage, mitigation, etc.), but **only Inherent Stats** are used in the leveling growth formula.
 
 ## Growth Formula
@@ -16,16 +16,16 @@ To protect the leveling curve from being distorted by loot, stats are split into
 - **`stat_base`:** The innate foundation of the character in that stat, established at hire/creation. This never changes. (Min: 3, Max: 10).
 - **`stat_current`:** The character's **Inherent Stat** value right now, before the level-up. (Gear bonuses are strictly excluded).
 - **`stat_growth`:** The exact amount added to `stat_current` upon leveling up.
-- **`accumulated_skill_bonus`:** The permanent, non-decaying sum of all historical **combat-earned** skill investments linked to this stat. 
+- **`accumulated_skill_bonus`:** The permanent, non-decaying sum of all historical **combat-earned** skill investments linked to this stat, split by the **skill's canonical Growth Split** (not the item's damage profile). See [[Skill List]] for each skill's split.
 
 ### Skill Permanence & The Veteran Advantage
-Skill levels earned in combat are permanent. The `accumulated_skill_bonus` granted by an earned skill is permanently added to the character's growth pool, **even if they unequip the weapon or switch to a different skill** (including Unarmed/Fists). 
-- **Weighted Split:** The bonus is split by the skill's scaling weights. If Sword scales 70% STR / 30% DEX, earning Sword Level 10 grants a permanent +0.035 STR and +0.015 DEX per level-up.
+Skill levels earned in combat are permanent. The `accumulated_skill_bonus` granted by an earned skill is permanently added to the character's growth pool, **even if they unequip the weapon or switch to a different skill** (including Unarmed/Fists).
+- **Weighted Split:** The bonus is split by the skill's Growth Split. If Sword scales 70 STR / 30 DEX, earning Sword Level 10 grants a permanent +0.035 STR and +0.015 DEX per level-up.
 - **Earned vs. Bought:** To prevent meta-gaming (e.g., buying throwaway skills just to boost growth rates), **Hub Catch-Up Training does NOT grant the permanent `accumulated_skill_bonus`.** Bought skill levels grant all combat benefits (Accuracy, Damage Scaling, Unlocked Abilities), but they do not alter the character's innate, long-term biological growth curve. The veteran advantage is earned through combat, not gold.
 - **Deferred:** A reset or respec mechanic interacting with earned vs. bought skill levels may be explored in a future design pass.
 
 ### New Hire Minimums
-- **Stat Floor:** No `stat_base` can be generated lower than **3**. 
+- **Stat Floor:** No `stat_base` can be generated lower than **3**.
 - **Stat Ceiling:** No `stat_base` can be generated higher than **10**.
 - **Total Pool Minimum:** The sum of all 7 `stat_base` values must be at least **28**.
 
