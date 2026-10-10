@@ -49,9 +49,11 @@ Exact reference curve (closed-form: `stat(t) = sqrt(2 × stat_base × t + (stat_
 - **Maximum Health:** 50 + VIT × 10 + Level × 5.
 - **Maximum Mana:** 50 + INT × 10.
 - **Mana Regeneration:** 1 + WIS × 0.4 per second.
-- **Magic Resistance:** WIS × 1.5. Cap: 40% total.
+- **Magic Resistance:** WIS × 1.5. Cap: 40% total for the WIS blanket component. Specific elemental resistances from gear, passives, or statuses are added per element, and each element's total resistance is capped at 75%.
 - **Accuracy:** Equal to the relevant Skill Level, plus flat modifiers from gear/statuses. Trades 1:1 against Dodge. Final hit chance clamped 5–95%.
 - **Anti-Crit:** 0.25% per armor skill level (all armor types), plus explicit gear and passives.
+- **Block Chance:** Base Block Chance from the equipped Shield, plus modifiers from abilities, gear, or passives. Cap: 30% total.
+- **Block Mitigation:** Base 30%, plus Shield Support Skill at +1% per skill level (max +20% at skill level 20), plus gear/passive/ability modifiers. Permanent sources soft cap at 60%. Absolute hard cap is 75%. Temporary long-cooldown abilities may exceed the 60% soft cap up to the 75% hard cap.
 
 ## Upgrade Feel Principles
 
@@ -66,7 +68,7 @@ Exact reference curve (closed-form: `stat(t) = sqrt(2 × stat_base × t + (stat_
 - **Dodge Tank Survivability:** Enemies successfully hit a dodge-focused tank only 40–60% of the time.
 - **Crit Frequency:** A dedicated LCK build reaches ~60–75% crit frequency in the late game, making the sacrifice of flat damage mathematically and visually worthwhile.
 - **Resource Flow (Sustain vs. Burst):** A WIS-focused support sustains its casting rotation ~90% of a fight due to high mana regeneration. An INT-focused burst caster sustains its rotation ~40% of the time.
-- **Transparency UI (Derived-Stat Tooltips):** The Character Sheet shows each mitigation/avoidance stat as its **raw input** number (Total Armor Rating, Dodge %, Magic Resist %, Crit %, Block %). Inspecting that number (hover on mouse; a Details/inspect button on controller, per the Controller-First platform priority) opens a **breakdown tooltip** showing the formula output, any block-added flat %, the running total, and the cap.
+- **Transparency UI (Derived-Stat Tooltips):** The Character Sheet shows each mitigation/avoidance stat as its **raw input** number (Total Armor Rating, Dodge %, Magic Resist %, Crit %, Block %, Block Mitigation). Inspecting that number (hover on mouse; a Details/inspect button on controller, per the Controller-First platform priority) opens a **breakdown tooltip** showing the formula output, any block-added flat %, the running total, and the cap.
   - *Dodge sub-case:* the breakdown additionally lists the expected enemy hit chance against the boss — **in the Hub**, for each available mission (side-by-side expedition planning); **during a Mission**, for the current mission's boss only.
 
 ## Tuning Protocol
