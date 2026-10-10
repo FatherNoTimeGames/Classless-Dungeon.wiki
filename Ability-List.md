@@ -2,7 +2,7 @@
 
 # Ability List
 
-This page catalogs the executable Abilities and Spells available to characters. Abilities are unlocked by reaching specific thresholds in their associated [[Skill List|Skills]].
+This page catalogs the executable Abilities and Spells available to characters. Abilities are unlocked by reaching specific thresholds in their associated [[Skills|Skill List]].
 
 ## Universal Abilities
 
