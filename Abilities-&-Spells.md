@@ -8,6 +8,39 @@ This page defines executable actions and spells. Unlike [[Skills & Proficiencies
 
 Abilities, once learned, are permanently **known**. There is no equipping of abilities: the 10-slot hotbar is purely a quick-access convenience for real-time play, and every known ability remains usable at any time through the Pause Menu Command Menu (see [[Classless Characters]]). Learning, hotbar placement, and combat legality are separate concerns.
 
+## Damage Classification Tags
+
+Every damage-dealing ability, spell, auto-attack, and periodic damage effect has an innate damage classification used by the engine for broad effects, conversion effects, mitigation routing, and combat log clarity.
+
+The two damage classifications are:
+
+- **Physical**
+  - Includes Slash, Pierce, and Blunt damage.
+  - Includes physical DoTs such as Bleed unless authored otherwise.
+  - Normally mitigated by Armor.
+- **Magical**
+  - Includes Fire, Frost, Lightning, Holy, Nature, Dark, and generic magic damage.
+  - Includes magical DoTs such as Burn unless authored otherwise.
+  - Normally mitigated by Magic Resistance.
+
+Rules:
+
+- **Engine-facing, not tooltip-facing.** The engine may use `physical` and `magical` tags, but player-facing tooltips should say “physical damage” or “magic damage,” not raw tag names.
+- **Mixed damage is allowed.** An ability or weapon may deal both physical and magical damage through Split Calculation or authored hybrid damage pockets. In that case, each damage pocket carries its own classification. A mixed-damage source may therefore satisfy both physical and magical effects for the relevant portion of its damage.
+- **Conversion effects change classification.** An effect such as “All physical damage you deal converts to magic damage” changes the affected damage pocket’s classification from physical to magical for mitigation, tagging, and broad matching.
+- **Default conversion behavior:** converted damage is mitigated as magic damage. Specific elemental resistances do not apply unless the converted damage also has an authored element. Generic magic damage is mitigated by blanket Magic Resistance only.
+- **Mitigation exceptions are re-evaluated after conversion.** For example, Bleed normally ignores Armor because it is a physical DoT. If Bleed is converted to magic damage, it no longer uses the Armor exception unless the converting effect explicitly preserves it or the status is separately authored to ignore Magic Resistance. This is a tuning-sensitive interaction and should be tested before broad conversion effects are finalized.
+- **Heals, buffs, debuffs, utility, threat, and resource effects are not damage classifications** unless they deal damage. A heal may be magical in flavor, but it does not count as “magic damage” unless an ability explicitly deals damage.
+- **V1 authoring requirement:** every damaging V1 ability should be tagged with its innate classification, either `physical`, `magical`, or both if it has mixed damage pockets.
+
+Examples:
+
+- *Severing Arc* deals Slash/Pierce damage and applies Bleed. Its damage classification is physical.
+- *Fireball* deals Fire damage and applies Burn. Its damage classification is magical.
+- *Radiant Rebuke* deals Holy damage. Its damage classification is magical.
+- A staff auto-attack may deal Blunt/Magic damage. Its physical pocket is physical, and its magic pocket is magical.
+- “All physical damage you deal converts to magic damage” would convert the physical portion of a staff auto-attack, but would not retroactively change already-magical damage pockets unless the effect explicitly says all damage converts.
+
 ## Discovery & Default Spells
 
 - **Martial/Utility Discovery:** Reaching specific milestones in a Skill *reveals* new Abilities in the character's sheet, making them available to learn. The character has proven they understand the physical concepts required to execute the skill.
