@@ -2,7 +2,7 @@
 
 # Status Effects Schema
 
-This page defines the data fields and behavior rules used when authoring status effects in **Classes Dungeon**. Status effects are runtime state modifiers applied by abilities, equipment, enemies, traps, environmental effects, and other systems.
+This page defines the data fields and behavior rules used when authoring status effects in **Classless Dungeon**. Status effects are runtime state modifiers applied by abilities, equipment, enemies, traps, environmental effects, and other systems.
 
 Individual status catalogs will later live in [[Buffs List]] and [[Debuffs List]].
 
