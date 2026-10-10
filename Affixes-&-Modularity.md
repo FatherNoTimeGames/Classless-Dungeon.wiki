@@ -2,52 +2,67 @@
 
 # Affixes & Modularity
 
-**Status: DRAFT — NOT LOCKED.** This page defines the affix block system, the backbone of authored‑composed loot. Items are handcrafted by snapping reusable blocks together; blocks tag abilities by category so synergies emerge across skill trees (see [[Skills & Proficiencies]] → Cross‑Category Synergies). There are no procedural RNG rolls and no drop‑rate chase. Sections marked **[PROPOSED]** await co‑designer confirmation.
+**Status: STRUCTURE LOCKED.** Numeric block values, tier point costs, and set sizes are tuning candidates under the [[Stat Math & Derived Values]] → Tuning Protocol. The **signature layer** (signature blocks, signature sets, bespoke items) is locked in structure but **deferred from the V1 generator and prototype** — it remains a manual, out-of-pool wow layer for later authoring.
+
+Items are handcrafted by snapping reusable **affix blocks** onto an item shell. Blocks tag abilities by category so synergies emerge across skill lines (see [[Skills & Proficiencies]] → Cross-Category Synergies). There are no procedural RNG rolls and no drop-rate chase; the "modularity" lives in the design blocks, not in random number generators.
 
 ## What Is Already Forced (Entailed by Locked Rules)
 
-These are not new decisions; they follow from pages we locked, restated here so the affix system cannot silently contradict them.
+Not new decisions — these follow from pages already locked, restated so the affix system cannot silently contradict them.
 
-- **Blocks scope by tag, not by specific ability id (by default).** A block reads "your *Fire* abilities…", never "your *Fireball*…". This is required by the Cross‑Category Synergies rule: an unlock path may differ from the ability logic, and a block that hard‑coded one ability would break that separation. Specific‑ability targeting is permitted only as a rare, top‑tier exception — see **[PROPOSED] Q3** below.
-- **Gear stat bonuses live on blocks, not on item shells.** Armor pieces do not inherently carry stats ([[Armor Data Model]] → "What Armor Pieces Do NOT Carry"); weapon shells carry base damage + type split + scaling profile, not stats. The +1…+5 stat budget from the Relative Delta Rule ([[Stat Math & Derived Values]]) is delivered exclusively through stat blocks.
-- **Specific elemental resistances live on blocks (or passives/statuses), never inherently.** ([[RTwP Combat Core]] → Defensive Rolls → Magic Resistance). The engine still clamps the 75% total‑element cap regardless of how a block stacks.
-- **Anti‑Crit is inherently a skill benefit; it may *also* appear as a block.** ([[Armor Data Model]].)
-- **Auto‑attacks never apply status effects** ([[Weapon Data Model]] → Auto‑Attack Rules). Therefore any block that grants status application must scope to *abilities*. A block that would grant status application to *auto‑attacks* is a deliberate override of a locked rule — see **[PROPOSED] Q4**.
-- **Block effects are structured data, not opaque Callables.** Same rule as [[Status Effects Schema]] → "Callables and Authored Content": use effect types, registered behaviors, and explicit conditions. This keeps blocks inspectable and moddable.
-- **Authoring is Inspector‑driven.** Blocks and items are `Resource` assets edited in the Godot Inspector, consistent with the artist‑first / `TuningConfig` ethos ([[Coding Principles]], [[Stat Math & Derived Values]] → Tuning Protocol). No block logic is hardcoded in gameplay scripts.
+- **Blocks scope by tag, not by specific ability id (by default).** A block reads "your *Fire Magic* abilities…", never "your *Fireball*…". Required by Cross-Category Synergies. Specific-ability targeting exists only as a hand-placed **signature** (see Confirmed Decisions, Q3).
+- **Gear stat bonuses live on blocks, not on item shells.** Armor pieces do not inherently carry stats ([[Armor Data Model]]); weapon shells carry base damage + type split + scaling profile, not stats. The +1…+5 stat budget from the Relative Delta Rule ([[Stat Math & Derived Values]]) is delivered exclusively through stat blocks.
+- **Specific elemental resistances live on blocks (or passives/statuses), never inherently** ([[RTwP Combat Core]] → Defensive Rolls). The engine clamps the 75% total-element cap regardless of stacking.
+- **Anti-Crit is inherently a skill benefit; it may also appear as a block** ([[Armor Data Model]]).
+- **Auto-attacks never apply status effects** ([[Weapon Data Model]] → Auto-Attack Rules). Any block granting status application scopes to *abilities*. A block that grants status application to *auto-attacks* is a deliberate, named **signature** override (see Confirmed Decisions, Q4).
+- **Damage type is independent of school.** A fire-damage dagger and a blood-magic bolt prove it: blood direct damage is *physical*, shadow/dark bolts are *dark*, and a weapon may deal elemental damage. Blocks key on damage type where they mean to cross the auto-attack boundary (see Tag Taxonomy, Axis 2).
+- **Block effects are structured data, not opaque Callables** (same rule as [[Status Effects Schema]]): effect types, registered behaviors, explicit conditions. Keeps blocks inspectable and moddable.
+- **Authoring is Inspector-driven.** Blocks and items are `Resource` assets edited in the Godot Inspector, consistent with the artist-first / `TuningConfig` ethos ([[Coding Principles]]). No block logic is hardcoded in gameplay scripts.
 
-## Block Anatomy (Proposed Data Shape)
+## Block Anatomy (Data Shape)
 
-A block is a reusable `AffixBlock` Resource. Proposed Inspector field order:
+A block is a reusable `AffixBlock` Resource. Inspector field order:
 
 - `id` (StringName): unique engine identifier.
-- `display_name` (String): player‑facing label shown on the item tooltip (e.g., "Emberbrand").
-- `description` (String): tooltip line, written with the block's fixed magnitude baked in (see magnitude note below).
-- `icon_reference` (Resource): small UI glyph for the tooltip line (controller‑first scanning).
-- `tier` (Enum: Minor / Major / Signature): power‑budget class. Drives where the block may appear and how many an item may carry.
-- `scope_tags` (Array[StringName]): what the block applies to. Orthogonal axes; see Tag Taxonomy below. A block with empty scope_tags is a global/mitigation/stat block.
-- `effect_type` (Enum): the category of thing it does (see Effect Library below).
+- `display_name` (String): player-facing label on the item tooltip (e.g., "Emberbrand").
+- `description` (String): tooltip line, with the block's fixed magnitude baked in (see magnitude note below).
+- `icon_reference` (Resource): small UI glyph for controller-first tooltip scanning.
+- `tier` (Enum: Minor / Major / Signature): power-budget class. Drives where the block may appear and its point cost.
+- `scope_tags` (Array[StringName]): what the block applies to — see Tag Taxonomy. Empty = global.
+- `effect_type` (Enum): the category of thing it does — see Effect Library.
 - `effect_payload` (Resource): structured data interpreting `effect_type`. Never a raw Callable.
-- `slot_restrictions` (Array[Enum: Any / Weapon / Off‑Hand / Head / Chest / Legs / Hands / Boots / Amulet / Ring]): which item slots may carry this block. An authored guardrail so, e.g., "+Block Chance" never rolls onto a helmet.
+- `slot_restrictions` (Array[Enum: Any / Weapon / Off-Hand / Head / Chest / Legs / Hands / Boots / Amulet / Ring]): which slots may carry this block. An authored guardrail (e.g., "+Block Chance" never on a helmet). Slot restriction is **not** a scope axis; it never appears in `scope_tags`.
 
-**Magnitude is fixed per block, not scaled per item.** A "+2 STR" block and a "+5 STR" block are two distinct authored blocks. This keeps authoring WYSIWYG in the Inspector (you see exactly what the item grants) at the cost of a larger library; we mitigate by only authoring the magnitudes we actually need. **[PROPOSED — low risk, but it is a library‑size tradeoff; say the word if you'd rather blocks carry a tier and read magnitude from a table.]**
+**Magnitude is fixed per block, not scaled per item.** "+2 STR" and "+5 STR" are two distinct authored blocks. WYSIWYG in the Inspector at the cost of a larger library; mitigate by authoring only the magnitudes actually needed.
 
-## [PROPOSED] Tag Taxonomy
+## Per-Item Power Budget
 
-A block's `scope_tags` draw from orthogonal axes. A block lists **every scope axis it touches**; the engine matches an ability/item against all of them (AND). The "Axes Touched" column in the catalog below is *scope only* — what a block *changes* is its effect type (next section) and appears in the block text, not the axis cell. Global blocks carry no scope tag and read `— (global)`. Every example is tier-labeled so the link between *what a tag can express* and *how much power it carries* is visible at a glance. Seed lists are expandable.
+Blocks carry a point cost: **Minor = 1 pt, Major = 2 pt.** Each item's Quality Tier sets a point budget; the generator composes Minor/Major blocks within it. **Signature blocks are outside the generator** — manually authored, attachable to any tier, consuming no budget points (a T1 item may carry a hand-placed signature). The engine hard-clamps every cap at resolution regardless of composition (Band Discipline).
+
+| Tier | Points | Generator-legal compositions |
+|---|---|---|
+| T1 – Starter | 1 | 1 Minor |
+| T2 – Standard | 2 | 1 Major · 2 Minor |
+| T3 – Refined | 3 | 1 Major + 1 Minor · 3 Minor |
+| T4 – Notable | 4 | 2 Major · 1 Major + 2 Minor · 4 Minor |
+| T5 – Relic | 5 | 2 Major + 1 Minor · 1 Major + 3 Minor · 5 Minor |
+
+T5's generator ceiling is 2 Major + 1 Minor; anything beyond is a manual signature.
+
+## Tag Taxonomy
+
+A block's `scope_tags` draw from orthogonal axes. A block lists **every scope axis it touches**; the engine matches against all of them (AND). The "Axes Touched" column below is *scope only* — what a block *changes* is its effect type (see Effect Library) and appears in the block text, not the axis cell. Global blocks carry no scope tag and read `— (global)`.
 
 ### Part A — Axis Reference (the grammar contract)
 
-The prefix a block uses tells the player *exactly* how wide its net is. This is the layer that makes the system legible enough to headline.
-
 | Axis | Scope values (seed) | How to read the prefix |
 |---|---|---|
-| **skill** | every [[Skill List]] entry (sword, axe, club, dagger, polearm, whip, unarmed, staff, bow, crossbow, throwing, wand, 1h, shield, fencer, dual_wield, 2h, heavy_armor, medium_armor, light_armor, fire_magic, frost_magic, lightning_magic, light_magic, nature_magic, shadow_magic, blood_magic, dark_magic, perception, first_aid, beast_taming, stealth) | **"Your [Skill] abilities …"** — one skill line only; never touches auto-attacks, never touches other lines that share a damage type. |
-| **damage type** | the [[Core Stats & Progression]] types (slash, pierce, blunt, fire, frost, lightning, holy, shadow, nature, blood, dark) | **"[Type] damage you deal …"** — global to that type, *including* auto-attacks of that type (the one axis that deliberately crosses the auto-attack boundary; it boosts auto-attack *damage*, never status — see QD). |
-| **status** | ids/categories from [[Status Effects Schema]] (burn, bleed, stun, poison, marked, …) | as a *condition*: **"Against [Status] targets …"**; as an *object of apply/consume* it appears inside the sentence, not as a prefix. |
+| **skill** | every [[Skill List]] entry (sword, axe, club, dagger, polearm, whip, unarmed, staff, bow, crossbow, throwing, wand, 1h, shield, fencer, dual_wield, 2h, heavy_armor, medium_armor, light_armor, fire_magic, frost_magic, lightning_magic, light_magic, nature_magic, shadow_magic, blood_magic, dark_magic, perception, first_aid, beast_taming, stealth) | **"Your [Skill] abilities …"** — one skill line only; never touches auto-attacks, never touches other lines sharing a damage type. |
+| **damage type** | slash, pierce, blunt, fire, frost, lightning, holy, nature, dark | **"[Type] damage you deal …"** — global to that type, *including* auto-attacks of that type (the one axis that deliberately crosses the auto-attack boundary; it boosts auto-attack *damage*, never status). |
+| **status** | ids/categories from [[Status Effects Schema]] (burn, bleed, stun, poison, marked, …) | as a *condition*: **"Against [Status] targets …"**; as the *object* of apply/consume it appears inside the sentence, not as a prefix. |
 | **function** | damage, heal, buff, debuff, cc, dot, hot, shield, mobility, summon, info, threat, resource | **"Your [function] abilities …"** — by what an ability *does*, across all skill lines. |
 | **resource** | stamina, mana, health | as a *filter*: **"Abilities that [resource condition] …"**; as the *thing modified* (cost/regen/pool) it appears inside the sentence. |
-| **— (global)** | no scope tag | plain statement; applies to the character everywhere (flat stats, global mitigation, trigger blocks). Slot restrictions are a separate field and do not appear here. |
+| **— (global)** | no scope tag | plain statement; applies everywhere (flat stats, global mitigation, trigger blocks). |
 
 ### Part B — Block Catalog (sorted by tier)
 
@@ -58,23 +73,22 @@ The prefix a block uses tells the player *exactly* how wide its net is. This is 
 | Minor | damage type | "Slash damage you deal +5%." |
 | Minor | status | "Your Burn effects last +2s." |
 | Minor | function | "Your mobility abilities have 10% less cooldown." |
-| Minor | — (global) | "+2 DEX." *(slot-restricted to weapons via slot_restrictions, not via scope)* |
+| Minor | — (global) | "+2 DEX." *(slot-restricted to weapons via slot_restrictions)* |
 | Minor | — (global) | "Physical damage taken −5%." |
 | Major | skill | "Your Sword abilities deal +10% damage." |
 | Major | skill | "Your Fire Magic abilities cost 15% less Mana." |
-| Major | skill | "Your Heavy Armor abilities grant +5% physical damage reduction." *(derived % per QB)* |
+| Major | skill | "Your Heavy Armor abilities grant +5% physical damage reduction." *(derived %)* |
 | Major | skill, function | "Your Light Magic heals restore +10% amount." |
 | Major | damage type | "Fire damage you deal +12%." |
 | Major | status | "Against Burning targets, damage +15%." |
 | Major | function | "Your heal abilities restore +10% amount." |
-| Major | function | "Your mobility abilities have 15% less cooldown." |
 | Major | resource | "Spells that cost Mana have their cooldown reduced 10%." |
-| Major | — (global) | "+8% Magic Resist." |
+| Major | — (global) | "Magic damage taken −8%." |
 | Signature | skill | "Spend Health instead of Mana for your Fire Magic abilities." |
 | Signature | damage type | "Pierce damage you deal ignores 10% of the target's Armor." |
-| Signature | function | "Your CC abilities +1s duration." *(CC duration is potent → top tier)* |
-| Signature | — (global) | "On crit, consume all Burn stacks to deal +200% weapon damage." *(consume names its payoff — authoring rule)* |
-| Signature | — (global) | "Your abilities apply Poison on hit." *(apply is an effect; scope is global)* |
+| Signature | function | "Your CC abilities +1s duration." |
+| Signature | — (global) | "On crit, consume all Burn stacks to deal +200% weapon damage." *(consume names its payoff)* |
+| Signature | — (global) | "Your abilities apply Poison on hit." |
 
 ### Tooltip Grammar Contract
 
@@ -83,48 +97,74 @@ The prefix a block uses tells the player *exactly* how wide its net is. This is 
 - **"Your [function] abilities …"** → by what the ability does, across lines.
 - **"Against [Status] targets …"** → a condition gate.
 - **"On [event], consume all [Status] stacks to [payoff]."** → consume blocks always state the buy; a dangling "consume X" is invalid authoring.
-- **Mitigation blocks** read in derived % by default ("Physical damage taken −5%"); the player-facing **Total Armor Rating** is surfaced transparently in a mitigation breakdown tooltip (mirroring the locked Dodge tooltip), not on the block itself.
+- **Mitigation blocks** read in derived % by default ("Physical damage taken −5%"). The raw input (Total Armor Rating) is *not* on the block.
+- **Derived-stat transparency (hover rule):** the Character Sheet shows each mitigation/avoidance stat as its raw input (Total Armor Rating, Dodge %, Magic Resist %, Crit %, Block %). Hover/inspect (mouse) or the Details button (controller, per Controller-First) opens a breakdown tooltip showing formula output, any block-added flat %, the running total, and the cap — mirroring the Dodge tooltip on [[Stat Math & Derived Values]]. Players see the aggregate input *and* the derived output on demand; blocks stay in player currency.
 
-A block may carry tags on several scope axes at once; the tooltip reads as one sentence, the engine reads it as an AND across axes. That composition is the depth: a "Fire Magic" item and a "fire damage" item behave differently *because the tags differ*, not because the engine has special cases.
+A block may carry tags on several scope axes at once; the tooltip reads as one sentence, the engine reads it as an AND across axes. A "Fire Magic" item and a "fire damage" item behave differently *because the tags differ*, not because the engine has special cases.
 
-## [PROPOSED] Effect Library (Seed Categories)
+## Effect Library (Seed)
 
-The `effect_type` enumeration — the taxonomy the block library is built against. Each lists 1–2 example blocks; **[V1]** marks the seed set that proves the system in the prototype.
+The `effect_type` enumeration the block library is built against. **[V1]** marks blocks in the prototype seed.
 
-- **stat_add** — flat Effective‑stat bonus. *[V1] Keen Edge: +2 DEX (weapon‑only, Minor).*
-- **resource_mod** — cost / regen / pool changes, scoped by tag. *[later] Deep Well: Mana regen +10% (school‑scoped, Major).*
-- **damage_mod** — flat or % damage, optionally conditional on a status tag. *[V1] Emberbrand: Fire abilities +12% damage (Major).*
-- **mitigation_mod** — armor / resist / dodge / block / anti‑crit nudges. *[V1] Warden's Focus: +8% Magic Resist (armor+jewelry, Major).*
-- **status_apply** — grants an ability the power to apply a status on hit (ability‑scoped only; see Q4). *[V1] Cinderheart: your auto‑attacks apply Burn on hit (Signature — the override test).*
-- **status_interact** — bonus vs. a status, or consume/extend a status. *[later] Pyromaniac: +25% damage to Burning targets (Major).*
-- **trigger** — reactive effect on a combat event (parry, crit, kill, low‑health). *[V1] Riposte Trainer: on Parry, next auto‑attack is a guaranteed crit (Signature).*
-- **utility_mod** — speed, cast time, cooldown, movement, range. *[V1] Swiftfoot: +5% movement speed (boots‑only, Minor).*
-- **threat_mod** — threat generation/reduction/scaling, scoped by tag. *[later] Cold Commander: threat generated −20% (Major).*
-- **info_mod** — Perception/information affordances. *[later].*
+- **stat_add** — flat Effective-stat bonus. *[V1] Keen Edge.*
+- **resource_mod** — cost / regen / pool changes, optionally scoped. *Deep Well (later).*
+- **damage_mod** — flat or % damage, optionally conditional on a status tag. *[V1] Emberbrand.*
+- **mitigation_mod** — armor / resist / dodge / block / anti-crit nudges, in derived %. *[V1] Warden's Focus.*
+- **status_apply** — grants an *ability* the power to apply a status on hit (auto-attack application is a named signature override). *Cinderheart (signature, deferred).*
+- **status_interact** — bonus vs. a status, or consume/extend a status (consume must name its payoff). *Pyromaniac (later).*
+- **trigger** — reactive effect on a combat event (parry, crit, kill, low-health). *Riposte Trainer (signature, deferred).*
+- **utility_mod** — movement speed, cast time, specific-ability cooldown, range. *Swiftfoot (later).*
+- **threat_mod** — threat generation/reduction/scaling, scoped by tag. *Cold Commander (later).*
+- **info_mod** — Perception/information affordances. *(later).*
 
-## Authoring UX (Intended Workflow)
+## Set Bonuses via Base Families
 
-To create an item, the designer opens an `ItemResource` in the Inspector, sets its shell properties (type, slot, use‑case, base damage or armor rating, damage‑type split, scaling profile, auto‑attack speed per [[Weapon Data Model]] / [[Armor Data Model]]), then snaps 0–N blocks from a dropdown **filtered live by `slot_restrictions` and the item's Quality Tier budget**. The tooltip renders one colored line per block plus the shell stats. No code, no computation — what you snap is what the player reads. This is the same Inspector‑first discipline as `TuningConfig` and the Status Effects editor.
+Every item is authored from a **base** — a thematic family (Iron, Steel, Shadowweave, Ruby, …) that supplies the item's shell (slot, armor rating / base damage range, scaling profile, auto-attack speed) and a **set family tag**. The base *is* the inherent shell already defined in [[Armor Data Model]]; sets add only the family tag and its bonus. This is not new architecture — it is a field on the shell we already locked.
+
+- **Armor-only.** Sets apply to the 5 armor slots. **Weapons carry no set family tag** (a 2H "weapon set" is incoherent; this contains the mono/hybrid interaction to armor, where coverage-weighting XP-share compounding already lives). **Jewelry carries no set bonus** (it draws from the affix pool normally; see [[Gear Slots & Silhouette]]).
+- **Bonus scales with pieces worn: 2 / 3 / 4.** Authored once per family, reused across every piece of that family. Width = (families × 3 bonus tiers), not (items). A 5th piece of the family adds **no** further set bonus — so wearing 4 family + 1 off-type (for a better block) costs nothing set-wise. This deliberately rewards mixing.
+- **Small by rule (hard guardrail).** Because every family carries a bonus, each is minor: **a full set bonus is worth less than one Major block swap** (≈ +6–8% of something minor). Sets are a flavor/efficiency topping that supports an archetype, never a build gate. A hybrid who trades a set piece for a better block must never lose net power. If playtest shows hybrids feeling punished, resize sets — do not cut slots.
+- **Signature sets = manual, out-of-pool**, parallel to signature blocks: hand-authored, rare, wow-grade multi-item effects. Normal sets are family bonuses (auto, small); signature sets are bespoke. Deferred from V1 alongside signature blocks.
+- **Grammar reuse.** A family set bonus is a *collection-scope tag* — the same AND-matching grammar blocks use, applied at the item-set level.
+
+**Honest flags:** (1) families reintroduce a mild collection vector, softened because families are common and bonuses are toppings — watch for chase-feel in playtest. (2) full armor sets compound set bonus + max Armor XP share; intended for the tank fantasy, guarded by the small-sizing rule so hybrids aren't punished.
+
+## V1 Prototype Seed
+
+Generator blocks only. The signature layer (Cinderheart, Riposte Trainer, signature sets) is **deferred entirely from V1** and will be reintroduced manually in a later pass.
+
+| Block | Tier | Source | Axes | Effect | Text |
+|---|---|---|---|---|---|
+| **Keen Edge** | Minor | generator | — (global) | stat_add | "+2 DEX." *(slot-restricted to weapons)* |
+| **Emberbrand** | Major | generator | skill (fire_magic) | damage_mod | "Your Fire Magic abilities deal +12% damage." |
+| **Warden's Focus** | Major | generator | — (global) | mitigation_mod | "Magic damage taken −8%." *(armor + jewelry slots; derived %)* |
+
+These three exercise stat_add, damage_mod, mitigation_mod, both generator tiers, slot restriction, skill scoping, and the derived-% mitigation currency.
+
+## Bespoke & Signature Layer
+
+**Bespoke items** (hand-authored single items outside block composition) and **signature sets** (hand-authored set effects outside family bonuses) are the same philosophy at two granularities: *manually authored, out-of-generator, reserved wow-layer.* The generator produces composed items + family sets; the manual layer produces signatures + bespoke + signature sets. Currently deferred from V1; structure locked for later.
 
 ## Balance Guardrails
 
-- Every block declares its tier; the per‑item quota ([[#Tier System & Per-Item Budget|above]]) is the primary balance lever.
-- Caps are enforced at resolution, so no block combination can breach Band Discipline.
-- Conditional blocks (damage‑vs‑status, trigger blocks) are budgeted as Major/Signature precisely because conditionality is where authored power hides; a "+12% vs Burning" is not the same as a flat "+12%".
-- The Relative Delta Rule still governs magnitude: a single block should move a derived stat ~2–5pp or a pool ~5–15%. If a block's effect reads as noise or as inflation at its tier, it's mis‑tiered, not mis‑valued.
+- Every block declares its tier; the point budget is the primary balance lever.
+- Caps enforced at resolution, so no combination breaches Band Discipline.
+- Conditional blocks (damage-vs-status, trigger) are budgeted Major/Signature because conditionality is where authored power hides.
+- Relative Delta Rule governs magnitude: a single block should move a derived stat ~2–5pp or a pool ~5–15%. Mis-reads are mis-tiering, not mis-valuing.
 
-## [PROPOSED] Open Questions (Need Your Call)
+## Parked
 
-1. **Q1 – Tier/quota shape.** Approve the Minor/Major/Signature + Quality‑Tier matrix, or prefer a numeric per‑item power budget?
-2. **Q2 – Tag taxonomy.** Approve the axes, especially the **school vs. damage‑type** split? Trim or merge anything?
-3. **Q3 – Specific‑ability blocks.** Forbidden / Signature‑only / budgeted‑allowed? *Recommendation: Signature‑only*, so "Fireball costs 0 mana" exists but is rationed and reads as a relic‑tier wow.
-4. **Q4 – Auto‑attack status override.** The locked rule says auto‑attacks never apply status. Allow a Signature block to explicitly override it (a flaming sword that burns on hit), or keep the rule absolute and route all status application through abilities? *Recommendation: allow as a named Signature exception* — it's exactly the bespoke power we reserved freedom for — but this is a real rule break, so it's your call, not mine.
-5. **Q5 – Item quality naming & color.** Tier names above (Starter/Standard/Refined/Notable/Relic) are placeholders. Color‑coding the item *name* by tier is near‑universal community practice and aids controller scanning; do you want it, and do you have a naming preference (neutral vs. WoW‑flavored)?
-6. **Q6 – Big‑lever blocks.** Attack‑speed and cooldown‑modifier blocks are powerful (they touch the per‑weapon timer / GCD we just split). *Recommendation: allow attack‑speed only as Signature; park cooldown‑modifiers* until the prototype tells us whether GCD manipulation feels good. Confirm or redirect.
-7. **V1 seed.** The five **[V1]** blocks above deliberately exercise every effect category, all three tiers, slot restrictions, tag scoping, the Q4 override, and a trigger. Approve as the prototype's affix seed, or swap any?
+- **Crafting / reforge.** Out of scope; authored-composed loot has no player-side randomization. A hub "compose/reforge" fantasy may emerge as a **V3 prototype** focus.
+- **Ability tagging (forward-compat).** The same tag vocabulary will be applied to [[Ability List]] entries after this page is signed off — every ability already owns one skill-line tag, so the hook is pre-existing; no new engine.
 
-## Parked (Supported, Not Designed Yet)
+## Confirmed Decisions (this pillar)
 
-- **Set pieces.** A `set` tag on items would let bespoke set pieces reference each other via the same tag machinery, without building a full set system now. Supports the reserved bespoke‑freedom principle.
-- **Bespoke/wow items outside the block library.** Allowed by the [[Equipment & Build Synergy]] design principle; they simply won't be composed from blocks.
-- **Crafting / re‑rolling blocks.** Out of scope; authored‑composed loot has no player‑side randomization. May revisit if a hub "reforge" fantasy emerges.
+- **Q1 — budget:** numeric point budget (Minor 1 / Major 2), T1–T5; signature out of generator. ✔
+- **Q2 — tags:** merged single `skill` axis; school ≠ damage type ≠ function; multi-axis AND composition. ✔
+- **Q3 — specific-ability blocks:** Signature-only (manual, rationed carve-out from the tag-scoping rule). ✔
+- **Q4 — auto-attack status override:** allowed as a named Signature exception, manually placed. ✔
+- **Q5 — quality naming/color:** Starter / Standard / Refined / Notable / Relic, color-coded item names. ✔
+- **Q6 — big-lever blocks:** attack-speed = Signature-only; cooldown mods target specific ability cooldowns; **nothing modifies the GCD**. ✔
+- **Q7 — V1 seed:** 3 generator blocks; signature layer deferred. ✔
+- **Damage types:** Blood = physical (bleed ignores armor); Shadow + Dark unified as `dark`. ✔
+- **Sets:** armor-only, 2/3/4 pieces, no jewelry, weapons excluded, small-sizing guardrail, signature sets manual. ✔
