@@ -27,7 +27,7 @@ Recommended entry fields:
 
 ## Resolution Types
 
-Every combat log entry should use one or more clear resolution types.
+Every combat log entry should use one or more clear resolution types. This helps players distinguish guaranteed effects from rolled avoidance, mitigation, and critical strike outcomes.
 
 - **Guaranteed Utility:** The event does not use a hit roll. Examples: Guaranteed Interrupt, Guaranteed Heal, Forced Taunt, Status Application from a guaranteed effect.
 - **Rolled Avoidance:** The event used hit chance, dodge, parry, block, or crit rolls. Examples: Hit, Missed, Dodged, Parried, Blocked, Critted.
