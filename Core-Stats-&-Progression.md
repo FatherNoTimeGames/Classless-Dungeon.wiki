@@ -2,19 +2,19 @@
 
 # Core Stats & Progression
 
-This page defines the core attributes, damage types, and defensive proficiencies that govern combat efficacy and character growth. 
+This page defines the core attributes, damage types, and defensive proficiencies that govern combat efficacy and character growth.
 
 ## The Core Stat Array
 
-All characters are governed by seven core stats. 
+All characters are governed by seven core stats.
 
-- **STR (Strength):** Governs Physical Power. Increases the damage of physical attacks based on the equipped weapon's specific STR scaling profile.
-- **DEX (Dexterity):** Governs Precision. Increases the damage of physical attacks based on the equipped weapon's specific DEX scaling profile.
+- **STR (Strength):** Governs Physical Power. Damage scaling is determined by the equipped weapon item's authored 70/30 profile (see [[Weapon Data Model]]). The Sword skill's default profile is 70 STR / 30 DEX; individual items may deviate. STR also feeds the Sword skill's Growth Split for `accumulated_skill_bonus`.
+- **DEX (Dexterity):** Governs Precision. Damage scaling is determined by the equipped weapon item's authored 70/30 profile. The Dagger skill's default profile is 70 DEX / 30 AGI; individual items may deviate. DEX also feeds the Dagger skill's Growth Split for `accumulated_skill_bonus`.
 - **VIT (Vitality):** Governs Maximum Health.
 - **AGI (Agility):** Governs Dodge Chance (Avoidance). Protects against both Physical Attacks and Projectile Magic. *(Note: Base movement speed is static for all characters to preserve RTwP tactical positioning; AGI does not increase movement speed).*
 - **INT (Intellect):** Governs Maximum Mana capacity and Magic Damage (including Magical DoTs).
 - **WIS (Wisdom):** Governs Mana Regeneration rate, Healing Amount (including HoTs), and **Magic Resistance** (Mitigation against elemental damage).
-- **LCK (Luck):** Governs **Critical Strike Chance** universally. Applies to physical attacks, magical spells, DoTs, and HoTs. 
+- **LCK (Luck):** Governs **Critical Strike Chance** universally. Applies to physical attacks, magical spells, DoTs, and HoTs.
 
 ## Accuracy and Mitigation
 
@@ -25,7 +25,7 @@ To ensure fairness and eliminate "gearing taxes", Accuracy and Mitigation are de
 
 ## Damage Types & Split Calculation
 
-Damage and mitigation are split into **Physical** and **Elemental** categories. 
+Damage and mitigation are split into **Physical** and **Elemental** categories.
 
 - **Physical Types:** Slash, Pierce, Blunt.
 - **Elemental Types:** Fire, Frost, Lightning, Holy, Shadow, etc.
@@ -43,12 +43,12 @@ Because VIT only governs Health, survivability and specialized mitigation are ha
 
 ## Stat Progression & Growth
 
-Character progression is designed to create meaningful choices regarding party composition and long-term investment. 
+Character progression is designed to create meaningful choices regarding party composition and long-term investment.
 
 ### Base Stats and Diminishing Returns
-Every recruit possesses a set of Base Stats upon hiring. These base stats dictate the character's **Growth Rate** per level. A recruit with a high starting STR will gain significantly more STR per level than a recruit with a low starting STR. 
+Every recruit possesses a set of Base Stats upon hiring. These base stats dictate the character's **Growth Rate** per level. A recruit with a high starting STR will gain significantly more STR per level than a recruit with a low starting STR.
 - **No Hard Cap:** Stats do not have a hard maximum limit. However, growth is subject to **diminishing returns** as stats get higher, preventing early-game "God-mode" characters while rewarding extreme long-term investment. Endgame enemy and equipment scaling will accommodate massive stat pools.
 
 ### Skill-Driven Stat Growth
 Stat growth is directly influenced by a character's active skill investments. Equipping and using specific [[Skills & Proficiencies]] grants minor, targeted stat growth bonuses per level.
-- *Example:* Equipping a Sword skill (which scales 70% STR / 30% DEX) grants a proportional STR/DEX growth bonus. 
+- *Example:* Using the *Sword* skill (Growth Split: 70 STR / 30 DEX) permanently increases the character's inherent STR and DEX growth every time they level up, regardless of whether the specific sword item they're holding deviates from the default damage profile.
