@@ -58,7 +58,7 @@ Support skills govern *how* a weapon is wielded. They level up concurrently with
   - **Description:** Levels when wielding any 1H weapon (including Unarmed). Reduces the Stamina cost of 1H martial abilities.
 - **Shield**
   - **Split:** 70 VIT / 30 STR
-  - **Description:** Levels when wielding a Shield in the off-hand. Increases Block mitigation value and unlocks Shield-specific abilities.
+  - **Description:** Levels when wielding a Shield in the off-hand. Increases Block Mitigation by +1% per Shield skill level, max +20% at skill level 20, and unlocks Shield-specific abilities.
 - **Fencer**
   - **Split:** 70 AGI / 30 DEX
   - **Description:** Levels when wielding a 1H weapon (or Unarmed) with an **empty** off-hand. Grants baseline Dodge and Crit bonuses, and unlocks mobility/parry abilities.
