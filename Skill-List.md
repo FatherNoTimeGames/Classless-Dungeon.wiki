@@ -2,7 +2,7 @@
 
 # Skill List
 
-This page catalogs all trainable Skills in **Classes Dungeon**. A "Skill" represents a character's foundational training in a specific weapon type, support stance, armor type, magic school, or utility discipline. Skills level up through active use in combat (or field use), grant specific combat benefits, and provide permanent `accumulated_skill_bonus` growth to linked stats.
+This page catalogs all trainable Skills in **Classless Dungeon**. A "Skill" represents a character's foundational training in a specific weapon type, support stance, armor type, magic school, or utility discipline. Skills level up through active use in combat (or field use), grant specific combat benefits, and provide permanent `accumulated_skill_bonus` growth to linked stats.
 
 All skills universally use a **70/30 primary/secondary split**. For weapon skills, this split serves a dual purpose: it is the skill's canonical **Growth Split** (feeding `accumulated_skill_bonus`), and it is the **default Damage Scaling profile** for that weapon type's items. Individual weapon items may deviate from the default profile (e.g., a Dex-focused rapier swaps the primary and secondary stats), but every weapon always uses a 70/30 split. For non-weapon skills (armor, support, magic, utility), the split is purely the Growth Split. Damage scaling for spells is authored per ability. (See [[Stat Math & Derived Values]] and [[Weapon Data Model]].)
 
