@@ -14,7 +14,7 @@ All characters are governed by seven core stats.
 - **AGI (Agility):** Governs Dodge Chance (Avoidance). Protects against both Physical Attacks and Projectile Magic. *(Note: Base movement speed is static for all characters to preserve RTwP tactical positioning; AGI does not increase movement speed).*
 - **INT (Intellect):** Governs Maximum Mana capacity and Magic Damage (including Magical DoTs).
 - **WIS (Wisdom):** Governs Mana Regeneration rate, Healing Amount (including HoTs), and **Magic Resistance** (Mitigation against elemental damage).
-- **LCK (Luck):** Governs **Critical Strike Chance** universally. Applies to physical attacks, magical spells, DoTs, and HoTs.
+- **LCK (Luck):** Governs **Critical Strike Chance** universally. Applies to physical attacks, magical spells, DoTs, and HoTs. LCK does not create a separate damage classification; an LCK-scaling source still deals its authored physical or magical damage.
 
 ## Accuracy and Mitigation
 
