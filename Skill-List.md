@@ -102,13 +102,13 @@ Magic schools govern elemental damage, healing, buffs, debuffs, and summoning. H
   - **Description:** Physical buffs, armor generation, and HoTs.
 - **Shadow Magic**
   - **Split:** 70 INT / 30 WIS
-  - **Description:** Debuffs, afflictions, curses, and shadow damage.
+  - **Description:** Debuffs, afflictions, curses, and dark damage. *(Disable / affliction / sneak-support identity.)*
 - **Blood Magic**
   - **Split:** 70 VIT / 30 WIS
-  - **Description:** Lifesteal, sustain, health-as-a-resource mechanics, and DoTs (Bleeds). *(Design Note: Must include an ability that changes DoT damage scaling for Bleed to VIT for this skill).*
+  - **Description:** Lifesteal, sustain, health-as-a-resource mechanics, and DoTs (Bleeds). Direct effects deal **physical** damage; **Bleed ignores Armor**. *(Design Note: Must include an ability that changes DoT damage scaling for Bleed to VIT for this skill).*
 - **Dark Magic**
   - **Split:** 70 INT / 30 VIT
-  - **Description:** Summoning minions, bone armor, and soul manipulation.
+  - **Description:** Summoning minions, bone armor, soul manipulation, and dark damage. *(Minion / utility identity.)*
 
 ## Utility Skills
 Non-combat, tactical, or field-support skills that manipulate the battlefield, information, or party state outside of direct damage/mitigation.
