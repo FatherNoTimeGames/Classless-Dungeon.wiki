@@ -113,7 +113,7 @@ Magic schools govern elemental damage, healing, buffs, debuffs, and summoning. H
 ## Utility Skills
 Non-combat, tactical, or field-support skills that manipulate the battlefield, information, or party state outside of direct damage/mitigation.
 
-- **Scout / Perception**
+- **Perception**
   - **Scales:** 70 DEX / 30 WIS
   - **Description:** Information gathering, enemy marking, and threat manipulation.
 - **First Aid**
