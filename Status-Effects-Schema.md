@@ -16,9 +16,8 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
   - *Debuff*: Detrimental effect, shown in red.
   - *Neutral*: Neither clearly beneficial nor harmful, shown in grey. Examples: Marked, Channeling, Detected, Mounted.
 
-- `tags` (Array[StringName]): Machine-readable labels used for broad categorization and querying by abilities, dispels, affix blocks, and AI Directives. Examples: `control`, `silence`, `dot`, `hot`, `bleed`, `burn`, `poison`, `physical`, `magic`, `curse`, `disease`, `undispellable`, `stealth`, `marked`, `aura`, `defense`, `armor`, `movement`.
-  - *Note:* `id` is the canonical identity of the status. `tags` are for grouping and filtering. A status may carry a family tag such as `bleed` or `burn`, but abilities should prefer tags unless they truly need to target a specific `id`.
-
+- `tags` (Array[StringName]): Machine-readable labels used for broad categorization and querying by abilities, dispels, affix blocks, and AI Directives. Examples: `control`, `silence`, `dot`, `hot`, `bleed`, `burn`, `poison`, `physical`, `magical`, `curse`, `disease`, `undispellable`, `stealth`, `marked`, `aura`, `defense`, `armor`, `movement`.
+  - *Note:* `tags` are engine-facing metadata. Player-facing tooltips should not name raw tags. Tooltips should use natural game language that maps to those tags, with a bubble around the word that corresponds with the tag, such as “[Bleed] stacks,” “[Burn],” “[physical] damage,” or “[magic] damage.” Specific Status Effects still have canonical `id` values; tags are used when an effect intentionally applies to a category.
 - `duration_type` (Enum: Timed, Until Removed, Until Trigger): Defines how the status ends.
   - *Timed*: Ends after a set duration expires.
   - *Until Removed*: Persists until removed by a dispel, ability, rule, or global state rule such as Stealth breaking.
