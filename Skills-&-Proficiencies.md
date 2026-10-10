@@ -27,6 +27,11 @@ After each combat encounter, the game generates a fixed Skill XP pool based on t
 - **No Manual Toggle:** Skills cannot be manually toggled off the pool. Exclusion is organic: stop using an active skill in combat (it forfeits its share), or unequip passive-presence gear (e.g., wear lighter armor to stop feeding Heavy Armor). This prevents funneling meta-game UI while keeping the tradeoff diegetic.
 - **Transparency UI:** The post-combat summary shows each qualifying skill and its share of the pool. Forfeited skills are simply omitted from the breakdown (no "0% - Unused" lines).
 
+## Skill-Driven Stat Growth
+
+Stat growth is directly influenced by a character's active skill investments. Equipping and using specific skills feeds the `accumulated_skill_bonus`, which grants permanent, targeted stat growth bonuses per level (see [[Stat Math & Derived Values]] for the exact formulas).
+- *Example:* Using the *Sword* skill (which scales 70 STR / 30 DEX) permanently increases the character's inherent STR and DEX growth every time they level up, even if they later swap to a different weapon.
+
 ## Weapon Types vs. Use Case
 
 Weapon proficiencies are split by **Weapon Type** (e.g., Sword, Axe, Club, Staff) and **Support Skill** (e.g., 1-Handed, 2-Handed, Dual Wield, Shield, Fencer). 
