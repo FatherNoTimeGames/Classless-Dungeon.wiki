@@ -2,20 +2,52 @@
 
 # Weapon Data Model
 
-This page defines the authored properties of every weapon item. Weapons are the primary source of auto-attack damage and the vehicle for physical damage type expression. All values below are **provisional starting points** for prototype tuning and live in `TuningConfig` per [[Stat Math & Derived Values]].
+This page defines the authored properties of every weapon item. Weapons are the primary source of auto-attack damage and the vehicle for physical and magical damage type expression. All values below are **provisional starting points** for prototype tuning and live in `TuningConfig` per [[Stat Math & Derived Values]].
 
 ## Authored Properties (Per Item)
 
 Every weapon item carries the following authored fields:
 
-- **Weapon Type:** Determines which Weapon Skill levels on use (e.g., Sword, Dagger, Bow). See [[Skill List]].
+- **Weapon Type:** Determines which Weapon Skill levels on use (e.g., Sword, Dagger, Bow, Club, Staff). See [[Skill List]].
 - **Use Case:** 1-Handed or 2-Handed. Determines which Support Skills level concurrently.
 - **Base Damage Range:** The raw damage window before stat scaling (e.g., 10–15). Authored per item. Starting points below.
-- **Damage Type Split:** The percentage breakdown of physical and/or elemental damage types (e.g., 70% Slash / 30% Pierce). Resolved via Split Calculation (see [[Core Stats & Progression]]). A weapon may deal elemental damage types (e.g., a Fire-damage dagger deals Fire, not Slash/Pierce), but auto-attacks never apply status effects.
-- **Stat Scaling Profile:** A 70/30 split determining which stats drive damage. Defaults to the weapon type's canonical split (see [[Skill List]]), but individual items may deviate (e.g., a "Dex Rapier" swaps to 70 DEX / 30 STR). Every weapon always uses 70/30; only which stats occupy the 70 and 30 slots may vary.
+- **Damage Type Split:** The percentage breakdown of physical and/or magical damage types (e.g., 70% Slash / 30% Pierce, or 70% Blunt / 30% Magic). Resolved via Split Calculation (see [[Core Stats & Progression]]). A weapon may deal magical damage on auto-attack, but auto-attacks never apply status effects.
+- **Stat Scaling Profile:** A 70/30 split determining which stats drive damage. Defaults to the weapon type's canonical split from [[Skill List]], but individual items may deviate. Every weapon always uses a 70/30 stat scaling profile; only which stats occupy the 70 and 30 slots may vary.
 - **Auto-Attack Speed:** Seconds per swing on the independent auto-attack timer. Does not interact with the GCD. Authored per item; defaults below.
 
 **Set exclusion:** Weapons carry **no Set Family Tag**. Sets are an armor-only phenomenon (see [[Affixes & Modularity]] → Set Bonuses via Base Families); a weapon's full identity lives in its base shell + blocks.
+
+## Damage Type and Scaling Defaults
+
+A weapon skill's split is the default guide for how most weapons of that type scale. Item deviations are allowed, but they should be rare. If every sword, club, or staff wildly changes its scaling, the weapon type stops feeling like a coherent archetype and the growth formula becomes harder to read.
+
+Damage type split is separate from stat scaling split. For example, a Club may scale STR/WIS while dealing Blunt/Magic damage.
+
+### Provisional Default Profiles
+
+| Weapon | Default Stat Scaling | Default Damage Type Split | Notes |
+|---|---|---|---|
+| Sword | 70 STR / 30 DEX | 70% Slash / 30% Pierce | Standard versatile martial weapon. Specific items may vary. |
+| Axe | 70 STR / 30 VIT | 70% Slash / 30% Blunt | Heavy martial weapon. |
+| Club | 70 STR / 30 WIS | 70% Blunt / 30% Magic | Shamanic bruiser identity. Mundane non-magical clubs may be authored as 100% Blunt, but the common club archetype should usually carry some magic. |
+| Dagger | 70 DEX / 30 AGI | 100% Pierce or weighted Pierce/Slash | Fast precision weapon. Exact default split to be tuned per item family. |
+| Polearm/Spear | 70 DEX / 30 STR | 70% Pierce / 30% Slash | Reach weapon. |
+| Whip | 70 DEX / 30 LCK | 100% Slash or Slash/Pierce | Mid-range physical weapon. LCK scaling does not make it magical. |
+| Unarmed/Fists | 70 STR / 30 AGI | 100% Blunt | Baseline physical combat. |
+| Staff | 70 WIS / 30 INT | 100% Magic | Melee-delivered magical weapon. Monk-style physical effects come from abilities, not the default staff damage split. Rare staffs may deviate to profiles such as AGI/WIS or DEX/WIS. |
+| Bow | 70 DEX / 30 STR | 100% Pierce | Sustained ranged physical weapon. |
+| Crossbow | 70 DEX / 30 AGI | 100% Pierce | Burst ranged physical weapon. |
+| Throwing | 70 DEX / 30 LCK | Pierce/Blunt or authored physical split | Ranged physical weapon. LCK scaling does not make it magical. |
+| Wand | 70 INT / 30 WIS | 100% Magic or physical until conversion passive | Currently treated as physical filler until the future Wand conversion passive is designed. This is a known future cleanup item. |
+
+### Deviation Rules
+
+- **Common items** should usually follow the weapon type's default stat scaling and damage type split.
+- **Notable or relic-tier items** may deviate more boldly.
+- **Scaling deviations** should be rare enough that a player can still understand what the weapon type means.
+- **Damage type deviations** can be more expressive than scaling deviations, because they create tactical resistance/vulnerability interactions without directly changing the growth archetype.
+- **LCK-scaling weapons** do not automatically deal magical damage. They deal their authored physical or magical damage type.
+- **Staff auto-attacks** may be melee in delivery while being magical in damage type. Delivery range and damage classification are separate concepts.
 
 ## Damage Formula (Auto-Attack)
 
@@ -61,10 +93,10 @@ Individual items may deviate (e.g., a "Swift Rapier" at 0.7s, a "Colossal Maul" 
 | Throwing | 8–13 | ~25% damage penalty applied separately |
 | Sword | 10–15 | Versatile middle ground |
 | Bow | 12–18 | Sustained ranged |
-| Club | 12–18 | Heavy blunt |
+| Club | 12–18 | Heavy blunt/magic melee |
 | Axe | 13–19 | Heavy slash/blunt |
 | Polearm/Spear | 12–18 | Reach |
-| Staff | 10–16 | Melee magic; spells do the real damage |
+| Staff | 10–16 | 100% Magic default; spells do the real damage; monk-style physical effects come from abilities |
 | Crossbow | 18–26 | Burst ranged; slow |
 | Greatsword (2H) | 18–26 | Slow, big per-hit; 2H skill adds 10–15% on top |
 
@@ -86,4 +118,6 @@ The 2-Handed Support Skill grants a **10–15% damage bonus** on top of the weap
 
 ## Spell Damage Scaling (Boundary Note)
 
-Spells do not use a weapon item for damage scaling. Spell damage is authored per ability/spell, scaling off the caster's Effective stats according to the spell's own profile. The magic school's Growth Split feeds `accumulated_skill_bonus` only. This page governs **weapon items** exclusively.
+Spells do not use a weapon item for damage scaling. Spell damage is authored per ability/spell, scaling off the caster's Effective stats according to the spell's own profile. The magic school's Growth Split feeds `accumulated_skill_bonus` only.
+
+Staff auto-attacks are a special case: they use the weapon damage model, but their default damage type is magical. This does not make them spells. They are still weapon auto-attacks, subject to auto-attack rules, and they still do not apply status effects unless a future signature exception explicitly allows it.
