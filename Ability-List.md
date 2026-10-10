@@ -2,12 +2,12 @@
 
 # Ability List
 
-This page catalogs the executable Abilities and Spells available to characters. Abilities are unlocked by reaching specific thresholds in their associated [[skills|Skill List]]. 
+This page catalogs the executable Abilities and Spells available to characters. Abilities are unlocked by reaching specific thresholds in their associated [[Skill List|Skills]].
 
 **Universal Rule:** At Skill Level 1, all martial and ranged weapon skills grant the universal ability **Strong Strike**. This ability modifies the next auto-attack to guarantee a hit and deal 1.2x damage. It scales with the equipped weapon's stats and grants Skill XP only to that specific weapon skill.
 
 ## V1 Prototype Abilities
-The following abilities are implemented in the V1 Prototype to test the core combat math, resource systems, and threat mechanics. Resource costs are calibrated against the Level 1 baseline pools (100 Stamina; ~80 Mana). 
+The following abilities are implemented in the V1 Prototype to test the core combat math, resource systems, and threat mechanics. Resource costs are calibrated against the Level 1 baseline pools (100 Stamina; ~80 Mana).
 - **Damage Cantrips (5% of L1 Mana / ~4 Mana):** Highly spammable fillers that can be cast almost every GCD without draining the mana pool.
 - **Healing Cantrips (~15-20% of L1 Mana / ~12-15 Mana):** Slightly less spammable to prevent heal-spamming and manage healing threat.
 - **Heavy Hitters (30-40% of L1 Pool / 25-35 Stamina/Mana):** Cooldown-style abilities used 2 or 3 times per fight.
@@ -15,7 +15,7 @@ The following abilities are implemented in the V1 Prototype to test the core com
 ### 1. Sword (Weapon)
 *   **Level 1 - Strong Strike (Universal):** (10 Stamina) Modifies next auto-attack. Guaranteed hit, 1.2x damage.
 *   **Level 2 Choice A - Severing Arc (Active):** (25 Stamina) AoE cone in front. Deals Slash/Pierce split damage and applies `Bleed` (Physical DoT).
-*   **Level 2 Choice B - Parry Mastery (Passive):** Increases Parry Chance cap by 5% and grants a free counter-attack on successful Parry.
+*   **Level 2 Choice B - Parry Mastery (Passive):** Increases Parry Chance cap by 5% and grants a free instant counter-attack on successful Parry (bypasses GCD and auto-attack timer).
 
 ### 2. Bow (Weapon)
 *   **Level 1 - Strong Strike (Universal):** (10 Stamina) Modifies next auto-attack. Guaranteed hit, 1.2x damage.
@@ -23,7 +23,7 @@ The following abilities are implemented in the V1 Prototype to test the core com
 *   **Level 2 Choice B - Hawk Eye (Passive):** Increases Accuracy and Critical Strike Chance with Bows by 10%.
 
 ### 3. 1-Handed (Support)
-*   **Level 1 - Skirmisher's Cut (Active):** (8 Stamina) Low-cost attack. Triggers a reduced Global Cooldown (0.8s). Highly spammable to encourage fluid 1H combat flow.
+*   **Level 1 - Skirmisher's Cut (Active):** (8 Stamina) Low-cost attack. Triggers a reduced Global Cooldown (0.8s).
 *   **Level 2 Choice A - Riposte (Active):** (20 Stamina) Enters a defensive stance for 1.5s. If hit, fully mitigates damage and triggers an automatic counter-attack.
 *   **Level 2 Choice B - Fluid Motion (Passive):** Reduces the Stamina cost of all 1-Handed martial abilities by 15%.
 
@@ -39,7 +39,7 @@ The following abilities are implemented in the V1 Prototype to test the core com
 
 ### 6. Light Armor (Armor)
 *   **Level 1 - Tumble (Active):** (15 Stamina) Rolls forward a set distance, passing through enemies. Spammable mobility tool.
-*   **Level 2 Choice A - Feint (Active):** (25 Stamina) Drops all Threat to 0. Grants `Stealthed` status (Untargetable) for 3 seconds.
+*   **Level 2 Choice A - Feint (Active):** (25 Stamina) Shifts the user into Stealthed targeting state and suppresses the auto-attack timer. Stealth persists until the user takes a deliberate offensive action (attack, ability cast, consumable use). Auto-attacks would break Stealth; suppressing them allows Stealth to hold. *(V1 placeholder; likely to be redesigned in the full ability pass).*
 *   **Level 2 Choice B - Evasion Mastery (Passive):** Increases Dodge Chance cap by 5% and grants +5% Movement Speed.
 
 ### 7. Fire Magic (Magic)
