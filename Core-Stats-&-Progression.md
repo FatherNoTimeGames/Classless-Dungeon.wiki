@@ -28,7 +28,7 @@ To ensure fairness and eliminate "gearing taxes", Accuracy and Mitigation are de
 Damage and mitigation are split into **Physical** and **Elemental** categories.
 
 - **Physical Types:** Slash, Pierce, Blunt.
-- **Elemental Types:** Fire, Frost, Lightning, Holy, Shadow, etc.
+- **Elemental Types:** Fire, Frost, Lightning, Holy, Nature, Dark.
 - **No Damage Immunities:** Enemies may have high Resistances or Vulnerabilities to specific damage types, but they are **never 100% immune** to damage. (Only Crowd Control and Status Effects may possess 100% Immunity or Thresholds).
 - **Hybrid Weapons & Split Calculation:** Many weapons deal hybrid damage (e.g., a Sword might deal 70% Slash / 30% Pierce). To prevent hybrid weapons from trivializing the damage type system, the combat engine uses **Split Calculation**. The base damage is divided into separate "pockets" based on the weapon's percentages, and enemy resistances/vulnerabilities are applied to each pocket individually. This makes hybrid weapons reliable "generalist" tools, while 100% pure-damage weapons (like a 100% Blunt Hammer) serve as specialized "boss-killers" against vulnerable enemies.
 - **Mitigation:** Physical damage is mitigated by **Armor** (gained from gear and Heavy Armor proficiency). Elemental damage is mitigated by **Magic Resistance** (governed by the WIS stat).
