@@ -1,6 +1,6 @@
-# Classes Dungeon - Wiki Home
+# Classless Dungeon - Wiki Home
 
-Welcome to the official design and development wiki for **Classes Dungeon**. This wiki serves as the single source of truth for all game systems, art direction, and production tracking. All pages are living documents, updated as decisions are finalized.
+Welcome to the official design and development wiki for **Classless Dungeon**. This wiki serves as the single source of truth for all game systems, art direction, and production tracking. All pages are living documents, updated as decisions are finalized.
 
 ## Design Principles
 - [[Design Principles]]
