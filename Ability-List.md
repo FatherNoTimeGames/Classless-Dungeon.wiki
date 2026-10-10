@@ -45,8 +45,8 @@ The following abilities are implemented in the V1 Prototype to test the core com
 *   **Level 2 Choice B - Ignite (Passive):** Critical Strikes against Burning targets deal an additional 50% damage (2.5x total multiplier).
 
 ### 8. Light Magic (Magic)
-*   **Level 1 - Sanctified Light (Active):** (Mana) Single-target large heal. Generates **1.5x Threat**, split evenly across engaged enemies.
-*   **Level 2 Choice A - Radiant Rebuke (Active):** (Mana) Ranged Holy projectile. Low cost, fast cast.
+*   **Level 1 - Mending Light (Active / Cantrip):** (Mana) Single-target small heal. Low mana cost. Generates **1.5x Threat**, split evenly across engaged enemies. *(Note: The large heal, Sanctified Light, is tabled for a later threshold in the full ability design pass).*
+*   **Level 2 Choice A - Radiant Rebuke (Active):** (Mana) Ranged Holy projectile. Deals Light damage.
 *   **Level 2 Choice B - Aura of Warding (Passive):** Grants a persistent aura that increases Magic Resistance for self and nearby allies by 5%.
 
 ### 9. Perception (Utility)
