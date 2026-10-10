@@ -66,9 +66,8 @@ Exact reference curve (closed-form: `stat(t) = sqrt(2 × stat_base × t + (stat_
 - **Dodge Tank Survivability:** Enemies successfully hit a dodge-focused tank only 40–60% of the time.
 - **Crit Frequency:** A dedicated LCK build reaches ~60–75% crit frequency in the late game, making the sacrifice of flat damage mathematically and visually worthwhile.
 - **Resource Flow (Sustain vs. Burst):** A WIS-focused support sustains its casting rotation ~90% of a fight due to high mana regeneration. An INT-focused burst caster sustains its rotation ~40% of the time.
-- **Transparency UI (Dodge Tooltip):** The Character Sheet displays the character's total Dodge Chance as a single number. Inspecting that number (hover on mouse; a Details/inspect button on controller, per the Controller-First platform priority) opens a tooltip showing the practical outcome against bosses:
-  - **In the Hub:** The tooltip lists the expected enemy hit chance against the boss of each available mission, enabling side-by-side expedition planning.
-  - **During a Mission:** The tooltip shows only the current mission's boss.
+- **Transparency UI (Derived-Stat Tooltips):** The Character Sheet shows each mitigation/avoidance stat as its **raw input** number (Total Armor Rating, Dodge %, Magic Resist %, Crit %, Block %). Inspecting that number (hover on mouse; a Details/inspect button on controller, per the Controller-First platform priority) opens a **breakdown tooltip** showing the formula output, any block-added flat %, the running total, and the cap.
+  - *Dodge sub-case:* the breakdown additionally lists the expected enemy hit chance against the boss — **in the Hub**, for each available mission (side-by-side expedition planning); **during a Mission**, for the current mission's boss only.
 
 ## Tuning Protocol
 
