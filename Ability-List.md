@@ -2,7 +2,7 @@
 
 # Ability List
 
-This page catalogs the executable Abilities and Spells available to characters. Abilities are unlocked by reaching specific thresholds in their associated [[Skill List]]. 
+This page catalogs the executable Abilities and Spells available to characters. Abilities are unlocked by reaching specific thresholds in their associated [[skills|Skill List]]. 
 
 **Universal Rule:** At Skill Level 1, all martial and ranged weapon skills grant the universal ability **Strong Strike**. This ability modifies the next auto-attack to guarantee a hit and deal 1.2x damage. It scales with the equipped weapon's stats and grants Skill XP only to that specific weapon skill.
 
