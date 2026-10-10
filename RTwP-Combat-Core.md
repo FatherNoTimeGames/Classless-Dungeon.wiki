@@ -32,7 +32,7 @@ All significant enemy actions and player abilities must communicate intent clear
 - **Floating Text Feedback (Resists vs Immunities):**
   - *Damage:* Enemies are never 100% immune to damage. If an attack hits a heavy resistance, floating text or the combat log should indicate **"Resisted"** (or show reduced damage numbers). If it hits a vulnerability, it indicates **"Vulnerable"**.
   - *Status/CC:* If a status effect or crowd control ability fails due to a target's complete immunity (or Boss Threshold), floating text must appear above the target (e.g., "Immune: Stun", "Immune: Charm") to provide immediate visual confirmation.
-- **Information Gathering:** Enemy resistances and immunities are not revealed on the target frame by default. The **Scout / Perception** skill (see [[Skills & Proficiencies]]) reveals per-enemy information during a mission. A **Hub Intel Upgrade** (see [[Hub & Persistence]]) reveals general enemy information about a mission before the expedition begins.
+- **Information Gathering:** Enemy resistances and immunities are not revealed on the target frame by default. The **Perception** skill (see [[Skills & Proficiencies]]) reveals per-enemy information during a mission. A **Hub Intel Upgrade** (see [[Hub & Persistence]]) reveals general enemy information about a mission before the expedition begins.
 
 ## Cast Bars & Casting States
 
