@@ -6,81 +6,139 @@ This page defines the player-facing combat log system. The combat log is a core 
 
 Core combat simulation rules live in [[RTwP Combat Core]].
 
-## Purpose
+The combat log exists to support tactical readability, AI debugging, build verification, damage/healing review, status interaction clarity, and player trust in simulation rules. Because the player programs party behavior through AI Directives, the log must make cause and effect explicit.
 
-The combat log exists to support tactical readability, AI debugging, build verification, damage/healing review, status interaction clarity, and player trust in simulation rules. Because the player programs party behavior through [[AI Directives]], the log must make cause and effect explicit.
-
-## Log Entry Structure
+## Entry Fields
 
 Each combat log entry should include enough data to support filtering, sorting, tooltips, and explanation.
 
 Recommended entry fields:
-*   **Timestamp:** Combat time or real time.
-*   **Message:** Human-readable summary.
-*   **Tags:** One or more filter tags.
-*   **Source Unit / Target Unit:** Units involved.
-*   **Ability Reference:** Ability, item, status, or effect involved.
-*   **Value:** Damage, healing, threat, resource amount, duration, or stack count.
-*   **Resolution Type:** Explicitly states if the event was a **Guaranteed Utility** (e.g., Guaranteed Interrupt, Guaranteed Heal) or a **Rolled Avoidance** (e.g., Dodged, Resisted, Parried). This prevents player confusion regarding hit chance vs. guaranteed mechanics.
-*   **Directive Reference:** Matched Directive rule, if the action came from [[AI Directives]].
-*   **Failure Reason:** Reason an action failed, if applicable.
 
-## Entry Tags
+- **Timestamp:** Combat time or real time.
+- **Message:** Human-readable summary.
+- **Tags:** One or more filter tags.
+- **Source Unit / Target Unit:** Units involved.
+- **Ability Reference:** Ability, item, status, or effect involved.
+- **Value:** Damage, healing, threat, resource amount, duration, or stack count.
+- **Resolution Type:** Explicitly states what kind of event occurred. See below.
+- **Mitigation Type:** If applicable, states how damage was reduced or avoided. Examples: Dodged, Parried, Blocked, Resisted, Vulnerable, Immune, Ignored Armor.
+- **Directive Reference:** Matched Directive rule, if the action came from AI Directives.
+- **Failure Reason:** Reason an action failed, if applicable.
+
+## Resolution Types
+
+Every combat log entry should use one or more clear resolution types.
+
+- **Guaranteed Utility:** The event does not use a hit roll. Examples: Guaranteed Interrupt, Guaranteed Heal, Forced Taunt, Status Application from a guaranteed effect.
+- **Rolled Avoidance:** The event used hit chance, dodge, parry, block, or crit rolls. Examples: Hit, Missed, Dodged, Parried, Blocked, Critted.
+- **Mitigated:** Damage was reduced after landing. Examples: Blocked, Resisted, Vulnerable, Armor Reduced, Magic Resistance Reduced, Ignored Armor.
+- **Periodic Tick:** A DoT, HoT, resource drain, or resource gain tick occurred.
+- **Status Applied:** A status effect was applied.
+- **Status Removed:** A status effect expired, was dispelled, was consumed, or broke.
+- **Stealth Broken:** A Stealthed state was removed.
+- **Auto-Attack Toggle:** Auto-Attack was enabled or disabled.
+- **Failed:** The action did not occur. Reason must be included.
+
+## Tags
 
 Every combat log entry should have one or more type tags to make filtering easy.
-*   `ability`, `damage`, `healing`, `resource`, `status`, `interrupt`, `revive`, `downed`, `threat`, `directive`, `command`, `movement`, `high_frequency`.
 
-Entries may have multiple tags (e.g., an interrupt ability is both `ability` and `interrupt`).
+Current tag list:
 
-## Default Visible Events
+- `ability`
+- `damage`
+- `healing`
+- `resource`
+- `status`
+- `periodic`
+- `mitigation`
+- `interrupt`
+- `revive`
+- `downed`
+- `threat`
+- `directive`
+- `command`
+- `movement`
+- `auto_attack`
+- `stealth`
+- `high_frequency`
+
+Entries may have multiple tags. Example: a Burn tick is `damage`, `status`, `periodic`, and `high_frequency`.
+
+## Default Log-Worthy Events
 
 Default log-worthy events include:
-*   Ability used / Ability failed
-*   Damage dealt / Healing done
-*   Resource insufficient
-*   Status applied / removed / resisted / dispelled
-*   Cast interrupted
-*   Unit downed / Revive completed
-*   Threat forced by taunt
-*   Pause command issued
-*   Directive action executed
 
-## High-Frequency Events
+- Ability used / Ability failed
+- Auto-Attack enabled / disabled
+- Auto-attack dealt / auto-attack suppressed, when relevant to debugging or player clarity
+- Damage dealt / Healing done
+- Resource insufficient
+- Status applied / removed / resisted / dispelled / broken
+- Stealth broken
+- Cast interrupted
+- Unit downed / Revive completed
+- Threat forced by taunt
+- Pause command issued
+- Directive action executed
+- Periodic tick damage/healing, optionally filtered by default
+- Shield absorb events
+- Bleed or other armor-ignoring damage, when the player needs to understand why Armor did not reduce it
 
-Available as optional filters, disabled by default:
-*   GCD started/ended
-*   Resource regeneration tick
-*   Minor threat value changes
-*   Periodic status tick damage (where not user-relevant)
-*   Movement path updates
-*   Repeated Directive evaluation attempts
+## Optional Filters, Disabled by Default
 
-## Filtering
+- GCD started/ended
+- Auto-attack timer ticks
+- Resource regeneration tick
+- Minor threat value changes
+- Periodic status tick damage, where not user-relevant
+- Movement path updates
+- Repeated Directive evaluation attempts
+
+## Filtering and Views
 
 Players should be able to filter log entries using checkboxes for each entry tag.
-*   Simple checkbox list, controller-friendly navigation.
-*   Grouped categories (Combat, Status, Resources, AI, Movement).
-*   Select all / deselect all options.
-*   Saveable filter presets.
 
-## Tabs and Windows
+- Simple checkbox list, controller-friendly navigation.
+- Grouped categories: Combat, Status, Resources, AI, Movement, Periodic, Mitigation, Stealth.
+- Select all / deselect all options.
+- Saveable filter presets.
 
 Players should be able to create multiple combat log views.
-*   Multiple tabs and multiple detachable windows.
-*   Each tab/window can have its own filter set.
-*   Windows should be movable and separatable where feasible.
-*   Players may maintain several logs at once (e.g., one for damage, one for AI directives, one for verbose debugging).
 
-## Directive Explanations
+- Multiple tabs and multiple detachable windows.
+- Each tab/window can have its own filter set.
+- Windows should be movable and separable where feasible.
+- Players may maintain several logs at once, such as one for damage, one for AI Directives, and one for verbose debugging.
 
-When an ally acts because of [[AI Directives]], the combat log must explain why.
+## AI Directive Explanation
+
+When an ally acts because of AI Directives, the combat log must explain why.
 
 Example success:
+
 ```text
 Ally A interrupted Enemy B. (Guaranteed Utility)
 Directive Rule #3 matched: Enemy Casting.
+```
 
 Example failure:
+
+```text
 Ally C failed to cast Heal.
 Reason: Insufficient Mana.
 Directive Rule #2 matched: Ally Health < 40%.
+```
+
+## Periodic, Mitigation, Auto-Attack, and Stealth Examples
+
+```text
+Enemy B took 12 Bleed damage. (Periodic Tick; Physical; ignores Armor)
+Ally A's Burn tick dealt 9 Fire damage. (Periodic Tick; Elemental; resisted 20%)
+Ally C blocked Enemy D's attack. (Mitigated; Blocked; 40% damage reduction)
+Ally E enabled Auto-Attack against Enemy F. (Auto-Attack Toggle)
+Ally E broke Stealth with an auto-attack. (Stealth Broken; Auto-Attack)
+Enemy G's shield absorbed 30 damage. (Mitigated; Shield; Physical)
+```
+
+These examples are not final text strings, but the log should be able to communicate these facts clearly.
