@@ -4,6 +4,10 @@
 
 This page defines executable actions and spells. Unlike [[Skills & Proficiencies]] (which represent broad training), Abilities are specific moves (e.g., *Heroic Strike, Fireball, Heal*). Their power scales with the character's Stats, Gear, and the level of the associated Skill.
 
+# Subpages
+
+- [[Ability List]]
+
 ## Discovery & Default Spells
 
 - **Martial/Utility Discovery:** Reaching specific milestones in a Skill *reveals* new Abilities in the character's sheet, making them available to learn. The character has proven they understand the physical concepts required to execute the skill.
