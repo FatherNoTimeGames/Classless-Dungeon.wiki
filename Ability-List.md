@@ -94,7 +94,6 @@ The following abilities are implemented in the V1 Prototype to test the core com
 
 ### Design Notes & Future Expansions
 
-*   **Wand Conversion:** Wands currently deal physical damage based on their INT scaling. A future early-game passive ability (e.g., *Arcane Channeling*) will be introduced to convert 100% of Wand physical damage into Magic damage, allowing it to bypass physical Armor and be mitigated by Magic Resistance.
 *   **Strong Strike Upgrades:** The universal *Strong Strike* ability will eventually receive thematic upgrades at higher skill thresholds (e.g., *Mighty Cleave* for Sword, *Sniper's Focus* for Bow).
 *   **Nature Magic HoT:** When Nature Magic is prototyped, its Level 1 default spell will be a Heal-over-Time (HoT) costing approximately **12-15 Mana**, following the same "slightly less spammable" healing cantrip rule as Mending Light.
 *   **Periodic Effects:** V1 Burn and Bleed use the Periodic Effect rules in [[RTwP Combat Core]] and the fields in [[Status Effects Schema]]. Bleed ignores Armor; Burn is mitigated by Fire Resistance and blanket Magic Resistance.
