@@ -37,5 +37,5 @@ The mechanical systems that make up the core gameplay loop.
 
 ## Dev Resources
 Production tracking, asset management, and prototype scoping.
-- Art Asset List
+- [[Art Asset List]]
 - [[Prototypes]]
