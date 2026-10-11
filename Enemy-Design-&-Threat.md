@@ -14,14 +14,16 @@ This page defines how enemies are authored, how their stats are generated, and h
 
 ## The Party Snapshot
 
-Enemy generation is anchored to a snapshot of the party, not to an abstract level curve.
+Enemy generation is anchored to a snapshot of the party, not to an abstract level curve. To preserve the "Upgrade Feel" and prevent treadmill parity, the game uses a **Lagging Snapshot**.
 
 - **Running average:** While in the Hub, the game maintains a running average of the party's **Effective Stats** (Inherent + gear + passives).
-- **Frozen at load:** When an expedition loads, the average is frozen into a **snapshot**. The entire expedition uses that snapshot. Swapping gear, learning abilities, or leveling mid-run does not rescale enemies until the next expedition.
-- **What is included:** Inherent stats, gear bonuses, and passive bonuses. Party average level.
-- **What is excluded:** Buffs, temporary statuses, and any runtime modifiers. These are applied at resolution and were never part of the baseline.
-- **Averaged, not summed:** Per-enemy quality scales off the *average*, so a bigger party does not inflate individual enemies. Encounter **count and composition** are authored per zone and handle party size separately.
-- **Members at load count:** Characters who are downed or benched later in the run remain in the snapshot. It is a load-time fact, not a live query.
+- **The Lagging Snapshot (Expedition N-1):** When an expedition loads, it does *not* use the current running average. It uses the snapshot frozen at the end of the **previous** expedition. 
+- **The Power Spike Loop:** If a player finds a massive gear upgrade in Expedition 1, Expedition 2 will still scale to their Expedition 1 stats. The player gets to experience a "Power Spike" run where they over-perform against the enemy curve. By Expedition 3, the snapshot catches up to their new power level.
+- **What is included:** Inherent stats, gear bonuses, passives, and Skill Levels earned in previous runs.
+- **What is excluded:** Buffs, temporary statuses, and any runtime modifiers.
+- **Averaged, not summed:** Per-enemy quality scales off the *average*, so a bigger party does not inflate individual enemies. Encounter count handles party size.
+- **New Hire Protection:** Because the snapshot is an average, hiring a low-level recruit drags the average down. The next expedition will scale to a lower snapshot, naturally easing the difficulty while the new recruit levels up.
+- **First Expedition:** The very first expedition of a new game simply uses the hire-time snapshot of the starting party.
 
 ### Gear Damping Weight
 
