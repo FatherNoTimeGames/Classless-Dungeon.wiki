@@ -43,6 +43,7 @@ Features listed under "Benched" for a specific prototype are fully designed in t
 
 ### In Scope (Must Build)
 *   **AI Directives:** Condition/Action logic slots, threat evaluation, and autonomous ability usage.
+*   **Party Snapshot Enemy Generator:** Running average of party Effective Stats (inherent + gear + passives, no buffs), frozen at expedition load, with archetype multipliers, zone tier multipliers, and Gear Damping Weight.
 *   **Hub Crafting Bench:** 
     *   Forge T0 Base Shells using Scraps + basic Materials.
     *   Forge Affix Blocks using Scraps + specific Expedition Materials.
