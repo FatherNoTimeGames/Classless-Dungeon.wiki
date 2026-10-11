@@ -17,6 +17,7 @@ Features listed under "Benched" for a specific prototype are fully designed in t
 *   **Skills & Abilities:** 9 specific Skills (Sword, Bow, 1-Handed, Shield, Heavy Armor, Light Armor, Fire Magic, Light Magic, Perception) and their 27 associated V1 Abilities (3 per skill).
 *   **Resources:** Stamina and Mana pools, regeneration, and cantrip/heavy-hitter cost balancing. (Dodge/Parry/Block cost 0 Stamina).
 *   **Status Effects:** Periodic effects (Burn, Bleed), mitigation modifiers (Fortify, Aura of Warding), and control states (Stun, Slow, Stealthed, Marked).
+*   **V1 Enemy Dummies:** Four hand-authored test enemies (Ironclad Brute, Ember Caster, Skittering Swarm, Pack Alpha) with fixed flat stats for deterministic math validation. The snapshot generator is not used in V1.
 *   **Loot Drop Engine:** Bounded procedural generation. Enemies drop T1/T2 items assembled from the 3 V1 seed blocks (Keen Edge, Emberbrand, Warden's Focus) and basic base shells. Pure random rolls from the curated pool.
 *   **Basic Hub Economy:** 
     *   **Hub Vendor:** Static list of 5 fully authored items purchasable with Gold.
