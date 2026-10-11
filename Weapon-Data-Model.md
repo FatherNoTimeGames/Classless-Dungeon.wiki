@@ -38,7 +38,7 @@ Damage type split is separate from stat scaling split. For example, a Club may s
 | Bow | 70 DEX / 30 STR | 100% Pierce | Sustained ranged physical weapon. |
 | Crossbow | 70 DEX / 30 AGI | 100% Pierce | Burst ranged physical weapon. |
 | Throwing | 70 DEX / 30 LCK | Pierce/Blunt or authored physical split | Ranged physical weapon. LCK scaling does not make it magical. |
-| Wand | 70 INT / 30 WIS | 100% Magic or physical until conversion passive | Currently treated as physical filler until the future Wand conversion passive is designed. This is a known future cleanup item. |
+| Wand | 70 INT / 30 WIS | 100% Magic | 1-Handed ranged magic filler. |
 
 ### Deviation Rules
 
