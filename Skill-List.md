@@ -50,7 +50,7 @@ Ranged weapon skills govern projectiles and caster wands.
   - **Description:** Ranged projectiles (Pierce/Blunt). High utility and critical synergy. *(Design Note: Deals ~25% less base damage to balance LCK scaling; subject to prototype tuning).*
 - **Wand**
   - **Split:** 70 INT / 30 WIS
-  - **Description:** 1-Handed ranged magic filler.
+  - **Description:** 1-Handed ranged magic filler. Auto-attack damage is 100% Magic.
 
 ## Support Skills
 Support skills govern *how* a weapon is wielded. They level up concurrently with the equipped Weapon Skill. Because 1-Handed users can equip a secondary support skill (like Shield or Fencer), the 2-Handed skill grants **1.5x the normal `accumulated_skill_bonus`** per level to balance the stat growth economy.
