@@ -88,7 +88,6 @@ Individual items may deviate (e.g., a "Swift Rapier" at 0.7s, a "Colossal Maul" 
 |---|---|---|
 | Dagger | 6–10 | Fast, low per-hit |
 | Unarmed | 5–9 | Baseline filler |
-| Wand | 6–10 | Caster filler; intentionally low DPS |
 | Whip | 8–13 | Mid-range; ~25% damage penalty applied separately |
 | Throwing | 8–13 | ~25% damage penalty applied separately |
 | Sword | 10–15 | Versatile middle ground |
@@ -99,6 +98,7 @@ Individual items may deviate (e.g., a "Swift Rapier" at 0.7s, a "Colossal Maul" 
 | Staff | 10–16 | 100% Magic default; spells do the real damage; monk-style physical effects come from abilities |
 | Crossbow | 18–26 | Burst ranged; slow |
 | Greatsword (2H) | 18–26 | Slow, big per-hit; 2H skill adds 10–15% on top |
+| Wand | 6–10 | Caster filler; 100% Magic; intentionally low DPS compared to spells |
 
 ## Auto-Attack Rules
 
@@ -120,4 +120,4 @@ The 2-Handed Support Skill grants a **10–15% damage bonus** on top of the weap
 
 Spells do not use a weapon item for damage scaling. Spell damage is authored per ability/spell, scaling off the caster's Effective stats according to the spell's own profile. The magic school's Growth Split feeds `accumulated_skill_bonus` only.
 
-Staff auto-attacks are a special case: they use the weapon damage model, but their default damage type is magical. This does not make them spells. They are still weapon auto-attacks, subject to auto-attack rules, and they still do not apply status effects unless a future signature exception explicitly allows it.
+Staff and Wand auto-attacks are special cases: they use the weapon damage model, but their default damage type is 100% magical. This does not make them spells. They are still weapon auto-attacks, subject to auto-attack rules, and they still do not apply status effects.
