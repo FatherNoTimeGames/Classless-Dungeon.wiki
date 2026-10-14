@@ -8,9 +8,9 @@ The Hub is the between-expedition base for party management, equipment, training
 
 - **Party Management:** Hire, dismiss, and select the directly controlled character before departure. See [[Classless Characters]].
 - **Equipment Management:** Equip and unequip gear and manage the shared party inventory. See [[Equipment & Build Synergy]].
-- **Ability Mastery:** Learn discovered abilities and spend Ability Points. This is also available mid-run through the Character Sheet; the Hub is not an exclusive learning gate. See [[Abilities & Spells]].
+- **Ability Mastery:** Learn discovered abilities and spend the relevant owner's general-use Skill Points. Character purchases are also available mid-run through the Character Sheet; the Hub is not an exclusive character-learning gate. See [[Abilities & Spells]].
 - **Training Grounds:** Recruits left behind can passively gain Skill XP in a chosen weapon or armor skill. See [[Skills & Proficiencies]].
-- **Hub Intel Upgrades:** [[Cartography]] levels qualify [[Hub Intel]] improvements. Attack Types comes first in the working forecast sequence, followed by defensive profiles, mission rosters, abilities/boss information, and mechanics. Cartography directly unlocks [[Encyclopedia]] recording independently of purchasing Intel. Intel's levelled-skill and two-option passive model remains under discussion.
+- **Hub Intel Upgrades:** [[Cartography]] levels qualify [[Hub Intel]] improvements. The first enemy-focused purchase pair offers Attack Types versus combined Weaknesses/Resistances; both remain learnable. Later forecasts include mission rosters, abilities/boss information, and mechanics. Cartography directly unlocks [[Encyclopedia]] recording independently of purchasing Intel. Intel's owner, leveling, later pairs, and relationship between Skill Points and existing Gold costs remain open.
 - **Vendor / Trade:** Buy and sell equipment and manage the Hub economy. Specific trade interactions remain to be designed; no multiplayer trading system is specified. See [[Loot Overview]].
 - **Player-Owned Progression:** [[Salvaging]] and [[Cartography]] belong to the player independently of recruits or Hub crafter NPCs, with meta progression passives and no character-training interaction. Salvaging is available in the Hub/between fights; Cartography passively develops map and Encyclopedia knowledge during expeditions. Their detailed progression rules have separate owners.
 
@@ -20,15 +20,16 @@ Choose the directly controlled character and change the active party in the Hub 
 
 ## Snapshot Recalculation
 
-When any active party member is swapped in the Hub, immediately recalculate the Lagging Snapshot using the updated party composition. This is an exception to the normal Expedition N-1 lag for an unchanged party.
+The existing rule resets snapshot history and immediately recalculates the Lagging Snapshot when an active party member is swapped in the Hub. This is an exception to the unchanged party's two-mission history: the next mission normally uses the mission-before-last snapshot (Mission N-2).
 
-- Include inherent stats, gear bonuses, passives, and Skill Levels.
+- Include inherent stats, gear bonuses, permanent character passives, and Skill Levels.
 - Exclude temporary buffs, statuses, and runtime modifiers.
 - Average the party rather than summing it.
 - Retain the Gear Damping Weight (provisional default 0.5).
 - Use the updated anchor for the next expedition. Do not change enemies in an ongoing expedition.
+- Exclude player meta progression and Encyclopedia material rewards.
 
-Full generation rules live in [[Enemy Overview]]. The capture timeline and running-average window for an unchanged roster remain open. Encyclopedia enemy records must distinguish persistent authored knowledge from snapshot-dependent mission values.
+The immediate Hub-swap rule is under review because equipment changes can manipulate the recalculated anchor. Departure-only recalculation, stat-change triggers, and equipment-history safeguards are discussion options, not selected replacements. Snapshot capture timing and history initialization after a reset remain open. Full generation rules live in [[Enemy Generation]]. Encyclopedia enemy records must distinguish persistent authored knowledge from snapshot-dependent mission values.
 
 ## Training Grounds
 

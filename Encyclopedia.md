@@ -39,9 +39,19 @@ Later progression reveals the full available pools and quality information. Sinc
 
 Exact observation/provenance rules, conditional pool presentation, odds disclosure, and treatment of unseen item entries remain open. Observed-drop knowledge does not automatically discover a crafting recipe; that remains [[Salvaging]] progression.
 
-## Lore / Completion Rewards — Under Discussion
+## Automatic Lore and Progress Rewards
 
-A Lore skill or progression system is being considered to reward Encyclopedia discovery and completion. No ownership, XP model, completion scopes, reward types, or additional skill is adopted yet.
+Lore accompanies information discovery automatically. An encountered enemy can begin with an obvious physical description; recording its attack types adds a related lore blurb, and later knowledge updates can add further context to the entry. Lore is complementary information, not a separately earned reward or a separate Lore skill.
+
+Encyclopedia progress should provide a **small material-gain benefit**. It is tertiary but meaningful: it supports the existing resource loop without making completion a requirement. Reward direction:
+
+- Ordinary exploration earns most of the benefit.
+- Rewards accumulate across progress milestones rather than depending on complete collections.
+- Total benefit has a modest ceiling; focused completion can remain optional.
+- Normal combat difficulty does not assume these rewards, and the material benefit is excluded from party-snapshot enemy scaling.
+- Lore pages, illustrations, titles, and other aesthetic/story unlocks are not the mechanical reward model. Automatic entry text remains complementary.
+
+Exact milestones, eligible materials and sources, chance versus quantity, values, stacking, and the ceiling remain open. No damage bonus, XP bonus, or additional progression skill is adopted.
 
 ## Availability and Presentation
 

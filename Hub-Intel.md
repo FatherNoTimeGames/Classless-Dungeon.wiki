@@ -10,19 +10,19 @@ Hub Intel provides pre-expedition information for dungeon and mission planning. 
 - Cartography levels qualify the player to improve Intel. Exact required levels remain open.
 - Cartography directly unlocks Encyclopedia recording. Intel upgrades improve pre-mission forecasts and do not gate recording of eligible discoveries.
 - The existing economy includes Gold spending on Intel upgrades. Prices and any additional upgrade requirements remain tunable; Cartography prerequisites do not silently remove the existing purchase step.
-- Attack Types is first in the working sequence and is the first enemy-focused Intel unlock, followed by resistances/weaknesses, mission enemy roster, abilities/boss information, and boss mechanics. See [[Cartography]]. The branching proposal below may replace a guaranteed first unlock with a choice and remains to be clarified.
+- The first enemy-focused purchased threshold offers **Attack Types** versus **combined Weaknesses/Resistances**. Neither is a compulsory first purchase. Later information includes the mission enemy roster, abilities/boss information, and boss mechanics. See [[Cartography]].
 - Cartography provides the corresponding enemy-recording and map capabilities during expeditions. Encyclopedia information remains readable away from the Hub.
 
-## Levelled Intel and Passive Choices — Proposal
+## Intel Passive Choices
 
-Intel may become a levelled Hub skill with ability-style passive unlocks offering two options. It remains a Hub-side system; this does not adopt Intel as a third player-owned skill or assign it to a specific NPC.
+Intel follows the paired threshold-choice direction in [[Abilities & Spells]] where practical. Abilities become available in pairs and are purchased with the relevant owner's general-use Skill Points. Purchasing one does not permanently exclude the other. Intel remains Hub-side; its exact progression owner and leveling method are not yet assigned.
 
-One proposed pair is Attack Types versus a combined Weaknesses/Resistances profile. Another possibility is splitting Weaknesses and Resistances into separate passive choices. No branch structure, level thresholds, XP source, exclusivity, respec rules, or Ability Point costs are adopted yet. Clarify whether Attack Types is granted first and choices come later, or whether the first enemy-focused threshold is itself a choice.
+The first enemy-focused pair is Attack Types versus a combined Weaknesses/Resistances profile. Weaknesses and Resistances stay bundled. Later pairs, numeric thresholds, XP source, point income/costs, and any respec rules remain open. Reconcile Skill Point purchases with the existing Gold upgrade step without assuming that either replaces the other.
 
 ## Open Work
 
 - Upgrade levels, costs, and purchase interfaces.
-- Proposed skill/service/NPC ownership, leveling method, passive choice pairs, and their relationship to existing Gold upgrades.
+- Skill/service/NPC ownership, leveling method, later passive pairs, point income/costs, and their relationship to existing Gold upgrades.
 - General-information summaries for missions with diverse enemy types.
 - Roster-preview detail, boss information, and the treatment of unseen Encyclopedia subjects.
 - How boss-based derived-stat tooltips interact with progression gates and general/archetype-level recorded enemy profiles.

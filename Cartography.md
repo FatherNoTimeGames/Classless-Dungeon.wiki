@@ -16,16 +16,16 @@ Cartography is a **player-owned skill** focused on passively clearing dungeon-ma
 
 Cartography directly unlocks Encyclopedia recording capabilities. Hub Intel upgrades control information available before a mission; purchasing Intel is not a requirement to record eligible discoveries. Cartography levels remain prerequisites for improving Intel.
 
-The following sequence is the working progression, with Attack Types first as the first enemy-focused Intel unlock. **Stage numbers are not skill levels.** Intel becoming a levelled Hub skill with two-option passive choices is a proposal in [[Hub Intel]]; its effect on the first unlock remains open. Exact Cartography thresholds, Intel costs, and upgrade acquisition rules remain open.
+The following information groups preserve the working progression without imposing a fixed order on the first Intel purchases. Intel's first enemy-focused pair offers Attack Types versus combined Weaknesses/Resistances; both remain learnable. **These groups are not skill levels.** Cartography uses its own paired passive purchases from the player's Skill Point pool. Exact recording thresholds, Cartography pairs, later Intel pairs, and costs remain open; this table does not assign a single level to both early recording categories.
 
 | Stage | Hub Intel presentation | Cartography / Encyclopedia capability |
 | --- | --- | --- |
 | Initial | No Intel information. | Basic passive fog clearing and encountered-enemy entries. Record observed drops as loot is encountered; advanced capability fields remain locked. |
-| 1 | General enemy attack types: the first enemy-focused Intel unlock. | Cartography unlocks recording of attack-type information directly. |
-| 2 | General enemy damage-type resistances and weaknesses. | Cartography unlocks recording of that enemy information directly. |
-| 3 | Specific enemies expected on the selected mission, shown at mission select. | Show enemies on the map in areas whose fog was cleared in previous missions. Current positions and map-memory rules require the dynamic-location design below. |
-| 4 | Enemy abilities and boss information. | Show enemies on the map inside fog of war. The corresponding enemy-recording details must follow the Encyclopedia's field-unlock rules. |
-| 5 | Detailed boss mechanics. | Expand earlier observed-drop records into complete available drop pools and quality information. |
+| Early option A | General enemy attack types. | Cartography unlocks recording of attack-type information directly. |
+| Early option B | General enemy damage-type resistances and weaknesses, bundled. | Cartography unlocks recording of that enemy information directly. |
+| Later 1 | Specific enemies expected on the selected mission, shown at mission select. | Show enemies on the map in areas whose fog was cleared in previous missions. Current positions and map-memory rules require the dynamic-location design below. |
+| Later 2 | Enemy abilities and boss information. | Show enemies on the map inside fog of war. The corresponding enemy-recording details must follow the Encyclopedia's field-unlock rules. |
+| Later 3 | Detailed boss mechanics. | Expand earlier observed-drop records into complete available drop pools and quality information. |
 
 Encounter history is retained from the start. New recording unlocks populate eligible information for previously encountered subjects without requiring another encounter solely to fill those fields. Exact observation/evidence requirements still need authoring. Recorded enemy stats use general profiles, potentially at archetype granularity, rather than frozen exact mission values. Precise presentation and the stat-disclosure stage remain open.
 
@@ -53,7 +53,7 @@ Perception is character-owned detection of traps, false walls, and similar envir
 
 - Exact qualifying exploration/knowledge events, repeat rewards, XP amounts, leveling curve, and cap.
 - Numeric Cartography prerequisites and Intel upgrade costs.
-- Intel's proposed levelled-skill model, first unlock versus choice pair, and numeric prerequisites.
+- Cartography passive pairs and point income/costs; Intel's owner, leveling method, later pairs, and numeric prerequisites.
 - Stable map-area identity, retained discovery, and changing mission placements/route availability.
 - Initial visibility, exact evidence for retroactive population, stat disclosure, and recording triggers.
 - Enemy/chest marker detail, update frequency, and terrain-reveal interaction.

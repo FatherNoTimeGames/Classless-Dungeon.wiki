@@ -10,6 +10,7 @@ Abilities, once learned, are permanently **known**. There is no equipping of abi
 
 ## Discovery & Default Spells
 
+- **Level 1 starting function:** Skills should provide an already-known starting ability or appropriate basic function that enables use and Skill XP gain. For character skills, a starting active ability also provides variety before the first purchased choice at level 2. Player and Hub crafting skills follow this purpose through their own operations or meta passives, without inventing character combat casts.
 - **Martial/Utility Discovery:** Reaching specific milestones in a Skill *reveals* new Abilities in the character's sheet, making them available to learn. The character has proven they understand the physical concepts required to execute the skill.
 - **Universal Martial Baseline:** Every weapon skill (melee and ranged) grants **Strong Strike** at Skill Level 1: a guaranteed-hit, 1.2× damage modifier applied to the next auto-attack. It works for both melee and ranged weapons and applies Skill XP only to the equipped weapon's weapon skill. Thematic per-weapon upgrades to Strong Strike arrive at later thresholds (see [[Ability List]]).
 - **Universal Starting Spells:** Every recruit begins knowing the Level 1 default spell of every magic skill, so magical pivots are always viable from hire and switching schools mid-campaign never strands a character.
@@ -20,22 +21,28 @@ Abilities, once learned, are permanently **known**. There is no equipping of abi
 
 ## Threshold Choice Structure
 
-- At **Skill Level 2**, and intended for future thresholds, the player chooses between an **Active ability**, a **Passive ability**, or — at thresholds beyond Level 2 — an **upgrade or modified version of an already-known ability**.
+- Skill thresholds reveal abilities **in pairs**, offering a choice of what to purchase first. Apply this structure to every skill where practical, including player-owned skills and Hub crafting skills.
+- Character skills begin purchased choices at **Skill Level 2** after their level 1 starting ability. Numeric thresholds for player and Hub skills remain to be authored. Introduce meaningful choices at the first purchased threshold rather than several automatic progression unlocks first.
+- A pair can offer an **Active ability**, a **Passive ability**, or — at thresholds beyond Level 2 — an **upgrade or modified version of an already-known ability**, as appropriate to that skill. Player skill abilities remain meta progression passives.
+- Choices determine learning order, not permanent exclusion. **Every ability must remain learnable**, subject to its availability requirements and Skill Point cost. Buying one member of a pair does not lock the other.
 - At Skill Level 2 specifically, **Strong Strike upgrades are excluded** from the choice pool.
 
-## Ability Points (Mastery)
+## Skill Points (Mastery)
 
-To avoid rigid talent trees or arbitrary roguelike choices, abilities are acquired through a deliberate mastery system.
-- Upon leveling up, characters gain **Ability Points**.
-- To actually add a discovered ability to their usable repertoire, or to rank up an existing ability, the player must spend an Ability Point. This forces the player to read the ability's tooltip and make a deliberate choice about their build.
+Abilities are acquired through discovery and deliberate purchases. Skill Points are the currency previously called Ability Points; they are not a second currency.
+- Skill Points are **general-use per owner**: an owner can spend their pool across their own skills rather than maintaining a currency for each skill.
+- Each character has a separate pool. One character cannot spend another character's points. Player-owned skills use the player's pool; Hub crafting skill purchases use the relevant NPC owner's pool. Points are not shared across these owners.
+- Characters earn Skill Points on leveling up. Point sources for player and Hub progression, earning rates, and purchase costs remain open.
+- Learning an available ability or purchasing an upgrade costs Skill Points, except for explicitly granted starting abilities. Purchases encourage reading tooltips and weighing options.
+- The rate of point income relative to ability availability is **not determined**. Universal learnability does not yet specify how quickly an owner can afford all available abilities.
 
 ## Mid-Run Leveling
 
-Leveling up and spending Ability Points can be done at any time, including during an active dungeon expedition, via a sub-menu in the Character Sheet. This allows players to adapt to dungeon threats on the fly by mastering newly discovered abilities mid-run.
+Character leveling and spending Skill Points can be done at any time, including during an active dungeon expedition, via a sub-menu in the Character Sheet. This allows players to adapt to dungeon threats on the fly by mastering newly discovered abilities mid-run. It does not override Salvaging's out-of-combat operation restriction or make Hub crafting available in a dungeon.
 
 ## Passives
 
-Passive abilities are acquired the exact same way as active abilities (via discovery and Ability Points). There is no artificial limit to how many passives a character can equip; the only limit is how many Ability Points the player is willing to spend on them.
+Passive abilities are acquired the same way as active abilities, through discovery and Skill Points. There is no artificial limit to how many passives a character can have; spending their own Skill Points limits acquisition.
 
 ## Related Pages
 

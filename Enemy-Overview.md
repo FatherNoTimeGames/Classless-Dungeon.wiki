@@ -9,7 +9,7 @@ Enemies use generated derived values rather than player growth curves. Generatio
 ## Confirmed Decisions
 
 - **Stat architecture:** generated flat derived values anchored to a party snapshot; no enemy growth curves. Symmetrical bands, not symmetrical formulas.
-- **Snapshot:** Lagging Snapshot (Expedition N-1) for an unchanged party composition; recalculate immediately when an active party member is swapped in the Hub. Include inherent stats, gear, passives, and Skill Levels; exclude temporary buffs and runtime modifiers. Average rather than sum. Exact capture timing for an unchanged roster remains open.
+- **Snapshot:** Retain two mission snapshots; an unchanged party's next mission uses the older one (Mission N-2: mission 3 uses mission 1). Freeze this anchor for the whole mission. Include inherent stats, gear, permanent character passives, and Skill Levels; exclude temporary modifiers and player meta progression, including Encyclopedia material rewards. Average rather than sum. The existing Hub roster-swap reset/recalculation remains under safeguard review; capture timing and history initialization remain open. See [[Enemy Generation]].
 - **Gear Damping Weight:** default 0.5, tunable; preserves Upgrade Feel against treadmill parity.
 - **Sticky Aggro:** +10% melee / +30% ranged to switch targets; Taunt bypasses.
 - **No global positional bonuses** for enemies, symmetric with players.

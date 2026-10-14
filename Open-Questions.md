@@ -6,6 +6,8 @@
 
 This page consolidates existing open work and editorial findings. A finding identifies a conflict or missing specification; it does not approve a mechanical change. Unresolved disputed values remain in their source-derived sections and the preserved baseline. Accepted resolutions are recorded separately below.
 
+**Documentation workflow:** Keep active design discussion in the conversation. Reread the relevant current documentation before recommending rules. Consolidate settled decisions when a topic is ready or the user requests a checkpoint; do not repeatedly rewrite active topics with provisional recommendations. Deferred questions may be recorded here.
+
 ### E02 — T0 Sources and V1 Salvage — Partially Resolved
 
 **Resolved portion — provisional baseline:** T0 equipment comes from crafting and vendors; higher-level [[Salvaging]] is also intended to recover T0 shells from composed gear. Ordinary enemy and chest equipment drops begin at T1. Source restrictions and recovery thresholds remain open to tuning. See [[Loot Generation]] and [[Hub Economy & Crafting]].
@@ -16,7 +18,7 @@ This page consolidates existing open work and editorial findings. A finding iden
 
 **XP and progression:** Per-source-item XP is the provisional baseline: individual and batch processing give equal totals, and multiple recovered outputs or analysis within one item's operation do not multiply its XP. Progression should favor clear recovery capabilities and predictable outcomes, while keeping basic inventory cleanup quick and advanced recovery optional. Item analysis is integrated into Salvaging as the primary crafting-recipe discovery route.
 
-**Remaining decisions:** Define equipped-item handling, XP eligibility/amounts, passive acquisition, recovery and recipe-discovery thresholds/outputs, and prototype milestones. The roadmap still specifies a V1 backend hook, while the appended scope specifies a player-facing inventory button and +10 Scraps per item. General tier salvage examples use T1=5, T3=30, T5=100. Confirm V1 scope and distinguish prototype yield overrides from the game's tunable recovery model. See [[Salvaging]].
+**Remaining decisions:** Define equipped-item handling, XP eligibility/amounts, passive pairs and Skill Point income/costs, recovery and recipe-discovery thresholds/outputs, and prototype milestones. Paired purchases use the player's own point pool; that acquisition direction is no longer open. The roadmap still specifies a V1 backend hook, while the appended scope specifies a player-facing inventory button and +10 Scraps per item. General tier salvage examples use T1=5, T3=30, T5=100. Confirm V1 scope and distinguish prototype yield overrides from the game's tunable recovery model. See [[Salvaging]].
 
 **Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
 
@@ -62,9 +64,13 @@ Increasing the gear weight makes enemies respond more to upgrades and reduces th
 
 **Source pages:** `Enemy-Design-&-Threat.md`.
 
-### E10 — Snapshot capture timing
+### E10 — Snapshot capture timing and gear safeguards — Partially Resolved
 
-The Hub-swap recalculation exception is agreed. For an unchanged roster, the exact snapshot capture point, prior-run lag, and running-average window remain open. The roadmap still says frozen at expedition load. Consolidate the owner in Enemy Generation without selecting an unapproved timeline.
+**Resolved intent:** Keep the last two mission snapshots. An unchanged party's next mission uses the older one: mission 3 uses mission 1, mission 4 uses mission 2. The anchor stays fixed for the whole mission and excludes temporary modifiers and player meta rewards. This replaces the ambiguous Expedition N-1 description. Existing gear/passive damping remains 0.5 by default; it has not been retuned.
+
+**Remaining decisions:** Specify departure versus completion capture, any averaging window, how the second mission is seeded, and how roster resets initialize history. The existing immediate Hub party-swap reset/recalculation can be manipulated by equipment changes and needs review. A ±5 stat-average trigger is a discussion suggestion, not a rule. Departure-only roster recalculation, historical gear safeguards, and separating current damped gear from lagged character progression are alternatives under discussion, not adopted changes. Determine whether mid-mission equipment changes need safeguards too.
+
+**Mission difficulty:** Normal difficulty comes from the frozen snapshot. Easier/harder mission modifiers are intended; approximately 10% was discussed without selecting exact values or affected lanes. Reconcile them with existing zone/rank multipliers. Keep the Encyclopedia's small material reward outside combat scaling.
 
 **Source pages:** `Enemy-Design-&-Threat.md`, `Prototypes.md`, `Hub-&-Persistence.md`.
 
@@ -179,7 +185,7 @@ The working progression and encountered-entry rules are recorded in [[Cartograph
 - Stable area identity and current-mission placement/entrance/exit data, with retained map discovery.
 - Exact Cartography XP events/awards and repeat rules, levels, caps, and numeric Intel prerequisites/costs. The direction is meaningful discoveries, distinct mission objectives, and new enemy knowledge beyond first-time terrain.
 - Evidence requirements for eligible retroactive updates from retained encounters; a forced repeat encounter is not the baseline.
-- Intel's proposed levelled Hub skill, first guaranteed Attack Types unlock versus first-choice pair, and combined versus split Weaknesses/Resistances passives.
+- Intel's progression owner, leveling/XP method, later passive pairs, thresholds, point income/costs, and their relationship to existing Gold upgrades. The first enemy-focused pair is Attack Types versus bundled Weaknesses/Resistances; either can be purchased first and both remain learnable.
 - Enemy-stat disclosure milestones and general/archetype profile labels and granularity.
 - Current versus last-known map markers, their detail, and whether markers reveal surrounding terrain.
 - Encounter definitions, Intel previews of unseen enemies, and undiscovered items in revealed drop pools. Early records include observed drops; later progression reveals complete pools/quality information.
@@ -189,11 +195,19 @@ The working progression and encountered-entry rules are recorded in [[Cartograph
 - Alternative entrance prerequisites, mission restrictions, and chest-marker unlocks.
 - Prototype scope and always-accessible Encyclopedia UI/pause behavior.
 
-Cartography directly unlocks recording. Intel upgrades govern pre-mission forecasts; purchasing Intel is not a recording requirement. The working sequence moves Attack Types before defensive profiles. The complete branching design remains open.
+Cartography directly unlocks recording. Intel upgrades govern pre-mission forecasts; purchasing Intel is not a recording requirement. The early Intel pair allows either Attack Types or defensive information first. Cartography's own pairings and recording thresholds and Intel's later pairs remain open.
 
-## Lore / Encyclopedia Completion — Under Discussion
+## Shared Ability Progression — Remaining Work
 
-A Lore skill or progression system could reward Encyclopedia discovery and completion. Skill versus milestone-based progression, ownership, completion scopes, and rewards are not adopted yet. It must be evaluated alongside Cartography and Intel rather than silently adding another skill or information gate.
+[[Abilities & Spells]] owns the shared model: starting abilities/functions enable use and XP; character purchases begin with a pair at level 2; paired choices should extend to every skill where practical, including player and Hub crafting skills. All abilities remain learnable, subject to availability and point cost. Skill Points are general-use per owner, never transferred between owners.
+
+Define player/Hub point sources, income relative to ability availability, purchase costs, skill-specific pairs and thresholds, and crafting-perk versus recipe/build-permission boundaries. Preserve Strong Strike's level 1 introduction and the default magic spells. Its weapon-only XP and guaranteed-hit interactions remain separate open findings E13 and E11.
+
+## Encyclopedia Lore and Material Rewards — Remaining Work
+
+Lore text expands automatically alongside entry knowledge: encounter descriptions first, related blurbs with later fields such as attack types. This is complementary information, not a separate Lore skill or aesthetic/story reward track.
+
+Encyclopedia progress grants a small, bounded material-gain benefit, with most value earned through ordinary exploration and milestone progress rather than mandatory completion. It is excluded from party-snapshot combat scaling. Define milestones, eligible materials/sources, chance versus quantity, values, stacking, and the ceiling. No damage or XP bonus is adopted. See [[Encyclopedia]].
 
 ## Telegraph Invariance — Remaining Interaction Review
 

@@ -2,7 +2,7 @@
 
 # Enemy Generation
 
-> **Review note:** The gear-damping tuning advice appears reversed relative to its formula. Snapshot capture timing is also open. See [[Open Questions]].
+> **Review note:** The gear-damping tuning advice appears reversed relative to its formula. Snapshot capture timing and gear-swap safeguards are also open. See [[Open Questions]].
 
 This page owns party snapshots, gear damping, generated lanes, archetype multipliers, zone tiers, and enemy authoring fields. The generator enters in V2; V1 uses fixed test enemies.
 
@@ -16,16 +16,18 @@ This page owns party snapshots, gear damping, generated lanes, archetype multipl
 
 Enemy generation is anchored to a snapshot of the party, not to an abstract level curve. To preserve the "Upgrade Feel" and prevent treadmill parity, the game uses a **Lagging Snapshot**.
 
-- **Running average:** While in the Hub, the game maintains a running average of the party's **Effective Stats** (Inherent + gear + passives).
-- **The Lagging Snapshot (Expedition N-1):** For an unchanged party composition, an expedition uses the previous expedition's frozen snapshot. The Hub party-swap exception below immediately recalculates that anchor when the active roster changes.
-- **The Power Spike Loop:** With the same party composition, the lagging anchor is intended to preserve a run in which newly acquired power outperforms the enemy curve before the snapshot catches up. Swapping an active party member invokes the immediate-recalculation exception. The precise capture point for an unchanged roster still needs to be reconciled with the running-average timeline.
+- **Snapshot history:** Retain the party's unbuffed Effective Stat averages for the last two missions. Average across party members, not by adding their stats. The older Hub running-average description does not yet establish an approved sampling window or capture point.
+- **The Lagging Snapshot (Mission N-2):** For an unchanged party composition and two available historical snapshots, generate the next mission from the older snapshot: mission 3 uses mission 1's snapshot; mission 4 uses mission 2's. This is the mission before last, not the most recent mission or combat encounter. It replaces the ambiguous Expedition N-1 wording. The existing Hub party-swap exception below remains subject to safeguard review.
+- **Whole-mission anchor:** Freeze the selected generation anchor for the entire mission, including later enemy spawns. Do not rescale enemies from live party changes, buffs, debuffs, or Encyclopedia rewards.
+- **The Power Spike Loop:** With the same party composition, the lagging anchor lets newly acquired power outperform the enemy curve before the snapshot catches up. The exact capture point remains open. Whether equipment should retain this delay or use current, damped equipment contribution is under discussion; the latter is not adopted.
 - **What is included:** Inherent stats, gear bonuses, passives, and Skill Levels earned in previous runs.
 - **What is excluded:** Buffs, temporary statuses, and any runtime modifiers.
 - **Averaged, not summed:** Per-enemy quality scales off the *average*, so a bigger party does not inflate individual enemies. Encounter count handles party size.
-- **Character skills only:** Player-owned progression, including [[Salvaging]], is excluded from the party snapshot and enemy scaling.
-- **Hub Party-Swap Exception:** When any active party member is swapped in the Hub, immediately recalculate the Lagging Snapshot using the updated party composition. Include inherent stats, gear bonuses, passives, and Skill Levels; exclude temporary buffs and runtime modifiers. Continue to average rather than sum and retain the Gear Damping Weight. This changes the anchor for the next expedition; it does not rescale enemies during a running expedition. See [[Hub & Persistence]].
+- **Character progression only:** Player-owned progression, including [[Salvaging]], [[Cartography]], and the Encyclopedia's material-gain rewards, is excluded from the party snapshot and enemy scaling. Included passives are permanent character passives, not player-level meta rewards.
+- **Existing Hub Party-Swap Exception — under safeguard review:** When an active party member is swapped in the Hub, reset the snapshot history and recalculate the anchor for the updated party. Include inherent stats, gear bonuses, permanent character passives, and Skill Levels; exclude temporary buffs and runtime modifiers. Average rather than sum and retain the Gear Damping Weight. This affects the next mission, never an ongoing mission. Immediate reset on each Hub swap is the existing rule; replacing it with a departure-only recalculation or a stat-change trigger has not been agreed. See [[Hub & Persistence]] and [[Open Questions]].
 - **New Hire Protection:** Adding a low-level recruit to the active party can lower its average. The Hub party-swap recalculation makes that updated composition available to the next expedition; merely hiring a recruit who stays behind does not change the active-party average.
 - **First Expedition:** The very first expedition of a new game simply uses the hire-time snapshot of the starting party.
+- **Bootstrap and reset history:** The second mission's anchor and how a roster reset initializes both historical slots remain open; do not invent two prior missions or assume an unapproved fallback.
 
 ### Gear Damping Weight
 
@@ -106,3 +108,11 @@ Everything else is generated. Adding a new enemy should require zero GDScript ed
 ### Zone Tier Multipliers (provisional)
 
 Zones apply a difficulty multiplier on top of the snapshot so two zones can feel different for the same party: starter ×0.9, standard ×1.0, veteran ×1.2, endgame ×1.4+. Authored per zone.
+
+## Mission Difficulty and Remaining Scaling Decisions
+
+The frozen, unbuffed snapshot establishes normal mission difficulty. Easier and harder missions can apply authored modifiers around that baseline. Approximately 10% was discussed as a target difference; exact values, affected generated lanes, and interaction with zone/rank multipliers remain open. This does not replace the existing provisional zone table.
+
+Temporary combat advantages and the Encyclopedia's small material reward do not feed back into that mission's difficulty. Material rewards support resources rather than modifying combat stats.
+
+Resolve snapshot sampling/capture timing, reset history, gear-swap manipulation, and whether equipment retains the same lag as character progression. A ±5 change in stat averages, departure-only roster resets, historical safeguards, and using current gear with damping are discussion options, not adopted rules. See [[Open Questions]].

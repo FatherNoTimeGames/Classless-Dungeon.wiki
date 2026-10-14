@@ -69,6 +69,7 @@ The Hub has three static crafter NPCs: a **Blacksmith** (weapons and heavy armor
 - The player does not swap them out. Crafting does not remove recruits from the party roster.
 - Each crafter has a **Crafting Level** that increases every time the player uses them to forge a base, craft a block, or compose an item.
 - Crafting remains NPC-owned progression. It currently has no in-dungeon operation requiring player-skill ownership. Player-owned [[Salvaging]] supplies crafting resources and recovered components to this system.
+- Where practical, crafting skills use paired ability unlocks purchased with the crafter owner's general-use Skill Points, following [[Abilities & Spells]]. A crafter's points are separate from recruit and player pools. Point income, passive pairs, costs, and their relationship to existing crafting-level build permissions remain open; no new recipes or level gates are selected here.
 - Crafting Level gates what the crafter can build:
   - Level 1: T1 and T2 bases and blocks.
   - Level 5: T3 bases and blocks.

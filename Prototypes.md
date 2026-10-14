@@ -52,7 +52,7 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
 
 ### In Scope (Must Build)
 *   **Tactical Directives:** Condition/Action logic slots, threat evaluation, and autonomous ability usage.
-*   **Party Snapshot Enemy Generator:** Running average of party Effective Stats (inherent + gear + passives, no buffs), frozen at expedition load, with archetype multipliers, zone tier multipliers, and Gear Damping Weight.
+*   **Party Snapshot Enemy Generator:** Unbuffed party averages (inherent + gear + permanent character passives), with two retained mission snapshots and an unchanged-party Mission N-2 anchor frozen for the whole expedition. Apply archetype multipliers, zone tier multipliers, and Gear Damping Weight. Snapshot capture timing, history initialization, and roster-reset/gear safeguards remain open in [[Enemy Generation]]; freezing the mission's generation anchor is separate from when a historical snapshot is captured.
 *   **Hub Crafting Bench:**
     *   Forge T0 Base Shells using Scraps + basic Materials.
     *   Forge Affix Blocks using Scraps + specific Expedition Materials.

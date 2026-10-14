@@ -17,6 +17,8 @@ First Aid remains character-owned. Its detailed mechanics are not yet designed; 
 
 Skills have a maximum level cap of at least **20**. The gap between skill level thresholds required to unlock new abilities widens as the skill increases, ensuring that mastering a skill tree is a long-term campaign investment.
 
+Use the shared starting-function, paired-choice, and per-owner Skill Point model in [[Abilities & Spells]] wherever practical, including player skills and Hub crafting skills. Starting abilities enable use and XP gain; later thresholds reveal pairs for purchase. Choosing one ability does not permanently exclude the other. Skill Point earning rates relative to ability availability remain open.
+
 ## Leveling Through Use & Hub Catch-Up
 
 Skills level up through active use in combat, governed by [[Skill XP]]. To prevent players from feeling "locked in" to a single weapon type when facing specific enemy resistances, the game provides **Hub Catch-Up Mechanics**.
@@ -47,7 +49,7 @@ Abilities that perform general functions are designed to be as universally appli
 
 ## Information Gathering: Cartography, Hub Intel, and Perception
 
-The [[Encyclopedia]] is always accessible, with entries unlocked through encounters. [[Cartography]] directly unlocks recording, retains encounter history for eligible retroactive population, and develops map knowledge. Its levels qualify [[Hub Intel]] upgrades, which control pre-mission forecasts rather than recording permission. The working sequence places Attack Types first, followed by defensive profiles, mission rosters, abilities/boss information, and boss mechanics; a levelled Intel skill with two-option passive choices remains a proposal in [[Hub Intel]].
+The [[Encyclopedia]] is always accessible, with entries unlocked through encounters. [[Cartography]] directly unlocks recording, retains encounter history for eligible retroactive population, and develops map knowledge. Its levels qualify [[Hub Intel]] upgrades, which control pre-mission forecasts rather than recording permission. Intel's first enemy-focused purchased pair offers Attack Types versus combined Weaknesses/Resistances. Later information includes mission rosters, abilities/boss information, and boss mechanics. Exact Intel ownership, leveling, thresholds, and the relationship between Skill Points and existing Gold upgrades remain open in [[Hub Intel]].
 
 - **Perception (character-owned):** Detects traps, false walls, and similar environmental features. Instant enemy-stat inspection is removed. Detailed detection abilities, XP, and how discoveries enter the shared map remain open. Earlier Mark Target/Weak Point Analysis entries require review against this detection direction; they are not silently removed.
 - **Hub Intel (Hub-owned):** Provides progression-gated information before departure; it is no longer permanently restricted to general information.

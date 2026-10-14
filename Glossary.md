@@ -72,7 +72,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[GCD (Global Cooldown)|Combat Timing & Actions]]:** Per-unit cooldown applied after most activated abilities. Current baseline 1.2 seconds; a rounded 1.0-second replacement is proposed. Personal cooldowns run concurrently with the GCD; do not add the durations. Both timers must allow an action.
 
-- **[[Gear Damping Weight|Enemy Generation]]:** Tuning parameter (default 0.5) reducing how much gear upgrades affect party snapshot.
+- **[[Gear Damping Weight|Enemy Generation]]:** Tuning parameter (default 0.5) weighting gear and permanent character-passive contributions to the enemy-scaling anchor. It does not reduce the party's actual bonuses.
 
 - **[[Growth Split|Skill List]]:** 70/30 primary/secondary stat split defining how skill feeds accumulated_skill_bonus.
 
@@ -92,7 +92,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## L
 
-- **[[Lagging Snapshot|Enemy Generation]]:** The prior-expedition party anchor used for enemy generation, with an immediate Hub party-swap recalculation exception. Temporary buffs are excluded.
+- **[[Lagging Snapshot|Enemy Generation]]:** The older of two retained mission snapshots (Mission N-2), used as the unchanged party's frozen whole-mission generation anchor. Temporary modifiers and player meta rewards are excluded. The Hub roster-reset exception remains under safeguard review.
 
 - **[[Leashing|Threat & Targeting]]:** When enemy pulled beyond leash radius, becomes untargetable, clears threat, regenerates health.
 
@@ -108,7 +108,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Parry|Combat Resolution]]:** Secondary avoidance roll. Governed by equipped Weapon Skill Level. Fully mitigates damage.
 
-- **[[Party Snapshot|Enemy Generation]]:** The averaged party anchor used for enemy generation, including inherent stats, gear, passives, and Skill Levels while excluding temporary modifiers.
+- **[[Party Snapshot|Enemy Generation]]:** A party-member average used for enemy generation, including inherent stats, gear, permanent character passives, and Skill Levels while excluding temporary modifiers and player meta progression. Capture timing remains open.
 
 - **[[Pause Commands|Combat Timing & Actions]]:** Tactical commands issued while game is paused. Each unit can queue max 3 commands.
 
@@ -133,6 +133,8 @@ A quick reference for design terminology. Linked system pages contain the full r
 - **[[Signature Block|Affixes & Modularity]]:** Hand-authored affix outside the generator pool. It consumes no budget points and is deferred from V1.
 
 - **[[Skill|Skills & Proficiencies]]:** Progression owned by a character or the player. Character skills train weapon types, support stances, armor types, magic schools, or utility disciplines. Player-owned Salvaging and Cartography have separate progression rules and meta progression passives.
+
+- **[[Skill Points|Abilities & Spells]]:** General-use ability-purchase currency within each owner's pool, previously called Ability Points. Characters, the player, and Hub crafting owners do not share points. Threshold choices determine learning order rather than permanently excluding abilities; income rates and costs remain open.
 
 - **[[Skill XP Per Action|Skill XP]]:** Each qualifying action produces an XP budget distributed to eligible skills. Weapon/support XP uses equipped-hand shares and conserves the total budget. This replaces the old end-of-encounter Skill XP Pool.
 
