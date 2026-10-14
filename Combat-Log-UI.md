@@ -132,7 +132,7 @@ Directive Rule #2 matched: Ally Health < 40%.
 
 ## Healing Grace Feedback
 
-The combat design specifies a visible indicator for the provisional 1–2 second healer threat grace window. Once the behavior is settled, record relevant start/end and delayed-targeting or deferred-threat events so players can inspect the outcome. The export does not yet choose between those behaviors; see [[RTwP Combat Core]].
+Show a visible indicator for the provisional 1–2 second healer threat grace window. Healing threat accrues normally; grace delays enemy target switches caused by healing. Log relevant start/end events and delayed target switches so the outcome is inspectable. Trigger and refresh rules remain open in [[RTwP Combat Core]].
 
 ## Periodic, Mitigation, Auto-Attack, and Stealth Examples
 

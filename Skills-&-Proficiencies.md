@@ -10,37 +10,64 @@ Skills have a maximum level cap of at least **20**. The gap between skill level 
 
 ## Leveling Through Use & Hub Catch-Up
 
-Skills level up through active use in combat, governed by the **Skill XP Pool** below. To prevent players from feeling "locked in" to a single weapon type when facing specific enemy resistances, the game provides **Hub Catch-Up Mechanics**.
+Skills level up through active use in combat, governed by **Skill XP Per Action** below. To prevent players from feeling "locked in" to a single weapon type when facing specific enemy resistances, the game provides **Hub Catch-Up Mechanics**.
 - **Idle Training:** Recruits left behind in the Hub can be assigned to the Training Grounds to passively gain Skill XP in a chosen weapon/armor while the active party is in the dungeon.
 - **Resource Buy-In:** Players can spend a significant amount of gold/resources to instantly train a secondary skill. To preserve the value of active gameplay, this instant training is **capped at 50% of the character's highest skill level**. The final tiers of mastery must still be earned in the dungeon. Bought skill levels grant all combat benefits (Accuracy, Damage Scaling, Unlocked Abilities) but do **not** grant the permanent `accumulated_skill_bonus` described in [[Stat Math & Derived Values]]. The veteran growth advantage is earned through combat only.
 
-## Skill XP Pool
+## Skill XP Per Action
 
-**Status: PROVISIONAL.** Pool size and the contribution thresholds are calibration candidates under the tuning protocol in [[Stat Math & Derived Values]].
+Skill XP is awarded **per qualifying action**, rather than generated as an end-of-encounter reward. A qualifying weapon action, including an auto-attack, produces an XP budget `X` that is distributed across the character's weapon/support skills according to their equipped hands.
 
-After each combat encounter, the game generates a fixed Skill XP pool based on the enemies defeated. The pool is divided among the character's skills as follows:
+**Conservation rule:** For an action awarding `X` XP, all hand-skill allocations must total exactly `X`, regardless of the weapon configuration. Repeated shares feed the same skill; they do not create extra XP budgets.
 
-- **Passive Presence Skills:** Armor and Support skills count as active whenever their gear or stance is equipped. They claim equal shares of the pool automatically, without needing to be "used".
-- **Active Contribution Skills:** Weapon and Magic School skills claim a share only if they cross the **Meaningful Contribution Threshold** during the encounter: the skill accounted for at least **15% of the character's total output** (damage, healing, or threat generated) **or** was used at least **3 times**.
-- **Forfeit & Redistribution:** Active skills that fail the threshold forfeit their share; forfeited shares are redistributed equally among qualifying skills. Casting one token spell and then fighting with a weapon for the rest of the encounter yields no magic XP.
-- **Max-Level Dropout:** Skills at cap stop drawing from the pool. Their share redistributes to the remaining active skills, so keeping mastered skills equipped accelerates newer skills.
-- **No Manual Toggle:** Skills cannot be manually toggled off the pool. Exclusion is organic: stop using an active skill in combat (it forfeits its share), or unequip passive-presence gear (e.g., wear lighter armor to stop feeding Heavy Armor). This prevents funneling meta-game UI while keeping the tradeoff diegetic.
-- **Transparency UI:** The post-combat summary shows each qualifying skill and its share of the pool. Forfeited skills are simply omitted from the breakdown (no "0% - Unused" lines).
+The amount `X` and exactly which actions qualify remain tuning/authoring decisions. Using an ability with a weapon-skill tag is intended to qualify, but how that tag interacts with cross-compatible weapons is still open below.
 
 ### Hand Share XP
 
-The revised source introduces hand-based weapon/support XP shares:
+| Equipment configuration | XP recipients and multiplicities | Allocation |
+| --- | --- | --- |
+| 1H Axe + 1H Sword | Axe ×1, Sword ×1, Dual Wield ×1, 1-Handed ×2 | Five shares: each share receives `X / 5`; 1-Handed receives `2X / 5` in total. |
+| 2H Sword | Sword ×2, 2-Handed ×1 | Three shares: Sword receives `2X / 3`; 2-Handed receives `X / 3`. |
+| Fist weapon + empty off-hand | Unarmed/Fists ×2, 1-Handed ×2, Fencer ×1 | Five shares: Unarmed/Fists `2X / 5`, 1-Handed `2X / 5`, Fencer `X / 5`. |
+| Both hands empty | Unarmed/Fists ×2, 1-Handed ×2, Dual Wield ×1 | Five shares: Unarmed/Fists `2X / 5`, 1-Handed `2X / 5`, Dual Wield `X / 5`. |
 
-| Equipment configuration | Weapon/support share breakdown | Total shares |
-| --- | --- | ---: |
-| Two 1H weapons | Main-hand weapon: 1; 1-Handed: 1 for the main hand; off-hand weapon: 1; 1-Handed: 1 for the off hand; Dual Wield: 1 | 5 |
-| One 2H weapon | Weapon: 2, representing both hands; 2-Handed: 1 | 3 |
+For example, an Axe/Sword action awarding 30 XP gives Axe 6, Sword 6, Dual Wield 6, and 1-Handed 12. The total is 30 XP. A fist-weapon/empty-hand action gives Unarmed/Fists 12, 1-Handed 12, and Fencer 6; bare hands give the same first two allocations and Dual Wield 6.
 
-These are **share counts, not distinct skill counts**. Both 1-Handed entries feed the same skill. A 2H weapon's two weapon shares feed one weapon skill. If both 1H weapons have the same type, their weapon shares likewise feed the same skill. The intended tradeoff is that fewer shares let a 2H configuration concentrate its weapon/support XP allocation.
+**Confirmed 2H allocation:** Honor both weapon-hand shares. Divide by **three**, so a 30-XP action gives Sword **20 XP** and 2-Handed **10 XP**. This corrects the earlier `XP / 2` shorthand and preserves the 30-XP total.
 
-**Integration remains provisional.** The existing system awards an encounter pool, while the new source describes an advantage "per action." Whether hand shares weight that encounter pool or replace it with action-based awards must be decided. Allocation for Shield, Fencer, empty hands, armor, magic, and utility skills is not supplied by this hand-share example. Contribution thresholds, capped-skill redistribution, and the existing encounter-pool baseline remain documented above until that integration is settled.
+For any specified configuration, calculate:
 
-XP shares are separate from permanent `accumulated_skill_bonus`. The existing 2-Handed growth multiplier is not automatically removed or doubled by this proposal; review their combined balance explicitly. See [[Skill List]] and [[Stat Math & Derived Values]].
+```text
+xp_per_share = action_xp / total_share_weight
+xp_for_skill = xp_per_share × that_skill_share_weight
+```
+
+The divisor is the total share weight, not the number of distinct skills. For dual-wielded weapons of the same type, both weapon shares accumulate into that one weapon skill; the total remains unchanged.
+
+### Cross-Compatible Ability XP
+
+The skill that reveals an ability and the equipment on which the ability works are separate concerns. A character may use an ability discovered through Axe while wielding a Sword if its authored legality permits it.
+
+**Open routing decision:** Does that action grant weapon XP to the equipped Sword configuration, or does the ability's Axe origin/tag determine the trained weapon skill? Auto-attacks use the equipped-hand allocation above. The borrowed-ability case still needs a decision; do not silently treat the unlock tag as both a weapon restriction and an XP-routing rule.
+
+The existing Strong Strike entry explicitly grants XP only to the equipped weapon's weapon skill. Decide whether it retains that exception or joins the unified hand-share allocation when finalizing the ability-tagging rules. See [[Abilities & Spells]] and [[Ability List]].
+
+### Progression and Feedback
+
+- **Capped skills:** The existing rule that capped skills drop out and redistribute their share is retained in principle. Its exact interaction with weighted shares and all-capped configurations needs definition under the per-action model.
+- **Permanent growth:** Hand-share XP is separate from permanent `accumulated_skill_bonus`. The existing 1.5x 2-Handed growth bonus is not automatically removed or doubled. Review the combined balance explicitly. See [[Skill List]] and [[Stat Math & Derived Values]].
+- **No manual XP exclusion toggle:** The existing design avoids manual funneling controls. Eligibility and equipment determine the recipients; capped-skill exceptions are explicit.
+- **Transparency:** Each awarded action should be inspectable by total XP and recipient allocation. An encounter summary can aggregate those awards; it does not create a second XP budget.
+- **Retired encounter gate:** The old encounter-wide 15% output / three-use contribution threshold and end-of-encounter forfeiture rules are superseded by the per-action model. Any future anti-farming or meaningful-action restrictions need explicit authoring rather than silently restoring that encounter gate.
+
+### Remaining Allocation Work
+
+- Resolve cross-compatible ability XP routing.
+- Specify Shield/Focus and other hand configurations not covered by the confirmed examples.
+- Define XP events and allocation for Armor, Magic, and Utility skills, including whether they share or have separate action budgets.
+- Define one XP-bearing action for dual strikes, multi-hit attacks, periodic ticks, misses, and triggered counter-attacks to prevent accidental duplicate awards.
+- Define rounding/remainders and maximum-level redistribution while preserving the intended action budget.
+- Compare XP per unit of combat time as well as XP per action; equal awards per action do not by themselves normalize different attack speeds.
 
 ## Skill-Driven Stat Growth
 

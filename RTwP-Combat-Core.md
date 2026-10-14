@@ -104,9 +104,11 @@ Threat is the combat system's targeting pressure layer. It is exposed to [[Tacti
 
 The revised source adds a **1–2 second healer threat grace period**, with a visible UI indicator. Duration is provisional tuning.
 
-**Open behavior:** The export does not state whether the window delays adding healing threat or delays an enemy switching targets because of healing. It also leaves the trigger, refresh behavior, per-enemy scope, and interaction with Sticky Aggro unspecified. Until these are settled, the established effective-healing threat formula remains the baseline; do not silently treat grace as threat removal or a new immunity.
+**Confirmed behavior:** Delay enemy target switches caused by healing. Healing threat accumulates normally during the window: 1.5 threat per point of effective healing, split across engaged enemies, with no threat from overhealing. Grace does not defer threat generation, erase threat, or grant damage immunity.
 
-The combat log should identify grace-window events once their behavior is defined. See [[Combat Log UI]] and [[Enemy Design & Threat]].
+**Still open:** The exact trigger, refresh behavior, per-enemy scope, and interaction with Sticky Aggro and explicit targeting overrides need specification.
+
+The UI and combat log should identify the grace window and healing-caused target switches that it delays. See [[Combat Log UI]] and [[Enemy Design & Threat]].
 
 ## Pause Commands
 
@@ -240,7 +242,7 @@ Every unit has a default **Auto-Attack** using their equipped weapon, or the Una
 - **Damage:** 100% of the equipped weapon's base damage range, scaled by that weapon's authored 70/30 stat profile. Formula: `base_damage × (0.7 × primary_stat/10 + 0.3 × secondary_stat/10)`. (Provisional; see [[Weapon Data Model]].)
 - **Status Effects:** Auto-attacks deal the weapon's authored damage type(s) but do **not** apply status effects. Status effects come exclusively from abilities, consumables, and explicit effects. A weapon may deal Fire damage on auto-attack without applying Burn; Burn comes from a Fire Magic ability.
 - **Movement:** Movement does **not** cancel or pause the auto-attack timer while Auto-Attack is enabled.
-- **Skill XP:** Auto-attacks count as use of the equipped weapon skill or Unarmed/Fists for the purposes of the [[Skills & Proficiencies]] Skill XP Pool, provided the Meaningful Contribution Threshold is met.
+- **Skill XP:** A qualifying auto-attack awards a per-action XP budget distributed by equipped hands, including Unarmed/Fists where appropriate. See [[Skills & Proficiencies]] for hand-share allocation. The old encounter-wide contribution threshold no longer gates these awards.
 - **Stealth Interaction:** Any Auto-Attack that deals damage breaks Stealthed. Gaining Stealthed disables Auto-Attack. Auto-Attack remains disabled while the unit is Stealthed. Removing Stealthed does not automatically re-enable Auto-Attack.
 
 ## Stealth

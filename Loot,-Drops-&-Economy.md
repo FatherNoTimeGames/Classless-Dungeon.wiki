@@ -58,7 +58,7 @@ The designer controls the menu. The engine controls the order. The player never 
 
 ## Smart Drop Weighting
 
-When a drop is generated, there is a **30–50% chance** (tunable) that the engine biases the block selection toward the party's currently active skills, as reported by the [[Skills & Proficiencies]] → Skill XP Pool.
+When a drop is generated, there is a **30–50% chance** (tunable) that the engine biases the block selection toward the party's currently active skills, as reported by the [[Skills & Proficiencies]] per-action XP activity.
 
 - **Example:** If the XP Pool reports the party is actively using Sword, Heavy Armor, and Fire Magic, the engine weights the block pool toward STR/VIT/INT stat blocks, Sword-scoped blocks, Heavy Armor-scoped blocks, and Fire Magic-scoped blocks.
 - **The remaining 50–70%** of drops are rolled without bias, pulling randomly from the zone's full curated pool. This preserves surprise and invites off-spec discovery.
@@ -210,7 +210,7 @@ The V1 prototype tests the core combat loop. Loot and economy are included only 
 ### In V1
 
 - **Drop engine:** Enemies drop 1–2 items on death using bounded procedural generation. Items are T1–T2, assembled from the V1 seed blocks (Keen Edge, Emberbrand, Warden's Focus) and a small pool of authored base shells.
-- **Smart weighting:** The 30–50% bias toward the party's active Skill XP Pool is active. Tunable via `TuningConfig`.
+- **Smart weighting:** The 30–50% bias toward the party's per-action skill XP activity is active. Tunable via `TuningConfig`.
 - **Salvage:** A simple button in the Hub inventory screen. Destroys the item, adds +10 Crafting Scraps to a global integer. No UI complexity. No per-item breakdown display.
 - **Hub Vendor:** A static list of 5 fully authored items, purchasable with Gold. No restock schedule, no paid refresh, no recipes. Just a fixed shop for the prototype.
 - **Gold:** Earned by selling items to the vendor (flat tier-based price). Spent at the vendor. No other Gold sinks in V1.
@@ -242,7 +242,7 @@ The V1 prototype tests the core combat loop. Loot and economy are included only 
 - [[Armor Data Model]] → Armor rating ranges, mitigation formula, set family tag field.
 - [[Affixes & Modularity]] → Block anatomy, point budget, tag taxonomy, set bonuses, V1 seed blocks, tooltip bubbles.
 - [[Stat Math & Derived Values]] → Relative Delta Rule, Band Discipline, Tuning Protocol.
-- [[Skills & Proficiencies]] → Skill XP Pool (feeds smart weighting), Hub Catch-Up Mechanics (Gold sink).
+- [[Skills & Proficiencies]] → Skill XP Per Action (activity feeds smart weighting), Hub Catch-Up Mechanics (Gold sink).
 - [[Classless Characters]] → Shared Party Inventory, stash, gold pool.
 - [[Core Stats & Progression]] → Damage types, mitigation classes, stat array.
 - [[Status Effects Schema]] → Periodic effect fields (relevant to DoT-scaling blocks).

@@ -73,7 +73,7 @@ Support skills govern *how* a weapon is wielded. They level up concurrently with
 
 ### Hand Share XP Reference
 
-The revised equipment XP proposal gives dual-wielding 1H weapons five weapon/support shares and a 2H weapon three shares, with repeated entries feeding the same skill. See [[Skills & Proficiencies]] for the complete breakdown and the open encounter-versus-action allocation decision. These XP shares do not by themselves change the 1.5x permanent 2-Handed growth bonus above.
+Weapon/support XP is awarded per qualifying action, with the same total XP budget regardless of equipped weapons. Dual 1H, fist-weapon/empty-hand, and bare-hand allocations use five shares. A 2H weapon uses three: two weapon shares and one 2-Handed share, giving the weapon skill two-thirds and 2-Handed one-third of the action XP. See [[Skills & Proficiencies]] for the breakdown and open cross-compatible ability routing. These XP shares do not by themselves change the 1.5x permanent 2-Handed growth bonus above.
 
 ## Armor Skills
 Armor skills govern survivability, mitigation layers, and avoidance. All armor skills grant scaling Anti-Crit and feed the stat growth engine based on the physical demands of the armor type.
@@ -128,7 +128,7 @@ Non-combat, tactical, or field-support skills that manipulate the battlefield, i
 - **Beast Taming**
   - **Split:** 70 WIS / 30 AGI
   - **Description:** Taming, commanding, and synergizing with animal companions.
-  - **Naming under review:** The condensed exported Skills page calls this skill "Animal Handling," while the embedded source calls it "Beast Taming." The current canonical name and `beast_taming` tag are retained until that rename is confirmed.
+  - **Canonical Name:** Beast Taming. Retain the `beast_taming` tag; the alternate "Animal Handling" label from the condensed export is not adopted.
 - **Stealth**
   - **Split:** 70 AGI / 30 DEX
   - **Description:** Physical concealment, sneaking, backstabs, and trap disarming. (Distinct from the magical cloaking of Shadow Magic).

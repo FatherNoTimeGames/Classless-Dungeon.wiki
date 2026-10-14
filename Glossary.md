@@ -72,9 +72,9 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## H
 
-- **[[Hand Share XP|Skills & Proficiencies]]:** Equipment configuration determines weapon/support XP share weights: dual-wielding 1H has five hand/support shares; a 2H weapon has three. See Skills & Proficiencies for the integration decision.
+- **[[Hand Share XP|Skills & Proficiencies]]:** Equipped hands determine how a qualifying weapon action's fixed XP budget is split. Dual 1H and the specified fist/bare-hand configurations use five shares. A 2H weapon uses three shares: two for its weapon skill and one for 2-Handed. Total awarded XP is conserved.
 
-- **[[Healer Threat Grace|RTwP Combat Core]]:** A provisional 1–2 second healing-threat grace window with a visible UI indicator. Exact threat timing and targeting behavior must be specified in RTwP Combat Core.
+- **[[Healer Threat Grace|RTwP Combat Core]]:** A provisional 1–2 second window that delays enemy target switches caused by healing while healing threat accumulates normally. Show a visible UI indicator; trigger/refresh details remain open.
 
 - **[[Hub|Hub & Persistence]]:** Between-mission base for managing party, upgrading equipment, training skills.
 
@@ -124,7 +124,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Skill|Skills & Proficiencies]]:** Foundational training in weapon type, support stance, armor type, magic school, or utility discipline.
 
-- **[[Skill XP Pool|Skills & Proficiencies]]:** System distributing combat XP to active skills based on contribution.
+- **[[Skill XP Per Action|Skills & Proficiencies]]:** Each qualifying action produces an XP budget distributed to eligible skills. Weapon/support XP uses equipped-hand shares and conserves the total budget. This replaces the old end-of-encounter Skill XP Pool.
 
 - **[[Split Calculation|Core Stats & Progression]]:** System for hybrid weapons dividing damage into pockets by damage type percentages.
 

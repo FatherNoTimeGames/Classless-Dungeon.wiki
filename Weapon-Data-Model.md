@@ -110,7 +110,7 @@ Individual items may deviate (e.g., a "Swift Rapier" at 0.7s, a "Colossal Maul" 
 - Gaining Stealthed disables Auto-Attack. Auto-Attack remains disabled while Stealthed. Removing Stealthed does not automatically re-enable Auto-Attack.
 - Auto-attacks deal the weapon's authored damage type(s) but do **not** apply status effects. Status effects come exclusively from abilities, consumables, and explicit effects.
 - Auto-attacks cost 0 Stamina and 0 Mana.
-- Auto-attacks count as use of the equipped weapon skill or Unarmed/Fists for the [[Skills & Proficiencies]] Skill XP Pool, provided the Meaningful Contribution Threshold is met.
+- Qualifying auto-attacks award XP per action, distributed by the equipped-hand configuration, including Unarmed/Fists. See [[Skills & Proficiencies]]. No encounter-wide contribution threshold applies.
 
 ## 2-Handed Interaction
 

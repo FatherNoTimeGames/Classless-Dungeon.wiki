@@ -121,7 +121,7 @@ Players generate Threat per [[RTwP Combat Core]]. This section defines how enemi
 
 ### Healing Grace Interaction
 
-The revised combat design adds a provisional **1–2 second healer threat grace period** with a visible UI indicator. Its targeting-versus-threat-generation behavior and interaction with Sticky Aggro are still open in [[RTwP Combat Core]]. Do not infer that effective-healing threat disappears or that ordinary threat decays during this window.
+The **1–2 second healer threat grace period** delays enemy target switches caused by healing while healing threat accumulates normally. Show a visible UI indicator. Exact trigger/refresh behavior and interaction with Sticky Aggro remain open in [[RTwP Combat Core]]. Grace does not erase threat or cause ordinary threat to decay.
 
 ### Leashing
 
@@ -185,7 +185,7 @@ Bosses have authored phase thresholds (e.g., 70% / 40% Health) that change behav
 ## Loot & Progression Hooks
 
 - Enemy rank and archetype feed the zone loot pool tier weights ([[Loot, Drops & Economy]]): trash favors T1–T2, elites T2–T3, bosses T3–T4.
-- Enemy contribution to the post-combat Skill XP Pool scales with rank and count ([[Skills & Proficiencies]]).
+- Skill XP is awarded per qualifying action, rather than generated from defeated enemies at encounter end. Any enemy rank/difficulty modifiers to action XP remain tuning work; do not reuse the old post-combat pool rule. See [[Skills & Proficiencies]].
 - Base Shell Variants and Item Levels must respect the Gear Damping Weight: gear that pulls the party ahead also raises the snapshot partially, so item-level curves and damping must be tuned together ([[Item Levels & Scaling]], parked).
 
 ## V1 Enemy Sandbox (Hand-Authored)

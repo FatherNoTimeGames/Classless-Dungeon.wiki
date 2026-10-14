@@ -51,7 +51,7 @@ Features listed under "Benched" for a specific prototype are fully designed in t
 *   **Crafter NPCs:** Static Blacksmith, Tailor, and Woodworker NPCs with Crafting XP and Tier-gating (Level 1 = T1/T2, Level 5 = T3, etc.).
 *   **Factions & Contracts:** Factions A, B, and C. Expedition contracts that reward specific Expedition Materials and Reputation.
 *   **Recipe System:** Purchasing block/shell recipes with Gold to unlock crafting knowledge.
-*   **Smart Drop Weighting:** 30–50% drop bias toward the party's active Skill XP Pool.
+*   **Smart Drop Weighting:** 30–50% drop bias toward the party's per-action skill XP activity.
 *   **Pity Timers:** Bad luck protection on the general loot table (T2 at 5 drops, T3 at 10 drops, etc.).
 *   **Vendor Refresh:** Time-based restocking and Gold-paid "Scout Fee" forced refreshes.
 *   **Base Shell Variants:** Introduction of higher-tier base shells (e.g., Cold-Iron, Shadowweave) for higher-level zones.
