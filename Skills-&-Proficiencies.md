@@ -20,9 +20,11 @@ Skill XP is awarded **per qualifying action**, rather than generated as an end-o
 
 **Conservation rule:** For an action awarding `X` XP, all hand-skill allocations must total exactly `X`, regardless of the weapon configuration. Repeated shares feed the same skill; they do not create extra XP budgets.
 
-The amount `X` and exactly which actions qualify remain tuning/authoring decisions. Using an ability with a weapon-skill tag is intended to qualify, but how that tag interacts with cross-compatible weapons is still open below.
+The amount `X` and exactly which actions qualify remain tuning/authoring decisions. Qualifying weapon abilities train the equipped weapons, regardless of the skill through which the ability was discovered. Separate unlock metadata, equipment legality, and XP routing when authoring abilities.
 
 ### Hand Share XP
+
+**Status: PROVISIONAL BASELINE — open to discussion and tuning.** This applies to the entire hand-share system, including recipient selection, multiplicities, and allocation weights. The examples below are the current working baseline, not locked design. Any revised allocation must conserve the action's total XP budget.
 
 | Equipment configuration | XP recipients and multiplicities | Allocation |
 | --- | --- | --- |
@@ -48,7 +50,9 @@ The divisor is the total share weight, not the number of distinct skills. For du
 
 The skill that reveals an ability and the equipment on which the ability works are separate concerns. A character may use an ability discovered through Axe while wielding a Sword if its authored legality permits it.
 
-**Open routing decision:** Does that action grant weapon XP to the equipped Sword configuration, or does the ability's Axe origin/tag determine the trained weapon skill? Auto-attacks use the equipped-hand allocation above. The borrowed-ability case still needs a decision; do not silently treat the unlock tag as both a weapon restriction and an XP-routing rule.
+**Confirmed routing:** Qualifying weapon abilities train the equipped weapon skills rather than the ability's unlock skill. An Axe-origin ability used with a Sword trains the Sword configuration; it does not train Axe merely because Axe revealed the ability. The current hand-share baseline distributes that weapon-action XP across the equipped weapon/support recipients above.
+
+Unlock skill, equipment requirements, and XP category/routing are separate authored concerns. Do not interpret a single Axe tag as all three. Spell and utility XP rules need their own routing; holding a Sword does not turn every spell into a weapon-training action. See [[Abilities & Spells]].
 
 The existing Strong Strike entry explicitly grants XP only to the equipped weapon's weapon skill. Decide whether it retains that exception or joins the unified hand-share allocation when finalizing the ability-tagging rules. See [[Abilities & Spells]] and [[Ability List]].
 
@@ -62,12 +66,20 @@ The existing Strong Strike entry explicitly grants XP only to the equipped weapo
 
 ### Remaining Allocation Work
 
-- Resolve cross-compatible ability XP routing.
+- Define the concrete authoring schema that separates unlock skill, equipment legality, and XP routing, including interactions with existing affix scope tags.
 - Specify Shield/Focus and other hand configurations not covered by the confirmed examples.
 - Define XP events and allocation for Armor, Magic, and Utility skills, including whether they share or have separate action budgets.
 - Define one XP-bearing action for dual strikes, multi-hit attacks, periodic ticks, misses, and triggered counter-attacks to prevent accidental duplicate awards.
 - Define rounding/remainders and maximum-level redistribution while preserving the intended action budget.
 - Compare XP per unit of combat time as well as XP per action; equal awards per action do not by themselves normalize different attack speeds.
+
+### Weapon Speed and XP Rate — Open Tuning Decision
+
+Equal XP per action does not imply equal XP per unit of combat time. At a fixed 30 XP per auto-attack, a 0.8-second Dagger earns 37.5 XP/second while a 2.4-second Greatsword earns 12.5 XP/second under uninterrupted attacks. This compares total weapon/support budgets, before share allocation, and does not predict actual encounter progression.
+
+No speed-normalization rule has been adopted. Keep the fixed per-action budget as the current baseline while comparing meaningful XP/minute in representative encounters. An alternative to discuss is an interval-scaled auto-attack budget (`action_xp = target_xp_rate × authored_attack_interval`); it changes XP per attack while preserving the distribution total for each attack. Activated abilities require a separate policy rather than automatically inheriting the equipped weapon's swing interval.
+
+Whether normalization uses authored or effective speed, how dual strikes form one XP-bearing action, and whether haste should accelerate learning remain open. See [[Weapon Data Model]] and [[Stat Math & Derived Values]].
 
 ## Skill-Driven Stat Growth
 

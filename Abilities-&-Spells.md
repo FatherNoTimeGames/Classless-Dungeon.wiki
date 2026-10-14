@@ -8,6 +8,14 @@ This page defines executable actions and spells. Unlike [[Skills & Proficiencies
 
 Abilities, once learned, are permanently **known**. There is no equipping of abilities: the 10-slot hotbar is purely a quick-access convenience for real-time play, and every known ability remains usable at any time through the Pause Menu Command Menu (see [[Classless Characters]]). Learning, hotbar placement, and combat legality are separate concerns.
 
+## Unlock Skill, Equipment Legality, and XP Routing
+
+These are separate authored properties. An ability's discovery skill determines how it becomes available; equipment requirements determine whether the character may perform it; XP routing determines what that action trains.
+
+**Confirmed weapon XP rule:** When a qualifying weapon ability is cross-compatible, it trains the equipped weapon skills rather than its discovery skill. An ability learned through Axe but performed with a Sword trains the Sword configuration. The current provisional [[Skills & Proficiencies]] Hand Share XP baseline determines weapon/support allocation.
+
+Concrete tag and Resource-field representation is still under discussion. Do not use one origin-skill tag to silently impose a weapon restriction or redirect XP. Damage classification and affix-scope tags retain their own meanings; their interaction with borrowed abilities should be specified explicitly. Magic and utility XP routing remain separate design work.
+
 ## Damage Classification Tags
 
 Every damage-dealing ability, spell, auto-attack, and periodic damage effect has an innate damage classification used by the engine for broad effects, conversion effects, mitigation routing, and combat log clarity.
