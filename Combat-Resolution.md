@@ -1,0 +1,142 @@
+[[Home]] > [[Combat Resolution]]
+
+# Combat Resolution
+
+> **Review note:** Guaranteed-hit exceptions, immunity wording, and absolute cap statements require reconciliation. See [[Open Questions]].
+
+This page owns damage classification, hit resolution, avoidance, damage calculation, and periodic-effect resolution. Numeric tuning remains provisional.
+
+## Damage Classification Tags
+
+Every damage-dealing ability, spell, auto-attack, and periodic damage effect has an innate damage classification used by the engine for broad effects, conversion effects, mitigation routing, and combat log clarity.
+
+The two damage classifications are:
+
+- **Physical**
+  - Includes Slash, Pierce, and Blunt damage.
+  - Includes physical DoTs such as Bleed unless authored otherwise.
+  - Normally mitigated by Armor.
+- **Magical**
+  - Includes Fire, Frost, Lightning, Holy, Nature, Dark, and generic magic damage.
+  - Includes magical DoTs such as Burn unless authored otherwise.
+  - Normally mitigated by Magic Resistance.
+
+Rules:
+
+- **Engine-facing, not tooltip-facing.** The engine may use `physical` and `magical` tags, but player-facing tooltips should say “physical damage” or “magic damage,” not raw tag names.
+- **Mixed damage is allowed.** An ability or weapon may deal both physical and magical damage through Split Calculation or authored hybrid damage pockets. In that case, each damage pocket carries its own classification. A mixed-damage source may therefore satisfy both physical and magical effects for the relevant portion of its damage.
+- **Conversion effects change classification.** An effect such as “All physical damage you deal converts to magic damage” changes the affected damage pocket’s classification from physical to magical for mitigation, tagging, and broad matching.
+- **Default conversion behavior:** converted damage is mitigated as magic damage. Specific elemental resistances do not apply unless the converted damage also has an authored element. Generic magic damage is mitigated by blanket Magic Resistance only.
+- **Mitigation exceptions are re-evaluated after conversion.** For example, Bleed normally ignores Armor because it is a physical DoT. If Bleed is converted to magic damage, it no longer uses the Armor exception unless the converting effect explicitly preserves it or the status is separately authored to ignore Magic Resistance. This is a tuning-sensitive interaction and should be tested before broad conversion effects are finalized.
+- **Heals, buffs, debuffs, utility, threat, and resource effects are not damage classifications** unless they deal damage. A heal may be magical in flavor, but it does not count as “magic damage” unless an ability explicitly deals damage.
+- **V1 authoring requirement:** every damaging V1 ability should be tagged with its innate classification, either `physical`, `magical`, or both if it has mixed damage pockets.
+
+Examples:
+
+- *Severing Arc* deals Slash/Pierce damage and applies Bleed. Its damage classification is physical.
+- *Fireball* deals Fire damage and applies Burn. Its damage classification is magical.
+- *Radiant Rebuke* deals Holy damage. Its damage classification is magical.
+- A staff auto-attack may deal Blunt/Magic damage. Its physical pocket is physical, and its magic pocket is magical.
+- “All physical damage you deal converts to magic damage” would convert the physical portion of a staff auto-attack, but would not retroactively change already-magical damage pockets unless the effect explicitly says all damage converts.
+
+## Damage Types & Split Calculation
+
+Damage and mitigation are split into **Physical** and **Elemental** categories.
+
+- **Physical Types:** Slash, Pierce, Blunt.
+- **Elemental Types:** Fire, Frost, Lightning, Holy, Nature, Dark.
+- **No Damage Immunities:** Enemies may have high Resistances or Vulnerabilities to specific damage types, but they are **never 100% immune** to damage. (Only Crowd Control and Status Effects may possess 100% Immunity or Thresholds).
+- **Hybrid Weapons & Split Calculation:** Many weapons deal hybrid damage (e.g., a Sword might deal 70% Slash / 30% Pierce). To prevent hybrid weapons from trivializing the damage type system, the combat engine uses **Split Calculation**. The base damage is divided into separate "pockets" based on the weapon's percentages, and enemy resistances/vulnerabilities are applied to each pocket individually. This makes hybrid weapons reliable "generalist" tools, while 100% pure-damage weapons (like a 100% Blunt Hammer) serve as specialized "boss-killers" against vulnerable enemies.
+- **Mitigation:** Physical damage is mitigated by **Armor** (gained from gear and Heavy Armor proficiency). Elemental damage is mitigated by **Magic Resistance** (governed by the WIS stat).
+
+## Accuracy and Mitigation
+
+To ensure fairness and eliminate "gearing taxes", Accuracy and Mitigation are decoupled from the core stat array.
+
+- **Accuracy (Chance to Hit):** Derived entirely from **Skill Level**. A character with Level 30 *Sword* has 30 Accuracy; a character with Level 30 *Fire Magic* has 30 Accuracy when casting direct Fire spells. This rolls against the target's AGI (Dodge).
+- **Status Application:** To eliminate "Double-RNG", statuses do not have a separate proc chance. If an ability explicitly states it applies a status "On Hit" (e.g., a Fireball applying Burn), the status is guaranteed to apply as long as the attack successfully bypasses the target's Dodge.
+
+## Hit Resolution
+
+Hit chance should be important, but it should not become the primary gate for all tactical utility. Accuracy is not a static value; it is a measure of a character's mastery with their equipped tools.
+
+- **Accuracy (Attacker):** Derived directly from the attacker's active Skill Level (e.g., Level 15 *Sword* = 15 Accuracy when swinging a sword; Level 15 *Fire Magic* = 15 Accuracy when casting direct Fire spells). See [[Skills & Proficiencies]].
+- **Accuracy Modifiers:** Gear, statuses, or abilities may grant flat Accuracy bonuses that add to the Skill Level-derived value.
+- **Avoidance (Defender):** The target's Dodge Chance, derived from **AGI** and **Light Armor proficiency**. Protects against both physical attacks and projectile magic. AoE/ground-targeted effects cannot be dodged.
+- **Resolution Formula:** Final Hit Chance = 100% + Attacker Accuracy − Defender Dodge Chance.
+- **Clamping:** Final hit chance is always clamped between **5% and 95%**. No attack is ever guaranteed to hit, and no attack is ever guaranteed to miss.
+- **No Double-RNG:** If an ability explicitly states it applies a status "On Hit", the status is guaranteed to apply as long as the initial hit roll succeeds. There is no secondary proc roll.
+- **Magic vs Physical:** Projectile magic uses the same Accuracy-vs-Dodge roll, with Accuracy derived from the magic school skill. AoE magic always hits and is instead mitigated by Magic Resistance (**WIS**). See [[Core Stats & Progression]].
+
+Example:
+
+```text
+Attacker Accuracy (Sword Skill Level 15 + 0 modifiers): 15
+Target Dodge (AGI + Light Armor): 25%
+Final Hit Chance: 100% + 15 - 25 = 90%
+```
+
+## Defensive Rolls
+
+When an incoming attack successfully bypasses a target's Dodge (Avoidance), it is evaluated against secondary mitigation layers in the following strict order: Parry, Block, and finally Armor/Resistance.
+
+- **Dodge (Primary Avoidance):** Governed by **AGI** and **Light Armor proficiency**. If Dodge triggers, the attack is fully avoided. (See [[Derived Stats]] for exact formulas and caps).
+- **Parry (Secondary Avoidance):** Governed strictly by the target's **equipped Weapon Skill Level**.
+  - *Formula:* `Weapon Skill Level × 0.5`. Cap: 25%.
+  - *Effect:* If Parry triggers, it **fully mitigates** the incoming damage. Parry itself grants no counter-attack or GCD reset by default. A character may unlock a passive ability (via [[Abilities & Spells]]) that grants a free counter-attack upon a successful Parry. The counter-attack is a **free instant attack** that bypasses both the GCD and the auto-attack timer.
+- **Block (Partial Mitigation):** Governed by the base **Block Chance** of an equipped Shield, plus any modifiers from abilities, gear, or passives.
+  - *Block Chance Cap:* 30% total Block Chance.
+  - *Base Block Mitigation:* 30%.
+  - *Shield Support Skill Bonus:* +1% Block Mitigation per Shield skill level, max +20% at skill level 20.
+  - *Permanent Soft Cap:* 60% Block Mitigation from permanent sources such as Shield skill, gear affixes, and passives.
+  - *Absolute Hard Cap:* 75% Block Mitigation. Temporary long-cooldown abilities may exceed the 60% soft cap, but never the 75% hard cap.
+  - *Effect:* If Block triggers, it mitigates incoming damage by the unit's current Block Mitigation value. Block does **not** prevent "On Hit" status application: the weapon still made contact, so On-Hit statuses apply at full strength and duration.
+- **Attack Tags:** Attacks and abilities may carry defensive bypass tags that override the rolls above. Tags must be communicated via telegraphs per the readability rules.
+  - `Unblockable`: ignores Block (typically telegraphed boss heavy attacks).
+  - `Unavoidable`: ignores Dodge, Parry, and Block; resolves directly against mitigation. Ground-targeted AoE effects are inherently Unavoidable.
+- **Armor (Physical Mitigation):** Applied after avoidance rolls. Governed by equipped Armor pieces and **Heavy Armor proficiency**.
+  - *Formula:* `(Total Armor Rating / 2) + (Heavy Armor Skill Level × 0.5)`. Cap: 75%.
+  - *Effect:* Reduces incoming Physical damage (Slash, Pierce, Blunt) by the calculated percentage.
+- **Magic Resistance (Magical Mitigation):** Applied against magical damage, including elemental types (Fire, Frost, Lightning, Holy, Nature, Dark) and generic magic effects with no specific element.
+  - *Blanket Mitigation:* Governed by **WIS** (`WIS × 1.5`, Cap 40%). Applies to all elemental damage types.
+  - *Specific Mitigation:* Specific elemental resistances (e.g., +20% Fire Resist) are not derived from stats. They are granted exclusively by specific gear affixes, passives, or status effects.
+  - *Total Element Cap:* The sum of Blanket and Specific resistance for any single element is capped at **75%**.
+- **Critical Strikes:** Critical strike chance is governed by the attacker's **LCK** and applies universally. A defender's **Anti-Crit** (granted by armor proficiency) reduces incoming critical strike chance before the damage calculation occurs.
+
+## Damage Calculation Order
+
+When an attack lands (bypasses Dodge), the engine resolves damage in this strict order:
+
+1. **Raw Damage:** Base weapon or spell damage + stat scaling + ability multipliers. Hybrid damage types use Split Calculation here (see [[Core Stats & Progression]]).
+2. **Critical Strike Check:** Attacker's LCK-derived crit chance vs defender's Anti-Crit. On crit, damage is multiplied by the critical multiplier (2.0×).
+3. **Parry Check:** If triggered, damage becomes 0 and the attack ends.
+4. **Block Check:** If triggered, damage is reduced by the defender's current Block Mitigation value.
+5. **Mitigation Check:** Remaining damage is reduced by Armor % (physical types) or Magic Resistance % (elemental types, including specific elemental resistances).
+6. **Flat Effects (last):** Shields/absorbs (see [[Status Effects Schema]]) and any future flat damage modifiers apply after all percentage steps, because flat effects are order-sensitive.
+7. **Final Damage:** Applied to the target's health pool.
+
+_Note on order:_ Steps 2–5 are purely multiplicative, so their sequence does not change the final number (multiplication is commutative). The documented order exists for combat-log readability and to define where flat effects (step 6) slot in.
+
+## Periodic Effects (DoTs, HoTs, and Shields)
+
+Periodic effects are status effects that repeat over time, such as Burn, Bleed, healing-over-time effects, resource drains, resource gains, and shields. They are not attacks.
+
+- **No Hit Roll:** Periodic ticks do not roll to hit. They cannot be dodged, parried, or blocked. The original application already happened.
+- **Damage Tick Mitigation:**
+  - Physical damage ticks normally use the target's Armor mitigation.
+  - If the status has `ignores_armor = true`, physical damage ticks skip Armor.
+  - Elemental damage ticks normally use the target's Magic Resistance for that element.
+  - If the status has `ignores_magic_resistance = true`, elemental damage ticks skip Magic Resistance.
+  - After percentage mitigation, flat absorbs and shields apply last, following step 6 of the Damage Calculation Order.
+- **Critical Strikes:** If the status has `allow_crit = true`, each damage or healing tick can crit. Ticks use the source unit's Critical Strike Chance against the target's Anti-Crit. The critical multiplier is 2.0×.
+- **Threat:** Damage ticks generate threat normally: 1 damage = 1 threat. Healing ticks generate healing threat only for effective healing. Overhealing generates no threat.
+- **Resource Ticks:** Resource drain and resource gain ticks do not use mitigation or crit by default. They are utility effects, not damage or healing. If a future effect needs to crit or mitigate, it must be explicitly authored as an exception.
+- **Status Application Ticks:** If a periodic tick applies another status, that application is guaranteed subject to immunities and thresholds. There is no secondary proc roll.
+- **Shields/Absorbs:** Shield statuses reduce incoming damage after percentage mitigation. They deplete according to their authored absorb amount and categories.
+
+## Vulnerabilities & Resistances
+
+- Enemies use the same Physical/Elemental split as players ([[Core Stats & Progression]]): Slash/Pierce/Blunt vs. Armor; Fire/Frost/Lightning/Holy/Nature/Dark vs. Magic Resistance.
+- **No damage immunities.** Enemies may resist heavily or be vulnerable, but never take 0% of a damage type. Only CC and statuses may be fully immune.
+- **The boss-killer fantasy:** Archetype mitigation biases make pure-damage weapons meaningful. A Brute with high Armor and low MR is punished by magic; a Caster with high MR and high Dodge is punished by accurate physical bursts.
+- Vulnerabilities and specific resistances are authored overrides on generated values, visible via Perception or Hub Intel.

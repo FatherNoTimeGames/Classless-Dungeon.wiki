@@ -13,7 +13,7 @@ Tactical Directives are player-programmed behavior rules for party members. This
 - Characters' roles emerge from equipment, skills, abilities, and programmed behavior rather than class labels.
 - Legal, correctly authored rules must execute reliably. Combat logs explain which rule matched and why an action succeeded or failed.
 
-See [[Classless Characters]], [[RTwP Combat Core]], and [[Combat Log UI]].
+See [[Classless Characters]], [[Combat Overview]], and [[Combat Feedback]].
 
 ## Authoring and Modularity
 
@@ -23,6 +23,6 @@ Directive presets and conditions/actions are data-driven content authored throug
 
 **V1 has no Tactical Directives.** The party is manually controlled. Autonomous Directives enter in V2, with tactical overrides through pause commands. See [[Prototypes]].
 
-## Open Design Work
+## Related Pages
 
-The export establishes the philosophy, slot limit, and pause override. Evaluation priority, scheduling, condition/action schemas, target selection, retry rules, conflict handling, and the editing UI are not yet specified. Do not infer those rules from the existence of ten slots.
+[[Combat Timing & Actions]], [[Combat Feedback]], [[Open Questions]]

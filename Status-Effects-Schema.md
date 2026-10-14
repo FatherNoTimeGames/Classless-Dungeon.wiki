@@ -1,10 +1,12 @@
-[[Home]] > [[RTwP Combat Core]] > [[Status Effects Schema]]
+[[Home]] > [[Status Effects Schema]]
 
 # Status Effects Schema
 
+## Inspector Fields and Optional Modules
+
 This page defines the data fields and behavior rules used when authoring status effects in **Classless Dungeon**. Status effects are runtime state modifiers applied by abilities, equipment, enemies, traps, environmental effects, and other systems.
 
-Authored buff examples live in [[Buffs List]]. Authored debuff and enemy-neutral examples live in [[Debuffs List]].
+Authored buff examples live in [[Status Catalog]]. Authored debuff and enemy-neutral examples live in [[Status Catalog]].
 
 When creating a new `StatusEffect` Resource in the Godot Inspector, fields should appear in this order. Fields indented beneath a parent field only appear when the specified condition is met. Optional feature modules are hidden by default and only appear when added to the `features` array.
 
@@ -42,7 +44,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
 
 - `targeting_state` (Enum: Normal, Stealthed, Untargetable, Forced Target): Defines how the combat simulator and player UI handle targeting this unit.
   - *Normal*: Standard targeting rules apply.
-  - *Stealthed*: Unit is hidden from enemy AI and player reticles unless detected. Stealthed statuses use the global Stealth rules in [[RTwP Combat Core]]; they do not need a per-status "break on attack dealt" field.
+  - *Stealthed*: Unit is hidden from enemy AI and player reticles unless detected. Stealthed statuses use the global Stealth rules in [[Combat Overview]]; they do not need a per-status "break on attack dealt" field.
   - *Untargetable*: Unit cannot be targeted by single-target attacks or spells.
   - *Forced Target*: Enemies are forced to target this unit, overriding standard threat logic.
 
@@ -77,26 +79,26 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
   - Physical DoTs, such as Bleed, usually scale from weapon damage or STR/DEX.
   - Magical DoTs, such as Burn, usually scale from INT.
   - Healing-over-Time effects usually scale from WIS.
-  - See [[Core Stats & Progression]] and [[Stat Math & Derived Values]].
+  - See [[Core Stats & Progression]] and [[Derived Stats]].
 
 - `periodic_mitigation_class` (Enum: Physical, Elemental, None): How the tick is mitigated. *(Shows if action == Damage)*
   - *Physical*: Uses Armor mitigation by default.
   - *Elemental*: Uses Magic Resistance mitigation by default.
   - *None*: No percentage mitigation. Used for special true damage or non-combat effects.
 
-- `periodic_element` (StringName): Which elemental type the tick deals. *(Shows if `periodic_mitigation_class == Elemental`)*  
+- `periodic_element` (StringName): Which elemental type the tick deals. *(Shows if `periodic_mitigation_class == Elemental`)*
   Valid values: `fire`, `frost`, `lightning`, `holy`, `nature`, `dark`.
 
 - `periodic_damage_tags` (Array[StringName]): Optional tags used for affix matching, vulnerabilities, and filtering. Examples: `bleed`, `poison`, `physical`, `magic`, `curse`. This does not replace mitigation class; it adds detail.
 
-- `ignores_armor` (Bool): If true, physical damage ticks skip the target's Armor mitigation. *(Shows if `periodic_mitigation_class == Physical`)*  
+- `ignores_armor` (Bool): If true, physical damage ticks skip the target's Armor mitigation. *(Shows if `periodic_mitigation_class == Physical`)*
   This is used for effects like Bleed, where the damage is internal and not stopped by plate armor.
 
-- `ignores_magic_resistance` (Bool): If true, elemental damage ticks skip the target's Magic Resistance mitigation. *(Shows if `periodic_mitigation_class == Elemental`)*  
+- `ignores_magic_resistance` (Bool): If true, elemental damage ticks skip the target's Magic Resistance mitigation. *(Shows if `periodic_mitigation_class == Elemental`)*
   This should be rare and intentionally authored.
 
-- `allow_crit` (Bool): If true, damage or healing ticks can critically strike or critically heal. Defaults to true for Damage and Heal actions. *(Shows if action == Damage or Heal)*  
-  Ticks use the source unit's Critical Strike Chance against the target's Anti-Crit. The critical multiplier is defined in [[Stat Math & Derived Values]].
+- `allow_crit` (Bool): If true, damage or healing ticks can critically strike or critically heal. Defaults to true for Damage and Heal actions. *(Shows if action == Damage or Heal)*
+  Ticks use the source unit's Critical Strike Chance against the target's Anti-Crit. The critical multiplier is defined in [[Derived Stats]].
 
 - `periodic_resource_type` (Enum: Stamina, Mana): Which resource is drained or gained. *(Shows if action == Resource Drain or Resource Gain)*
 - `periodic_apply_status` (StatusEffect Resource): Reference to the StatusEffect Resource applied each tick. *(Shows if action == Apply Status)*
@@ -125,7 +127,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
 - `break_on_source_death` (Bool): Status is removed when the unit that applied it dies.
 - `break_on_area_exit` (Bool): Status is removed when the affected unit leaves a defined area.
 
-*Note:* There is intentionally no generic `break_on_attack_dealt` field in the current schema. Stealth is handled by the global `Stealthed` rules in [[RTwP Combat Core]]. If a future non-stealth effect needs a "consume on next attack" behavior, it should be added as a specific trigger then, not reintroduced as a broad stealth rule.
+*Note:* There is intentionally no generic `break_on_attack_dealt` field in the current schema. Stealth is handled by the global `Stealthed` rules in [[Combat Overview]]. If a future non-stealth effect needs a "consume on next attack" behavior, it should be added as a specific trigger then, not reintroduced as a broad stealth rule.
 
 ### Runtime Fields
 
@@ -135,12 +137,6 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
 - `source_ability`: Ability, item, trap, or effect that applied the status.
 - `source_timestamp`: Time of application, used for sorting and resolution order.
 
-## Forced Stealth Authoring
-
-The revised source limits forced-stealth effects to a maximum 3-second untargetable window and an earlier provisional 3–5 minute cooldown estimate, now under review against the newer roughly one-minute mission-pacing guideline. Ordinary Stealthed statuses continue to use their authored duration and global stealth rules.
-
-The schema currently separates `Stealthed` and `Untargetable`. How a forced-stealth effect combines those states and handles damage, hostile actions, and detection is still an open design question in [[RTwP Combat Core]]. Do not silently redefine either enum value or treat untargetability as damage immunity.
-
 ## Behavior Rules
 
 Behavior overrides use registered behavior handlers rather than raw function references (Callables). The full behavior type list will grow as active abilities, enemy behaviors, and Tactical Directives are designed.
@@ -148,3 +144,13 @@ Behavior overrides use registered behavior handlers rather than raw function ref
 Current examples: `None`, `Flee`, `Attack Source`, `Stun`, `Silence`, `Charm`, `Resume Directives`.
 
 Authored status data should avoid opaque Callables. Use structured data fields, registered behavior types, documented behavior components, and explicit conditions/actions. Advanced modding may eventually support custom behavior scripts, but those scripts should implement a known interface rather than relying on arbitrary hidden function pointers.
+
+## Enemy Statuses
+
+- Enemies receive player-applied statuses per [[Status Effects Schema]] (Burn, Bleed, Slow, Stun, Marked, etc.).
+- Immunities are authored per enemy or rank. Failed applications show floating text.
+- Enemy-applied statuses on players use the same schema and are dispellable per their authored rules.
+
+## Related Pages
+
+[[Status Catalog]], [[Combat Resolution]], [[Stealth]]

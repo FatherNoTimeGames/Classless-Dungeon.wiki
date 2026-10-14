@@ -1,4 +1,4 @@
-[[Home]] > [[Classless Characters]] > [[Abilities & Spells]] > [[Ability List]]
+[[Home]] > [[Ability List]]
 
 # Ability List
 
@@ -29,7 +29,7 @@ This page catalogs the executable Abilities and Spells available to characters. 
 
 ## V1 Prototype Abilities
 
-The following abilities are implemented in the V1 Prototype to test the core combat math, resource systems, threat mechanics, periodic effects, stealth, and auto-attack behavior. Resource costs are calibrated against the Level 1 baseline pools (100 Stamina; ~80 Mana).
+The following abilities are specified for the V1 Prototype to test the core combat math, resource systems, threat mechanics, periodic effects, stealth, and auto-attack behavior. Resource costs are calibrated against the Level 1 baseline pools (100 Stamina; ~80 Mana).
 
 - **Damage Cantrips (5% of L1 Mana / ~4 Mana):** Highly spammable fillers that can be cast almost every GCD without draining the mana pool.
 - **Healing Cantrips (~15-20% of L1 Mana / ~12-15 Mana):** Slightly less spammable to prevent heal-spamming and manage healing threat.
@@ -38,57 +38,75 @@ The following abilities are implemented in the V1 Prototype to test the core com
 
 ### 1. Sword (Weapon)
 
-*   **Level 1 - Strong Strike (Universal):** (10 Stamina) Modifies next auto-attack. Guaranteed hit, 1.2x damage.
-*   **Level 2 Choice A - Severing Arc (Active):** (25 Stamina) AoE cone in front. Deals Slash/Pierce split damage and applies `debuff_bleed` (Physical DoT; ignores Armor).
-*   **Level 2 Choice B - Parry Mastery (Passive):** Increases Parry Chance cap by 5% and grants a free instant counter-attack on successful Parry (bypasses GCD and auto-attack timer).
+| Unlock / choice and ability | Cost and behavior |
+| --- | --- |
+| Level 1 - Strong Strike (Universal) | (10 Stamina) Modifies next auto-attack. Guaranteed hit, 1.2x damage. |
+| Level 2 Choice A - Severing Arc (Active) | (25 Stamina) AoE cone in front. Deals Slash/Pierce split damage and applies `debuff_bleed` (Physical DoT; ignores Armor). |
+| Level 2 Choice B - Parry Mastery (Passive) | Increases Parry Chance cap by 5% and grants a free instant counter-attack on successful Parry (bypasses GCD and auto-attack timer). |
 
 ### 2. Bow (Weapon)
 
-*   **Level 1 - Strong Strike (Universal):** (10 Stamina) Modifies next auto-attack. Guaranteed hit, 1.2x damage.
-*   **Level 2 Choice A - Piercing Volley (Active):** (25 Stamina) Fires 3 arrows in a cone. Each arrow deals Pierce damage.
-*   **Level 2 Choice B - Hawk Eye (Passive):** Increases Accuracy and Critical Strike Chance with Bows by 10%.
+| Unlock / choice and ability | Cost and behavior |
+| --- | --- |
+| Level 1 - Strong Strike (Universal) | (10 Stamina) Modifies next auto-attack. Guaranteed hit, 1.2x damage. |
+| Level 2 Choice A - Piercing Volley (Active) | (25 Stamina) Fires 3 arrows in a cone. Each arrow deals Pierce damage. |
+| Level 2 Choice B - Hawk Eye (Passive) | Increases Accuracy and Critical Strike Chance with Bows by 10%. |
 
 ### 3. 1-Handed (Support)
 
-*   **Level 1 - Skirmisher's Cut (Active):** (8 Stamina) Low-cost attack. Triggers a reduced Global Cooldown (0.8s).
-*   **Level 2 Choice A - Riposte (Active):** (20 Stamina) Enters a defensive stance for 1.5s. If hit, fully mitigates damage and triggers an automatic counter-attack.
-*   **Level 2 Choice B - Fluid Motion (Passive):** Reduces the Stamina cost of all 1-Handed martial abilities by 15%.
+| Unlock / choice and ability | Cost and behavior |
+| --- | --- |
+| Level 1 - Skirmisher's Cut (Active) | (8 Stamina) Low-cost attack. Triggers a reduced Global Cooldown (0.8s). |
+| Level 2 Choice A - Riposte (Active) | (20 Stamina) Enters a defensive stance for 1.5s. If hit, fully mitigates damage and triggers an automatic counter-attack. |
+| Level 2 Choice B - Fluid Motion (Passive) | Reduces the Stamina cost of all 1-Handed martial abilities by 15%. |
 
 ### 4. Shield (Support)
 
-*   **Level 1 - Bulwark Slam (Active):** (20 Stamina) Blunt damage. Interrupts enemy casts and generates high Threat.
-*   **Level 2 Choice A - Shield Charge (Active):** (30 Stamina) Dashes forward, dealing Blunt damage and applying `debuff_stun` (CC Threshold check) to the first enemy hit.
-*   **Level 2 Choice B - Reinforced Bulwark (Passive):** Increases Block Mitigation by +10%. This counts toward the 60% permanent soft cap and 75% absolute hard cap.
+| Unlock / choice and ability | Cost and behavior |
+| --- | --- |
+| Level 1 - Bulwark Slam (Active) | (20 Stamina) Blunt damage. Interrupts enemy casts and generates high Threat. |
+| Level 2 Choice A - Shield Charge (Active) | (30 Stamina) Dashes forward, dealing Blunt damage and applying `debuff_stun` (CC Threshold check) to the first enemy hit. |
+| Level 2 Choice B - Reinforced Bulwark (Passive) | Increases Block Mitigation by +10%. This counts toward the 60% permanent soft cap and 75% absolute hard cap. |
 
 ### 5. Heavy Armor (Armor)
 
-*   **Level 1 - Bellow (Active):** (20 Stamina) AoE Threat generation. Applies `debuff_slow` to all enemies.
-*   **Level 2 Choice A - Fortify (Active):** (30 Stamina) Grants `buff_fortify`, increasing Armor Rating by +40 for 5 seconds.
-*   **Level 2 Choice B - Unbreakable (Passive):** Grants immunity to Knockback and reduces Stun duration by 50%.
+| Unlock / choice and ability | Cost and behavior |
+| --- | --- |
+| Level 1 - Bellow (Active) | (20 Stamina) AoE Threat generation. Applies `debuff_slow` to all enemies. |
+| Level 2 Choice A - Fortify (Active) | (30 Stamina) Grants `buff_fortify`, increasing Armor Rating by +40 for 5 seconds. |
+| Level 2 Choice B - Unbreakable (Passive) | Grants immunity to Knockback and reduces Stun duration by 50%. |
 
 ### 6. Light Armor (Armor)
 
-*   **Level 1 - Tumble (Active):** (15 Stamina) Rolls forward a set distance, passing through enemies. Spammable mobility tool.
-*   **Level 2 Choice A - Feint (Active):** (25 Stamina) Grants `buff_stealthed`. This disables Auto-Attack and hides the unit until Stealth breaks according to the global rules in [[RTwP Combat Core]]. *(V1 placeholder; likely to be redesigned in the full ability pass).*
-*   **Level 2 Choice B - Evasion Mastery (Passive):** Increases Dodge Chance cap by 5% and grants +5% Movement Speed.
+| Unlock / choice and ability | Cost and behavior |
+| --- | --- |
+| Level 1 - Tumble (Active) | (15 Stamina) Rolls forward a set distance, passing through enemies. Spammable mobility tool. |
+| Level 2 Choice A - Feint (Active) | (25 Stamina) Grants `buff_stealthed`. This disables Auto-Attack and hides the unit until Stealth breaks according to the global rules in [[Combat Overview]]. *(V1 placeholder; likely to be redesigned in the full ability pass).* |
+| Level 2 Choice B - Evasion Mastery (Passive) | Increases Dodge Chance cap by 5% and grants +5% Movement Speed. |
 
 ### 7. Fire Magic (Magic)
 
-*   **Level 1 - Fireball (Active / Cantrip):** (4 Mana) Ranged projectile. Deals Fire damage and applies `debuff_burn` (Fire DoT; mitigated by Magic Resistance). Designed as a highly spammable filler (~5% of L1 pool).
-*   **Level 2 Choice A - Magma Fissure (Active):** (35 Mana) AoE ground-targeted circle. Tagged **`Unavoidable`** (bypasses Dodge/Parry/Block). Heavy resource sink for massive payoff.
-*   **Level 2 Choice B - Ignite (Passive):** Critical Strikes against Burning targets deal an additional 50% damage (2.5x total multiplier).
+| Unlock / choice and ability | Cost and behavior |
+| --- | --- |
+| Level 1 - Fireball (Active / Cantrip) | (4 Mana) Ranged projectile. Deals Fire damage and applies `debuff_burn` (Fire DoT; mitigated by Magic Resistance). Designed as a highly spammable filler (~5% of L1 pool). |
+| Level 2 Choice A - Magma Fissure (Active) | (35 Mana) AoE ground-targeted circle. Tagged **`Unavoidable`** (bypasses Dodge/Parry/Block). Heavy resource sink for massive payoff. |
+| Level 2 Choice B - Ignite (Passive) | Critical Strikes against Burning targets deal an additional 50% damage (2.5x total multiplier). |
 
 ### 8. Light Magic (Magic)
 
-*   **Level 1 - Mending Light (Active / Cantrip):** (15 Mana) Single-target small heal. Generates **1.5x Threat**, split evenly across engaged enemies. Slightly less spammable than damage cantrips to manage healing threat. *(Note: The large heal, Sanctified Light, is tabled for a later threshold).*
-*   **Level 2 Choice A - Radiant Rebuke (Active):** (4 Mana) Ranged Holy projectile. Deals Light damage. Standard spammable damage filler.
-*   **Level 2 Choice B - Aura of Warding (Passive):** Grants `buff_aura_of_warding`, reducing magic damage taken by self and nearby allies by 5%. This counts toward the 75% total-element cap for each element.
+| Unlock / choice and ability | Cost and behavior |
+| --- | --- |
+| Level 1 - Mending Light (Active / Cantrip) | (15 Mana) Single-target small heal. Generates **1.5x Threat**, split evenly across engaged enemies. Slightly less spammable than damage cantrips to manage healing threat. *(Note: The large heal, Sanctified Light, is tabled for a later threshold).* |
+| Level 2 Choice A - Radiant Rebuke (Active) | (4 Mana) Ranged Holy projectile. Deals Light damage. Standard spammable damage filler. |
+| Level 2 Choice B - Aura of Warding (Passive) | Grants `buff_aura_of_warding`, reducing magic damage taken by self and nearby allies by 5%. This counts toward the 75% total-element cap for each element. |
 
 ### 9. Perception (Utility)
 
-*   **Level 1 - Scrutiny (Active):** (0 Cost, 10s Cooldown) Instantly reveals target's resistances, vulnerabilities, and immunities.
-*   **Level 2 Choice A - Mark Target (Active):** (15 Stamina) Applies `neutral_marked`. Target takes +10% damage from the caster.
-*   **Level 2 Choice B - Weak Point Analysis (Passive):** Attacks against `Marked` or `Analyzed` targets gain +10% Accuracy and +10% Armor Penetration.
+| Unlock / choice and ability | Cost and behavior |
+| --- | --- |
+| Level 1 - Scrutiny (Active) | (0 Cost, 10s Cooldown) Instantly reveals target's resistances, vulnerabilities, and immunities. |
+| Level 2 Choice A - Mark Target (Active) | (15 Stamina) Applies `neutral_marked`. Target takes +10% damage from the caster. |
+| Level 2 Choice B - Weak Point Analysis (Passive) | Attacks against `Marked` or `Analyzed` targets gain +10% Accuracy and +10% Armor Penetration. |
 
 ---
 
@@ -96,4 +114,4 @@ The following abilities are implemented in the V1 Prototype to test the core com
 
 *   **Strong Strike Upgrades:** The universal *Strong Strike* ability will eventually receive thematic upgrades at higher skill thresholds (e.g., *Mighty Cleave* for Sword, *Sniper's Focus* for Bow).
 *   **Nature Magic HoT:** When Nature Magic is prototyped, its Level 1 default spell will be a Heal-over-Time (HoT) costing approximately **12-15 Mana**, following the same "slightly less spammable" healing cantrip rule as Mending Light.
-*   **Periodic Effects:** V1 Burn and Bleed use the Periodic Effect rules in [[RTwP Combat Core]] and the fields in [[Status Effects Schema]]. Bleed ignores Armor; Burn is mitigated by Fire Resistance and blanket Magic Resistance.
+*   **Periodic Effects:** V1 Burn and Bleed use the Periodic Effect rules in [[Combat Overview]] and the fields in [[Status Effects Schema]]. Bleed ignores Armor; Burn is mitigated by Fire Resistance and blanket Magic Resistance.

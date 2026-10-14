@@ -1,0 +1,218 @@
+[[Home]] > [[Status Catalog]]
+
+# Status Catalog
+
+Authored V1 status examples. The field schema is defined in [[Status Effects Schema]]. Numeric values are provisional tuning baselines.
+
+## Buff and Debuff Categories
+
+Buffs are beneficial effects applied to allies or self.
+
+## V1 Prototype Buffs
+
+These are the buff statuses used for the V1 prototype. Values are provisional tuning baselines.
+
+### `buff_fortify`
+
+| Field | Value |
+| --- | --- |
+| `id` | `buff_fortify` |
+| `display_name` | Fortify |
+| `description` | Increases Armor Rating temporarily. |
+| `category` | Buff |
+| `tags` | `defense`, `armor` |
+| `duration_type` | Timed |
+| `duration` | 5.0 |
+| `stack_mode` | Refresh |
+| `modifiers` | `armor_rating`: +40 |
+| `dispellable` | true |
+| `visibility` | Visible |
+| `source_ability` | Heavy Armor / Fortify |
+
+### `buff_aura_of_warding`
+
+| Field | Value |
+| --- | --- |
+| `id` | `buff_aura_of_warding` |
+| `display_name` | Aura of Warding |
+| `description` | Reduces magic damage taken. |
+| `category` | Buff |
+| `tags` | `defense`, `magic`, `aura` |
+| `duration_type` | Until Removed |
+| `stack_mode` | Refresh |
+| `modifiers` | `magic_damage_taken`: -5% |
+| `dispellable` | true |
+| `visibility` | Visible |
+| `source_ability` | Light Magic / Aura of Warding |
+
+**Notes**
+
+- Design target is self and nearby allies.
+- V1 may implement self-only if party aura support is not ready.
+- This adds resistance to all elemental damage types. For each element, it counts toward that element's 75% total resistance cap.
+
+### `buff_stealthed`
+
+| Field | Value |
+| --- | --- |
+| `id` | `buff_stealthed` |
+| `display_name` | Stealthed |
+| `description` | Hides the unit and disables Auto-Attack until Stealth breaks. |
+| `category` | Buff |
+| `tags` | `stealth`, `evasion` |
+| `duration_type` | Until Removed |
+| `stack_mode` | None |
+| `targeting_state` | Stealthed |
+| `dispellable` | true |
+| `visibility` | Visible |
+| `source_ability` | Light Armor / Feint |
+
+**Notes**
+
+- Stealth breaking is governed by the global Stealth rules in [[Combat Overview]].
+- Gaining this buff disables Auto-Attack.
+- Removing this buff does not automatically re-enable Auto-Attack.
+
+## Future Buffs
+
+Additional buffs will be authored during the full ability, equipment, and enemy passes. Passive abilities that only modify stats permanently do not need to appear here unless they create a runtime status.
+
+## Neutral Category Scope
+
+Debuffs are harmful effects applied to enemies. Enemy-focused Neutral effects, including Marked, are listed separately.
+
+## V1 Prototype Debuffs
+
+These are the debuff statuses used for the V1 prototype. Values are provisional tuning baselines.
+
+### `debuff_bleed`
+
+| Field | Value |
+| --- | --- |
+| `id` | `debuff_bleed` |
+| `display_name` | Bleed |
+| `description` | Physical damage over time that ignores Armor. |
+| `category` | Debuff |
+| `tags` | `dot`, `physical`, `bleed` |
+| `duration_type` | Timed |
+| `duration` | 6.0 |
+| `stack_mode` | Refresh |
+| `features` | Periodic |
+| `periodic_interval` | 1.0 |
+| `periodic_action` | Damage |
+| `periodic_amount` | 0.10 |
+| `periodic_scaling` | weapon_damage |
+| `periodic_mitigation_class` | Physical |
+| `periodic_damage_tags` | `bleed`, `physical` |
+| `ignores_armor` | true |
+| `allow_crit` | true |
+| `dispellable` | true |
+| `visibility` | Visible |
+| `source_ability` | Sword / Severing Arc |
+
+**Notes**
+
+- Bleed represents an internal wound. It bypasses Armor, but it can still be reduced by flat absorbs or shields.
+- Bleed damage ticks generate threat normally: 1 damage = 1 threat.
+- Stacking Bleed is deferred; V1 uses Refresh for simplicity.
+
+### `debuff_burn`
+
+| Field | Value |
+| --- | --- |
+| `id` | `debuff_burn` |
+| `display_name` | Burn |
+| `description` | Fire damage over time. |
+| `category` | Debuff |
+| `tags` | `dot`, `magic`, `fire`, `burn` |
+| `duration_type` | Timed |
+| `duration` | 4.0 |
+| `stack_mode` | Refresh |
+| `features` | Periodic |
+| `periodic_interval` | 1.0 |
+| `periodic_action` | Damage |
+| `periodic_amount` | 0.50 |
+| `periodic_scaling` | INT |
+| `periodic_mitigation_class` | Elemental |
+| `periodic_element` | fire |
+| `periodic_damage_tags` | `burn`, `fire`, `magic` |
+| `ignores_magic_resistance` | false |
+| `allow_crit` | true |
+| `dispellable` | true |
+| `visibility` | Visible |
+| `source_ability` | Fire Magic / Fireball |
+
+**Notes**
+
+- Burn is mitigated by Fire Resistance and the target's blanket Magic Resistance, subject to the total element cap.
+- Burn damage ticks generate threat normally: 1 damage = 1 threat.
+
+### `debuff_slow`
+
+| Field | Value |
+| --- | --- |
+| `id` | `debuff_slow` |
+| `display_name` | Slow |
+| `description` | Reduces movement speed. |
+| `category` | Debuff |
+| `tags` | `control`, `movement` |
+| `duration_type` | Timed |
+| `duration` | 3.0 |
+| `stack_mode` | Refresh |
+| `modifiers` | `movement_speed`: multiply 0.80 |
+| `dispellable` | true |
+| `visibility` | Visible |
+| `source_ability` | Heavy Armor / Bellow |
+
+### `debuff_stun`
+
+| Field | Value |
+| --- | --- |
+| `id` | `debuff_stun` |
+| `display_name` | Stun |
+| `description` | Prevents actions temporarily. |
+| `category` | Debuff |
+| `tags` | `control`, `stun` |
+| `duration_type` | Timed |
+| `duration` | 2.0 |
+| `stack_mode` | None |
+| `behavior_override` | Stun |
+| `on_remove_behavior` | Resume Directives |
+| `dispellable` | true |
+| `visibility` | Visible |
+| `source_ability` | Shield / Shield Charge |
+
+**Notes**
+
+- Stun is subject to CC thresholds and immunities where authored by enemies or bosses.
+
+## Neutral Status Placeholders
+
+### `neutral_marked`
+
+| Field | Value |
+| --- | --- |
+| `id` | `neutral_marked` |
+| `display_name` | Marked |
+| `description` | Marked by a scout. Takes increased damage from the caster. |
+| `category` | Neutral |
+| `tags` | `marked` |
+| `duration_type` | Timed |
+| `duration` | 10.0 |
+| `stack_mode` | Refresh |
+| `modifiers` | `damage_taken_from_source`: +10% |
+| `dispellable` | true |
+| `visibility` | Visible |
+| `source_ability` | Perception / Mark Target |
+
+**Notes**
+
+- This is a source-specific modifier. The engine must track `source_unit` at runtime.
+
+## Future Debuffs
+
+Additional debuffs will be authored during the full ability, equipment, and enemy passes.
+
+## Related Pages
+
+[[Status Effects Schema]], [[Ability List]], [[Combat Resolution]]

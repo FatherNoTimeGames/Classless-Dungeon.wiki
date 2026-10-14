@@ -1,0 +1,188 @@
+[[Home]] > [[Open Questions]]
+
+# Open Questions
+
+## Editorial Findings Requiring Review
+
+This page consolidates existing open work and editorial findings. A finding identifies a conflict or missing specification; it does not approve a mechanical change. Original disputed values remain in their source-derived sections and the preserved baseline.
+
+### E01 — V1 smart weighting
+
+The roadmap benches smart weighting to V2; the loot page enables it in V1 and declares that scope locked. Keep both statements visible until one is selected.
+
+**Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
+
+### E02 — V1 T0 drops and salvage
+
+The roadmap specifies T1/T2 drops and a salvage backend hook. The loot page additionally specifies occasional T0 drops, an inventory button, and +10 Scraps. General tier salvage examples use T1=5, T3=30, T5=100. Separate prototype overrides from general yields and confirm V1 scope.
+
+**Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
+
+### E03 — Crafting and crafter scope
+
+V2 explicitly includes basic crafting/crafters. Parked sections describe crafting/reforge as a V3 focus, and the loot page mentions static crafters in V1. Distinguish basic V2 composition from V3 reforge without silently deciding whether crafters exist in V1.
+
+**Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`, `Affixes-&-Modularity.md`.
+
+### E04 — Randomness terminology
+
+Equipment and affix introductions say no procedural RNG rolls; the generator selects shells, tiers, and blocks randomly. Proposed clarification: authored fixed block magnitudes, bounded random composition, deterministic crafting. This wording interpretation needs explicit agreement.
+
+**Source pages:** `Equipment-&-Build-Synergy.md`, `Affixes-&-Modularity.md`, `Loot,-Drops-&-Economy.md`.
+
+### E05 — Armor coverage arithmetic
+
+Listed weights sum to 7 (1+2+2+1+1), not 9. Four Heavy pieces excluding a Light head have weight 6, so the corresponding shares are 6/7 and 1/7 rather than 8/9 and 1/9. This is a candidate arithmetic correction, not a change to the listed weights.
+
+**Source pages:** `Gear-Slots-&-Silhouette.md`, `Armor-Data-Model.md`.
+
+### E06 — Armor midpoint arithmetic
+
+The listed Heavy midpoints total 64.5 AR, not approximately 56; Heavy skill 20 gives 42.25% mitigation, not 38%. Light midpoints total 26 AR, not approximately 23; with no Heavy bonus this gives 13%, not 11.5%. Preserve the existing tables and select corrected examples separately.
+
+**Source pages:** `Armor-Data-Model.md`.
+
+### E07 — Growth reference mathematics
+
+The displayed closed form is a continuous approximation to the discrete per-level recurrence and omits skill bonuses. With base STR 8 and nine level-ups, the recurrence gives approximately 12.7635, the displayed closed form 12.6918, and the reference table 13.1. Specify the meaning of t and regenerate an approved table; do not call all three exact.
+
+**Source pages:** `Stat-math-&-Derived-Values.md`.
+
+### E08 — Stat headroom wording
+
+Core stats have no hard cap, while upgrade-feel text describes Inherent Stats as capping around 25–30. Proposed wording: a provisional reference band rather than a maximum. Keep permanent growth and the long-term scaling intent intact.
+
+**Source pages:** `Core-Stats-&-Progression.md`, `Stat-math-&-Derived-Values.md`.
+
+### E09 — Gear-damping advice
+
+Increasing the gear weight makes enemies respond more to upgrades and reduces the net advantage. The source advises raising it when gear feels weak and lowering it when zones are steamrolled, which appears reversed. Retain default 0.5; review the advice separately.
+
+**Source pages:** `Enemy-Design-&-Threat.md`.
+
+### E10 — Snapshot capture timing
+
+The Hub-swap recalculation exception is agreed. For an unchanged roster, the exact snapshot capture point, prior-run lag, and running-average window remain open. The roadmap still says frozen at expedition load. Consolidate the owner in Enemy Generation without selecting an unapproved timeline.
+
+**Source pages:** `Enemy-Design-&-Threat.md`, `Prototypes.md`, `Hub-&-Persistence.md`.
+
+### E11 — Cap precedence and guaranteed hits
+
+Universal cap statements coexist with Parry Mastery and Evasion Mastery cap increases. The hit text says no attack guarantees a hit, while Strong Strike and unavoidable AoE do. Define ordinary caps/clamps and explicitly authored exceptions, including whether a guaranteed hit bypasses only Dodge or additional layers.
+
+**Source pages:** `RTwP-Combat-Core.md`, `Ability-List.md`, `Affixes-&-Modularity.md`.
+
+### E12 — Damage immunity and leashing
+
+The ordinary damage-type rule forbids 100% immunity; leashing explicitly grants temporary damage immunity. Preserve both and describe the leash reset as an explicit noncombat exception if agreed.
+
+**Source pages:** `RTwP-Combat-Core.md`, `Core-Stats-&-Progression.md`, `Enemy-Design-&-Threat.md`.
+
+### E13 — Strong Strike XP exception
+
+Strong Strike still grants weapon-only XP, while the general provisional hand-share model includes support skills. Decide whether it remains an explicit exception and whether modifying a later auto-attack creates a separate XP event.
+
+**Source pages:** `Ability-List.md`, `Abilities-&-Spells.md`, `Skills-&-Proficiencies.md`.
+
+### E14 — Armor XP after the encounter-pool retirement
+
+The per-action model is agreed, but armor, magic, and utility XP event/allocation rules remain open. Armor pages still refer to Skill XP Pool distribution. Retain their coverage weights as an authoring baseline; do not invent when armor XP is awarded.
+
+**Source pages:** `Skills-&-Proficiencies.md`, `Armor-Data-Model.md`, `Gear-Slots-&-Silhouette.md`, `Glossary.md`.
+
+### E15 — Pity counter semantics
+
+The prose resets on that tier, while the table says that tier or higher. It also mixes kills/chests and item drops; V1 can drop 1–2 items per enemy. Define reset comparison, counting event, threshold boundary, and progression-gated counters.
+
+**Source pages:** `Loot,-Drops-&-Economy.md`.
+
+### E16 — Set membership and jewelry slots
+
+Armor family tags are optional in the schema but every armor shell belongs to a family in loot text. Jewelry is listed as Amulet/Ring slots while allowing two of either. Clarify required-versus-optional family membership and generic jewelry-slot representation. Weapons and jewelry remain excluded from armor set bonuses.
+
+**Source pages:** `Armor-Data-Model.md`, `Gear-Slots-&-Silhouette.md`, `Affixes-&-Modularity.md`, `Loot,-Drops-&-Economy.md`.
+
+### E17 — Staff catalog wording
+
+The weapon default is a melee-delivered 100% Magic Staff. Other catalogs/examples describe Blunt/Magic. Distinguish the default from explicitly authored variants rather than silently changing damage classification or the canonical growth split.
+
+**Source pages:** `Skill-List.md`, `Weapon-Data-Model.md`, `Skills-&-Proficiencies.md`, `Abilities-&-Spells.md`.
+
+### E18 — Warding mitigation operation
+
+Warding is represented as magic_damage_taken -5% but explained as additive resistance counting toward each element's 75% cap. Specify the operation and generic-magic behavior so it cannot become an accidental extra multiplicative layer.
+
+**Source pages:** `Buffs-List.md`, `Ability-List.md`, `Status-Effects-Schema.md`.
+
+### E19 — Tag vocabulary and status ownership
+
+Some status examples use magic while the classification vocabulary uses magical. Preserve existing identifiers until a registry/migration decision. Define multi-source Refresh ownership, periodic snapshot-versus-dynamic scaling, and Marked source-specific attribution.
+
+**Source pages:** `Abilities-&-Spells.md`, `Affixes-&-Modularity.md`, `Status-Effects-Schema.md`, `Debuffs-List.md`.
+
+### E20 — GCD and cooldown values
+
+Concurrent GCD/personal cooldowns are agreed. 1.2 seconds remains the recorded GCD baseline; 1.0 is proposed. Reduced-GCD Skirmisher's Cut and existing movement/interrupt/counter exceptions need explicit review. The roughly one-minute guideline is not a hard cap; forced stealth's earlier 3–5 minute estimate remains under review.
+
+**Source pages:** `RTwP-Combat-Core.md`, `Prototypes.md`, `Ability-List.md`.
+
+### E21 — Documentation status and missing plans
+
+Some pages describe content as implemented or fully designed even though the game checkout currently contains only a README and detailed Directives/persistence remain open. Proposed editorial wording uses specified/scoped, and missing art/item-level pages are explicit outlines rather than invented complete designs.
+
+**Source pages:** `Prototypes.md`, `Ability-List.md`, `Home.md`, `Tactical-Directives.md`, `Hub-&-Persistence.md`.
+
+### E22 — V1 ability count
+
+There are 27 skill catalog entries, but Strong Strike appears under both Sword and Bow. Keep all entries; distinguish catalog entries from unique ability implementations when estimating work.
+
+**Source pages:** `Prototypes.md`, `Ability-List.md`.
+
+### E23 — Bare hands and support-skill descriptions
+
+The latest provisional hand-share table awards bare hands Dual Wield XP and fist-weapon/empty-hand Fencer XP. Older support descriptions say Dual Wield levels with two 1H weapons and Fencer with a 1H weapon or Unarmed plus an empty off-hand. Align the catalog with the distinction between an equipped fist weapon and virtual unarmed hands, while keeping the hand-share baseline provisional.
+
+**Source pages:** `Skill-List.md`, `Skills-&-Proficiencies.md`, `Gear-Slots-&-Silhouette.md`.
+
+### E24 — Universal ability skill-scope identity
+
+Borrowed Axe abilities retain Axe affix identity while training the equipped weapons. Universal Strong Strike has several weapon-skill unlock paths. Specify its authored scope identity and same-axis matching behavior so its multiple unlock paths do not accidentally create conflicting affix requirements.
+
+**Source pages:** `Ability-List.md`, `Abilities-&-Spells.md`, `Affixes-&-Modularity.md`.
+
+## Affix Concepts and Deferred Work
+
+- **Damage conversion details.** Physical-to-magic, magic-to-elemental, and related conversion effects are conceptual only. They are deferred until the ability/equipment balance pass.
+- **Club and Staff damage splits.** Whether Club defaults to Blunt/Magic, whether Staff defaults to Blunt/Magic, and how those splits interact with STR/WIS/INT scaling belong in [[Weapon Data Model]], not this page.
+- **LCK damage identity.** LCK is currently treated as a Critical Strike modifier, not a damage classification. True damage is not planned for V1.
+- **DPS meter.** Deferred. However, the engine must preserve damage attribution, source, classification, periodic vs. direct origin, and threat linkage so a future meter or breakdown tool does not require rebuilding the combat core.
+- **Crafting / reforge.** Deferred. Likely a V3 prototype focus if a hub-side compose/reforge fantasy emerges.
+- **Ability tagging pass.** After this page is settled, the same tag vocabulary can be applied to [[Ability List]] entries so abilities, affix blocks, and future gear effects speak the same language.
+
+## Enemy Open Questions
+
+- **Enrage timers:** See [[Enemy Behavior]].
+- **Enemy crit defaults:** currently enemies do not crit unless authored. Whether generated Anti-Crit or crit chance becomes standard for elites/bosses is a tuning question.
+- **Enemy LCK:** none. Luck remains a player-side stat.
+- **Search behavior depth:** how long enemies investigate last-known positions while all targets are Stealthed. Prototype-level detail.
+- **Boss CC Meter visibility:** visible bar vs. Perception-only reveal. UI decision.
+
+## Hub and Persistence Open Work
+
+- Save/load schema, versioning, migrations, and recovery.
+- Downing, death, injuries, failed-expedition consequences, and loot retention.
+- Recruitment and dismissal costs and safeguards.
+- Stash/inventory limits and expansion.
+- Training rates and permanent-growth treatment.
+- Detailed Hub Intel, factions, contracts, reputation, and trade interfaces.
+
+## Loot and Crafting Deferred Work
+
+- **Item Levels & Scaling:** How base shell numbers (armor rating, base damage) scale across level brackets. Gated on [[Enemy Overview]], which defines the enemy curve gear must keep pace with.
+- **DPS Meter / Damage Tracking:** Deferred. The engine must preserve damage attribution (source unit, ability, classification, periodic vs. direct, threat linkage) so a future meter or breakdown tool does not require rebuilding the combat core.
+- **Crafting / Reforge:** The existing structure is documented in [[Hub Economy & Crafting]]. Implementation is a V3 prototype focus.
+- **Set Balance Tuning:** Set bonus values and the "less than one Major swap" guardrail need playtest validation once armor sets are in the player's hands.
+
+## Directive Authoring Open Work
+
+The established rules define the philosophy, slot limit, and pause override. Evaluation priority, scheduling, condition/action schemas, target selection, retry rules, conflict handling, and the editing UI are not yet specified. Do not infer those rules from the existence of ten slots.

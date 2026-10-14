@@ -1,0 +1,102 @@
+[[Home]] > [[Hub Economy & Crafting]]
+
+# Hub Economy & Crafting
+
+This page owns Gold, salvage, materials, recipes, deterministic composition, crafters, vendor stock, and faction direction. Numeric prices, yields, and thresholds are tuning baselines.
+
+## The Economy
+
+### Gold
+
+Gold is the primary currency for Hub-side progression and convenience purchases.
+
+**Earning gold:**
+- Completing expedition objectives.
+- Finding hidden caches in expedition zones.
+- Selling unwanted items to the Hub Vendor at a flat, tier-based price (e.g., T1 = 10g, T2 = 25g, T3 = 75g, T4 = 200g, T5 = 500g). Exact values are tuning candidates.
+
+**Spending gold:**
+- **Hub upgrades:** Stash expansion, new expedition zone unlocks, Hub Intel upgrades (see [[Hub & Persistence]]).
+- **Skill catch-up training:** Instantly training a secondary skill up to 50% of the character's highest skill level (see [[Skills & Proficiencies]] → Hub Catch-Up Mechanics).
+- **Hub Vendor refresh:** Paying a "Scout Fee" to force an immediate restock of the vendor's inventory.
+- **Recipe purchases:** Buying block recipes and base shell recipes to unlock crafting knowledge (see Hub Crafting below).
+
+Gold is **not** used to buy crafting materials directly. Materials come from gameplay (expedition drops and salvage).
+
+### Salvage
+
+Unwanted composed items (T1–T5) can be broken down at the Hub into **Crafting Scraps**, a generic crafting currency.
+
+- Salvage is the primary way to clean up inventory and turn duplicate or off-spec drops into crafting progress.
+- The scrap yield is tier-based (e.g., T1 = 5 scraps, T3 = 30 scraps, T5 = 100 scraps). Exact values are tuning candidates.
+- Salvage does not return specific expedition materials. It returns generic scraps only.
+- T0 base shells can also be salvaged, but their yield is low (they are already nearly raw materials).
+
+### Expedition Materials
+
+Specific materials drop from enemies, chests, and expedition objectives. These are tied to zones and enemy types, not to character builds.
+
+- *Examples:* Goblin Ears, Ember Cores, Shadowweave Threads, Iron Ingots, Bone Fragments.
+- Expedition materials are used in crafting (forging base shells and affix blocks) and in faction contract turn-ins (see [[Hub & Persistence]]).
+- Material drop rates and quantities are tuning candidates.
+- **No node gathering.** There are no mining nodes or herb bushes in expedition zones. Materials come from combat and exploration rewards, not from stopping to pick plants. This preserves combat pacing (see [[Design Principles]] → Deliberate Pacing).
+
+### Recipes
+
+Recipes unlock crafting knowledge. They are purchased with **Gold** from the Hub Vendor or earned as faction reputation rewards.
+
+- A recipe teaches a Hub crafter NPC how to forge a specific base shell or affix block.
+- Buying a recipe does not craft the item. The player still needs the required Crafting Scraps and Expedition Materials.
+- This makes Gold a **progression currency** (unlocking knowledge) while Expedition Materials remain the **gameplay currency** (doing the work).
+- Recipe prices scale with block tier and complexity. Exact prices are tuning candidates.
+
+## Hub Crafting (Deterministic Composition)
+
+Hub crafting is the **deterministic** counterpart to random drops. Where drops are a surprise, crafting is a plan. The player decides exactly what they want to build and assembles it from known components.
+
+### Crafting Flow
+
+1. **Forge a T0 base shell.** Cost: Crafting Scraps + basic Expedition Materials. Result: a clean base shell of the player's choice (e.g., T3 Cold-Iron Breastplate, 0 blocks).
+2. **Forge an affix block.** Cost: Crafting Scraps + specific Expedition Materials (e.g., Ember Cores). Result: a specific, fully authored affix block (e.g., the Emberbrand Major block). The player must know the recipe.
+3. **Compose the item.** The player snaps the forged block onto the forged base shell. Result: a complete item (e.g., T3 Cold-Iron Breastplate of Embers). Composition produces the selected components without randomness.
+
+### Static Hub Crafter NPCs
+
+The Hub has three static crafter NPCs: a **Blacksmith** (weapons and heavy armor), a **Tailor** (light and medium armor, cloth, jewelry), and a **Woodworker** (staves, bows, crossbows, shields). These are **not** recruited party members. They are permanent Hub fixtures.
+
+- The player does not swap them out. Crafting does not remove recruits from the party roster.
+- Each crafter has a **Crafting Level** that increases every time the player uses them to forge a base, craft a block, or compose an item.
+- Crafting Level gates what the crafter can build:
+  - Level 1: T1 and T2 bases and blocks.
+  - Level 5: T3 bases and blocks.
+  - Level 10: T4 bases and blocks.
+  - Level 15: T5 bases and blocks.
+- Exact level thresholds are tuning candidates.
+- The three crafter specializations (Blacksmith / Tailor / Woodworker) are provisional. The exact split of which item types belong to which crafter will be finalized during Hub implementation.
+
+### Why Crafting Matters
+
+- **Endgame determinism.** Random drops are exciting for discovery and leveling. Crafting is how the player builds their final, optimized gear. The two systems complement each other: drops provide materials and inspiration; crafting provides control.
+- **Every drop is useful.** Even a duplicate T2 sword the player doesn't want becomes Crafting Scraps, which become a T4 block for their endgame build. There is no "vendor trash" in the emotional sense; everything feeds progress.
+- **Systems mastery reward.** A player who understands the block system, the tag taxonomy, and the crafting flow can plan their build precisely. This is the [[Design Principles]] → Engineering Satisfaction pillar in action.
+
+## Hub Vendor
+
+The Hub Vendor sells a rotating stock of **fully authored items** (complete items with specific blocks already composed, not raw materials).
+
+- **Restock schedule:** The vendor's inventory refreshes automatically on a schedule (e.g., after every 2 completed expeditions). The exact schedule is a tuning candidate.
+- **Paid refresh:** The player can pay a Gold "Scout Fee" to force an immediate restock at any time. This is a Gold sink for players who want to check the vendor more often.
+- **Inventory composition:** The vendor's stock is a curated, authored list of items appropriate to the player's current progression bracket. It is not randomly generated. The designer controls what can appear.
+- **Recipe purchases:** The vendor also sells block recipes and base shell recipes for Gold. These are permanent unlocks, not consumables.
+
+## Factions
+
+Factions are **tabled** for now. They will be designed in [[Hub & Persistence]].
+
+**Current direction (not locked):**
+- Three factions (working names: Faction A, Faction B, Faction C).
+- Factions are tied to expedition regions and enemy types, not to build archetypes. A mage should not be excluded from Faction A because it favors warriors.
+- Factions provide expedition contracts that reward Expedition Materials and reputation.
+- Faction reputation unlocks unique base shells, exclusive affix blocks, and Hub upgrades.
+- Each faction favors a different **universal utility category** that every build wants (e.g., mobility, survivability, resource efficiency), not a damage type or stat. This ensures every build benefits from every faction.
+- Exact faction identities, names, reward tables, and reputation curves are deferred to [[Hub & Persistence]].

@@ -1,47 +1,32 @@
-[[Home]] > [[Classless Characters]] > [[Core Stats & Progression]]
+[[Home]] > [[Core Stats & Progression]]
 
 # Core Stats & Progression
 
-This page defines the core attributes, damage types, and defensive proficiencies that govern combat efficacy and character growth.
+> **Review note:** The source reference table and claimed exact closed form do not agree with the discrete growth recurrence. See [[Open Questions]]. Preserve the reference values as unverified until a mathematical baseline is selected.
+
+This page owns the seven core attributes, inherent/effective stat distinction, and permanent character growth. Damage resolution and armor proficiency have separate owners.
 
 ## The Core Stat Array
 
-All characters are governed by seven core stats.
+Characters use seven core stats.
 
-- **STR (Strength):** Governs Physical Power. Damage scaling is determined by the equipped weapon item's authored 70/30 profile (see [[Weapon Data Model]]). The Sword skill's default profile is 70 STR / 30 DEX; individual items may deviate. STR also feeds the Sword skill's Growth Split for `accumulated_skill_bonus`.
-- **DEX (Dexterity):** Governs Precision. Damage scaling is determined by the equipped weapon item's authored 70/30 profile. The Dagger skill's default profile is 70 DEX / 30 AGI; individual items may deviate. DEX also feeds the Dagger skill's Growth Split for `accumulated_skill_bonus`.
-- **VIT (Vitality):** Governs Maximum Health.
-- **AGI (Agility):** Governs Dodge Chance (Avoidance). Protects against both Physical Attacks and Projectile Magic. *(Note: Base movement speed is static for all characters to preserve RTwP tactical positioning; AGI does not increase movement speed).*
-- **INT (Intellect):** Governs Maximum Mana capacity and Magic Damage (including Magical DoTs).
-- **WIS (Wisdom):** Governs Mana Regeneration rate, Healing Amount (including HoTs), and **Magic Resistance** (Mitigation against elemental damage).
-- **LCK (Luck):** Governs **Critical Strike Chance** universally. Applies to physical attacks, magical spells, DoTs, and HoTs. LCK does not create a separate damage classification; an LCK-scaling source still deals its authored physical or magical damage.
+| Stat | Name | Function and related rules |
+| --- | --- | --- |
+| STR | Strength | Governs Physical Power. Damage scaling is determined by the equipped weapon item's authored 70/30 profile (see [[Weapon Data Model]]). The Sword skill's default profile is 70 STR / 30 DEX; individual items may deviate. STR also feeds the Sword skill's Growth Split for `accumulated_skill_bonus`. |
+| DEX | Dexterity | Governs Precision. Damage scaling is determined by the equipped weapon item's authored 70/30 profile. The Dagger skill's default profile is 70 DEX / 30 AGI; individual items may deviate. DEX also feeds the Dagger skill's Growth Split for `accumulated_skill_bonus`. |
+| VIT | Vitality | Governs Maximum Health. |
+| AGI | Agility | Governs Dodge Chance (Avoidance). Protects against both Physical Attacks and Projectile Magic. *(Note: Base movement speed is static for all characters to preserve RTwP tactical positioning; AGI does not increase movement speed).* |
+| INT | Intellect | Governs Maximum Mana capacity and Magic Damage (including Magical DoTs). |
+| WIS | Wisdom | Governs Mana Regeneration rate, Healing Amount (including HoTs), and **Magic Resistance** (Mitigation against elemental damage). |
+| LCK | Luck | Governs **Critical Strike Chance** universally. Applies to physical attacks, magical spells, DoTs, and HoTs. LCK does not create a separate damage classification; an LCK-scaling source still deals its authored physical or magical damage. |
 
-## Accuracy and Mitigation
+## Inherent vs. Effective Stats
 
-To ensure fairness and eliminate "gearing taxes", Accuracy and Mitigation are decoupled from the core stat array.
+To protect the leveling curve from being distorted by loot, stats are split into two categories:
+- **Inherent Stats:** The character's "flesh and blood" baseline. This is the sum of their `stat_base` and all accumulated `stat_growth`.
+- **Effective Stats:** The character's Inherent Stats PLUS all bonuses from gear, buffs, and passives. Effective Stats are used for all combat calculations (damage, mitigation, etc.), but **only Inherent Stats** are used in the leveling growth formula.
 
-- **Accuracy (Chance to Hit):** Derived entirely from **Skill Level**. A character with Level 30 *Sword* has 30 Accuracy; a character with Level 30 *Fire Magic* has 30 Accuracy when casting direct Fire spells. This rolls against the target's AGI (Dodge).
-- **Status Application:** To eliminate "Double-RNG", statuses do not have a separate proc chance. If an ability explicitly states it applies a status "On Hit" (e.g., a Fireball applying Burn), the status is guaranteed to apply as long as the attack successfully bypasses the target's Dodge.
-
-## Damage Types & Split Calculation
-
-Damage and mitigation are split into **Physical** and **Elemental** categories.
-
-- **Physical Types:** Slash, Pierce, Blunt.
-- **Elemental Types:** Fire, Frost, Lightning, Holy, Nature, Dark.
-- **No Damage Immunities:** Enemies may have high Resistances or Vulnerabilities to specific damage types, but they are **never 100% immune** to damage. (Only Crowd Control and Status Effects may possess 100% Immunity or Thresholds).
-- **Hybrid Weapons & Split Calculation:** Many weapons deal hybrid damage (e.g., a Sword might deal 70% Slash / 30% Pierce). To prevent hybrid weapons from trivializing the damage type system, the combat engine uses **Split Calculation**. The base damage is divided into separate "pockets" based on the weapon's percentages, and enemy resistances/vulnerabilities are applied to each pocket individually. This makes hybrid weapons reliable "generalist" tools, while 100% pure-damage weapons (like a 100% Blunt Hammer) serve as specialized "boss-killers" against vulnerable enemies.
-- **Mitigation:** Physical damage is mitigated by **Armor** (gained from gear and Heavy Armor proficiency). Elemental damage is mitigated by **Magic Resistance** (governed by the WIS stat).
-
-## Armor Proficiencies & Anti-Crit
-
-Because VIT only governs Health, survivability and specialized mitigation are handled by a character's proficiency in their equipped armor type. All armor skills grant a scaling amount of **Anti-Crit** (Crit Reduction) to prevent specialized builds from being instantly deleted by critical strikes.
-
-- **Heavy Armor:** Grants scaling **Armor Rating** (Physical Mitigation) and Anti-Crit.
-- **Medium Armor:** Grants scaling **Maximum Health** bonuses and Anti-Crit.
-- **Light Armor:** Grants scaling **Evasion (Bonus Dodge Chance)** and Anti-Crit. Enables the Dodge Tank archetype when paired with high AGI, and provides excellent survivability for spellcasters.
-
-## Stat Progression & Growth
+## Growth Principles
 
 Character progression is designed to create meaningful choices regarding party composition and long-term investment.
 
@@ -52,3 +37,38 @@ Every recruit possesses a set of Base Stats upon hiring. These base stats dictat
 ### Skill-Driven Stat Growth
 Stat growth is directly influenced by a character's active skill investments. Equipping and using specific [[Skills & Proficiencies]] grants minor, targeted stat growth bonuses per level.
 - *Example:* Using the *Sword* skill (Growth Split: 70 STR / 30 DEX) permanently increases the character's inherent STR and DEX growth every time they level up, regardless of whether the specific sword item they're holding deviates from the default damage profile.
+
+## Growth Formula
+
+- `stat_growth = (stat_base × 1.0 ÷ (stat_current + 5)) + accumulated_skill_bonus`
+- **`stat_base`:** The innate foundation of the character in that stat, established at hire/creation. This never changes. (Min: 3, Max: 10).
+- **`stat_current`:** The character's **Inherent Stat** value right now, before the level-up. (Gear bonuses are strictly excluded).
+- **`stat_growth`:** The exact amount added to `stat_current` upon leveling up.
+- **`accumulated_skill_bonus`:** The permanent, non-decaying sum of all historical **combat-earned** skill investments linked to this stat, split by the **skill's canonical Growth Split** (not the item's damage profile). See [[Skill List]] for each skill's split.
+
+### Skill Permanence & The Veteran Advantage
+Skill levels earned in combat are permanent. The `accumulated_skill_bonus` granted by an earned skill is permanently added to the character's growth pool, **even if they unequip the weapon or switch to a different skill** (including Unarmed/Fists).
+- **Weighted Split:** The bonus is split by the skill's Growth Split. If Sword scales 70 STR / 30 DEX, earning Sword Level 10 grants a permanent +0.035 STR and +0.015 DEX per level-up.
+- **Earned vs. Bought:** To prevent meta-gaming (e.g., buying throwaway skills just to boost growth rates), **Hub Catch-Up Training does NOT grant the permanent `accumulated_skill_bonus`.** Bought skill levels grant all combat benefits (Accuracy, Damage Scaling, Unlocked Abilities), but they do not alter the character's innate, long-term biological growth curve. Permanent growth bonuses come from combat-earned skill levels.
+- **Deferred:** A reset or respec mechanic interacting with earned vs. bought skill levels may be explored in a future design pass.
+
+### New Hire Minimums
+- **Stat Floor:** No `stat_base` can be generated lower than **3**.
+- **Stat Ceiling:** No `stat_base` can be generated higher than **10**.
+- **Total Pool Minimum:** The sum of all 7 `stat_base` values must be at least **28**.
+
+Exact reference curve (closed-form: `stat(t) = sqrt(2 × stat_base × t + (stat_base + 5)^2) - 5`):
+
+| Level | STR(8) | DEX(6) | VIT(7) | AGI(9) | INT(3) | WIS(4) | LCK(5) |
+|---|---|---|---|---|---|---|---|
+| 1 | 8.0 | 6.0 | 7.0 | 9.0 | 3.0 | 4.0 | 5.0 |
+| 10 | 13.1 | 10.8 | 12.0 | 14.3 | 7.2 | 8.5 | 9.9 |
+| 20 | 17.1 | 14.8 | 16.2 | 18.7 | 10.2 | 11.9 | 13.7 |
+| 30 | 20.5 | 18.1 | 19.7 | 22.4 | 12.8 | 14.9 | 17.0 |
+| 40 | 23.4 | 21.0 | 22.8 | 25.6 | 15.1 | 17.4 | 19.9 |
+| 50 | 26.1 | 23.6 | 25.6 | 28.5 | 17.2 | 19.7 | 22.6 |
+*(Note: A base 10 stat reaches ~30.0 at level 50).*
+
+## Related Pages
+
+[[Derived Stats]], [[Skill List]], [[Tuning & Validation]], [[Combat Resolution]]

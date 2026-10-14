@@ -2,13 +2,15 @@
 
 # Prototypes
 
-This page tracks the scope, goals, and feature sets for each major prototype build of **Classless Dungeon**. Prototypes are designed to validate specific pillars of the game before moving on to content expansion. 
+> **Review note:** The appended loot-page scope conflicts with the main roadmap on smart weighting and some later features. Both source statements are retained and flagged in [[Open Questions]].
 
-Features listed under "Benched" for a specific prototype are fully designed in the wiki but intentionally excluded from that build's Godot scope to maintain focus.
+This page tracks the scope, goals, and feature sets for each major prototype build of **Classless Dungeon**. Prototypes are designed to validate specific pillars of the game before moving on to content expansion.
+
+Features listed under "Benched" are excluded from that build's Godot scope. Some have only a documented direction; their implementation details remain open.
 
 ## V1 Prototype: The Math & Mechanics Sandbox
 
-**Goal:** Prove the core combat math, RTwP feel, resource flow, and basic loot loop. 
+**Goal:** Prove the core combat math, RTwP feel, resource flow, and basic loot loop.
 **Party Control:** Manual only. The player controls all party members directly via the hotbar and pause menu. No Tactical Directives.
 
 ### In Scope (Must Build)
@@ -19,7 +21,7 @@ Features listed under "Benched" for a specific prototype are fully designed in t
 *   **Status Effects:** Periodic effects (Burn, Bleed), mitigation modifiers (Fortify, Aura of Warding), and control states (Stun, Slow, Stealthed, Marked).
 *   **V1 Enemy Dummies:** Four hand-authored test enemies (Ironclad Brute, Ember Caster, Skittering Swarm, Pack Alpha) with fixed flat stats for deterministic math validation. The snapshot generator is not used in V1.
 *   **Loot Drop Engine:** Bounded procedural generation. Enemies drop T1/T2 items assembled from the 3 V1 seed blocks (Keen Edge, Emberbrand, Warden's Focus) and basic base shells. Pure random rolls from the curated pool.
-*   **Basic Hub Economy:** 
+*   **Basic Hub Economy:**
     *   **Hub Vendor:** Static list of 5 fully authored items purchasable with Gold.
     *   **Gold:** Earned by selling items; spent at the vendor.
     *   **Salvage (Backend Hook Only):** A debug button to destroy an item and increment a global "Scraps" integer. No UI, just testing the data hook for V2.
@@ -44,7 +46,7 @@ Features listed under "Benched" for a specific prototype are fully designed in t
 ### In Scope (Must Build)
 *   **Tactical Directives:** Condition/Action logic slots, threat evaluation, and autonomous ability usage.
 *   **Party Snapshot Enemy Generator:** Running average of party Effective Stats (inherent + gear + passives, no buffs), frozen at expedition load, with archetype multipliers, zone tier multipliers, and Gear Damping Weight.
-*   **Hub Crafting Bench:** 
+*   **Hub Crafting Bench:**
     *   Forge T0 Base Shells using Scraps + basic Materials.
     *   Forge Affix Blocks using Scraps + specific Expedition Materials.
     *   Deterministic composition (snapping blocks to shells).
@@ -75,3 +77,27 @@ Features listed under "Benched" for a specific prototype are fully designed in t
 *   **Full Enemy Roster:** Boss mechanics, CC thresholds, enemy Tactical Directives, and vulnerability/resistance matrices.
 *   **Art & Audio Pass:** PS1-style aesthetic implementation, telegraph readability, combat log audio cues, and atmospheric sound design.
 *   **Item Levels & Scaling:** Finalizing the mathematical curves that tie base shell stats to the enemy threat curve.
+
+## Loot Page Scope Statements — Conflict Retained
+
+The V1 prototype tests the core combat loop. Loot and economy are included only in the minimum form needed to validate that items drop, can be equipped, and feed the combat math.
+
+### In V1
+
+- **Drop engine:** Enemies drop 1–2 items on death using bounded procedural generation. Items are T1–T2, assembled from the V1 seed blocks (Keen Edge, Emberbrand, Warden's Focus) and a small pool of authored base shells.
+- **Smart weighting:** The 30–50% bias toward the party's per-action skill XP activity is active. Tunable via `TuningConfig`.
+- **Salvage:** A simple button in the Hub inventory screen. Destroys the item, adds +10 Crafting Scraps to a global integer. No UI complexity. No per-item breakdown display.
+- **Hub Vendor:** A static list of 5 fully authored items, purchasable with Gold. No restock schedule, no paid refresh, no recipes. Just a fixed shop for the prototype.
+- **Gold:** Earned by selling items to the vendor (flat tier-based price). Spent at the vendor. No other Gold sinks in V1.
+- **T0 base shells:** Drop occasionally from enemies to test the base-shell data model. Not craftable in V1.
+
+### Benched (V2/V3)
+
+- **Hub Crafting Bench:** Forging T0 bases, crafting blocks, and composing items. Requires crafting UI, recipe system, material inventory, and crafter NPC implementation.
+- **Factions and Contracts:** Requires faction UI, contract system, reputation tracking, and faction reward tables.
+- **Tiered Pity Timers:** V1 uses basic drop rates without pity protection. Pity timers are added once playtest data shows how drop feel lands.
+- **Gold-based Recipe Purchasing:** Waits until the Crafting Bench is built.
+- **Crafter Leveling:** Static NPCs in V1. Crafting XP and tier gating are added with the Crafting Bench.
+- **Paid Vendor Refresh:** V1 vendor is static. Time-based and paid refresh are added once the vendor has a meaningful rotating stock.
+- **Signature Blocks and Signature Sets:** Structurally locked, mechanically deferred.
+- **Base Shell Variants:** V1 uses a single bracket of base shells. Variants (Iron → Cold-Iron → True-Iron) are added once multiple level brackets exist.

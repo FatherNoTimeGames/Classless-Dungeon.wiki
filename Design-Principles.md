@@ -2,16 +2,16 @@
 
 # Design Principles
 
-This page defines the non-negotiable creative and systemic tenets of **Classless Dungeon**. All design decisions, feature requests, and content additions must align with these principles. If a proposal conflicts with them, it requires explicit justification and team consensus to proceed.
+These principles govern design and content decisions. Departures require explicit justification and team agreement.
 
-- **Systems Mastery Over Narrative:** The primary player satisfaction comes from understanding, optimizing, and executing interlocking systems—not from story beats or character arcs. Lore serves context, not motivation.
-- **Transparency Over Mystery:** All mechanics, probabilities, and Tactical Directives (including enemy patterns) are inspectable and predictable. Hidden RNG or opaque formulas undermine strategic planning. Players lose because their logic was flawed, not because the game cheated.
-- **Engineering Satisfaction Over Power Fantasy:** Victory feels earned through preparation and tactical execution, not stat inflation or gear score checks. The joy is in seeing a well-designed plan succeed under pressure.
-- **Deliberate Pacing:** Combat rewards reading telegraphs, managing cooldowns, and positioning—not twitch reflexes. RTwP Combat Core exists to enable thoughtful decision-making, not to mask arcade mechanics.
-- **Meaningful Failure:** Loss has consequences (Hub & Persistence, lost loot), but rarely destroys progress. Tension arises from protecting valuable builds, not from permadeath anxiety. Recovery is always possible, but costly.
-- **Manageable Frustration & Fair Balance:** Difficulty should feel like a fair puzzle, not an arbitrary wall. Because failure carries weight, systems must be rigorously balanced and transparent. When players lose, they should understand exactly why and feel motivated to adjust their strategy or Directives, rather than feeling cheated by opaque mechanics, punishing RNG, or unfair enemy tuning.
-- **Build Expression Through Constraints:** Roles emerge from Equipment & Build Synergy, skills, and Directive combinations—not class labels. Limitations (resource pools, GCD, slot counts) force meaningful trade-offs that define identity.
-- **Party AI as an Extension of Player Intent:** Tactical Directives are blank slates that execute player-defined logic flawlessly. Their behavior reflects the player’s strategic vision; failures indicate flawed programming, not AI incompetence.
-- **PS1 Grit ≠ Jank:** Low-poly visuals and textured surfaces evoke atmosphere, not technical deficiency. Silhouettes, telegraphs, and UI elements must be high-contrast and instantly readable. Visual clarity trumps nostalgic authenticity. See Art & Audio Direction.
-- **Readability Trumps Realism:** Every visual and audio cue must communicate actionable information. AoE indicators, cast bars, status icons, and combat log entries are prioritized over environmental detail or particle effects.
-- **Silence & Atmosphere Over Exposition:** Blank-slate recruits and minimal dialogue reinforce the “systems-first” focus. Environmental storytelling, ambient sound, and mechanical feedback carry tone—not voice lines or cutscenes.
+- **Systems Mastery Over Narrative:** Prioritize understanding, optimizing, and executing interacting systems. Lore provides context rather than the main motivation.
+- **Transparency Over Mystery:** Make mechanics, probabilities, Tactical Directives, and enemy patterns inspectable and predictable. Avoid hidden RNG and opaque formulas.
+- **Engineering Satisfaction Over Power Fantasy:** Reward preparation and tactical execution rather than stat inflation or gear-score gates.
+- **Deliberate Pacing:** Reward reading telegraphs, managing cooldowns, and positioning. RTwP supports considered decisions rather than twitch-dependent combat.
+- **Meaningful Failure:** Failure can cost loot and resources but should rarely erase progress. Preserve valuable builds; avoid permadeath-driven anxiety. Recovery remains possible and costly. See [[Hub & Persistence]].
+- **Manageable Frustration & Fair Balance:** Make difficulty a fair, understandable systems problem. Balance rigorously because losses have consequences. Explain failures so players can revise strategy and Directives.
+- **Build Expression Through Constraints:** Derive roles from equipment, skills, and Directives. Resource pools, GCD, and slot limits create meaningful trade-offs.
+- **Party AI as an Extension of Player Intent:** Execute valid player-authored logic reliably. Strategic failures should reveal problems in the plan rather than unreliable AI execution.
+- **PS1 Grit ≠ Jank:** Use low-poly visuals and textured surfaces without sacrificing technical quality. Keep silhouettes, telegraphs, and UI high-contrast and readable. See [[Art & Audio Direction]].
+- **Readability Trumps Realism:** Every visual/audio cue must communicate actionable information. Prioritize AoE indicators, cast bars, status icons, and logs over scenery and particles.
+- **Silence & Atmosphere Over Exposition:** Use blank-slate recruits and minimal dialogue. Convey tone through environments, ambient sound, and mechanical feedback rather than voice lines or cutscenes.

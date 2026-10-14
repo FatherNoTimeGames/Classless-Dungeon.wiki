@@ -2,7 +2,7 @@
 
 # Hub & Persistence
 
-The Hub is the between-expedition base for party management, equipment, training, information gathering, and trade. This page records the functions specified in the revised project export. Detailed persistence, recovery, and interface rules remain open.
+The Hub is the between-expedition base for party management, equipment, training, information gathering, and trade. The functions below define the current Hub scope. Detailed persistence, recovery, and interface rules remain open.
 
 ## Core Functions
 
@@ -11,7 +11,7 @@ The Hub is the between-expedition base for party management, equipment, training
 - **Ability Mastery:** Learn discovered abilities and spend Ability Points. This is also available mid-run through the Character Sheet; the Hub is not an exclusive learning gate. See [[Abilities & Spells]].
 - **Training Grounds:** Recruits left behind can passively gain Skill XP in a chosen weapon or armor skill. See [[Skills & Proficiencies]].
 - **Hub Intel Upgrades:** Gather general information about mission enemies before departure. Perception supplies individual-enemy information in a mission. See [[Skills & Proficiencies]].
-- **Vendor / Trade:** Buy and sell equipment and manage the Hub economy. Specific trade interactions remain to be designed; no multiplayer trading system is specified. See [[Loot, Drops & Economy]].
+- **Vendor / Trade:** Buy and sell equipment and manage the Hub economy. Specific trade interactions remain to be designed; no multiplayer trading system is specified. See [[Loot Overview]].
 
 ## Party Swapping
 
@@ -27,11 +27,11 @@ When any active party member is swapped in the Hub, immediately recalculate the 
 - Retain the Gear Damping Weight (provisional default 0.5).
 - Use the updated anchor for the next expedition. Do not change enemies in an ongoing expedition.
 
-Full generation rules live in [[Enemy Design & Threat]]. The capture timeline and running-average window for an unchanged roster remain open.
+Full generation rules live in [[Enemy Overview]]. The capture timeline and running-average window for an unchanged roster remain open.
 
 ## Training Grounds
 
-Assign recruits outside the active expedition party to a chosen weapon or armor skill. They gain Skill XP while the active party is away. Training rates and the interaction of idle training with permanent combat-earned growth bonuses require a separate design decision. Paid catch-up limits and earned-versus-bought growth rules remain in [[Skills & Proficiencies]] and [[Stat Math & Derived Values]].
+Assign recruits outside the active expedition party to a chosen weapon or armor skill. They gain Skill XP while the active party is away. Training rates and the interaction of idle training with permanent combat-earned growth bonuses require a separate design decision. Paid catch-up limits and earned-versus-bought growth rules remain in [[Skills & Proficiencies]] and [[Derived Stats]].
 
 ## Prototype Scope
 
@@ -41,11 +41,6 @@ Assign recruits outside the active expedition party to a chosen weapon or armor 
 
 See [[Prototypes]] for the authoritative build scope. Listing a planned Hub function here does not automatically add it to V1.
 
-## Open Design Work
+## Related Pages
 
-- Save/load schema, versioning, migrations, and recovery.
-- Downing, death, injuries, failed-expedition consequences, and loot retention.
-- Recruitment and dismissal costs and safeguards.
-- Stash/inventory limits and expansion.
-- Training rates and permanent-growth treatment.
-- Detailed Hub Intel, factions, contracts, reputation, and trade interfaces.
+[[Classless Characters]], [[Enemy Generation]], [[Hub Economy & Crafting]], [[Open Questions]]

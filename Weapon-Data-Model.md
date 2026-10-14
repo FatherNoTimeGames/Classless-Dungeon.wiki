@@ -1,8 +1,8 @@
-[[Home]] > [[Equipment & Build Synergy]] > [[Weapon Data Model]]
+[[Home]] > [[Weapon Data Model]]
 
 # Weapon Data Model
 
-This page defines the authored properties of every weapon item. Weapons are the primary source of auto-attack damage and the vehicle for physical and magical damage type expression. All values below are **provisional starting points** for prototype tuning and live in `TuningConfig` per [[Stat Math & Derived Values]].
+This page defines the authored properties of every weapon item. Weapons are the primary source of auto-attack damage and the vehicle for physical and magical damage type expression. All values below are **provisional starting points** for prototype tuning and live in `TuningConfig` per [[Derived Stats]].
 
 ## Authored Properties (Per Item)
 
@@ -11,11 +11,11 @@ Every weapon item carries the following authored fields:
 - **Weapon Type:** Determines which Weapon Skill levels on use (e.g., Sword, Dagger, Bow, Club, Staff). See [[Skill List]].
 - **Use Case:** 1-Handed or 2-Handed. Determines which Support Skills level concurrently.
 - **Base Damage Range:** The raw damage window before stat scaling (e.g., 10–15). Authored per item. Starting points below.
-- **Damage Type Split:** The percentage breakdown of physical and/or magical damage types (e.g., 70% Slash / 30% Pierce, or 70% Blunt / 30% Magic). Resolved via Split Calculation (see [[Core Stats & Progression]]). A weapon may deal magical damage on auto-attack, but auto-attacks never apply status effects.
+- **Damage Type Split:** The percentage breakdown of physical and/or magical damage types (e.g., 70% Slash / 30% Pierce, or 70% Blunt / 30% Magic). Resolved via Split Calculation (see [[Combat Resolution]]). A weapon may deal magical damage on auto-attack, but auto-attacks never apply status effects.
 - **Stat Scaling Profile:** A 70/30 split determining which stats drive damage. Defaults to the weapon type's canonical split from [[Skill List]], but individual items may deviate. Every weapon always uses a 70/30 stat scaling profile; only which stats occupy the 70 and 30 slots may vary.
 - **Auto-Attack Speed:** Seconds per swing on the independent auto-attack timer. Does not interact with the GCD. Authored per item; defaults below.
 
-**Set exclusion:** Weapons carry **no Set Family Tag**. Sets are an armor-only phenomenon (see [[Affixes & Modularity]] → Set Bonuses via Base Families); a weapon's full identity lives in its base shell + blocks.
+**Set exclusion:** Weapons carry **no Set Family Tag**. Sets are an armor-only phenomenon (see [[Gear Slots & Silhouette]] → Set Bonuses via Base Families); a weapon's full identity lives in its base shell + blocks.
 
 ## Damage Type and Scaling Defaults
 
@@ -101,6 +101,20 @@ Individual items may deviate (e.g., a "Swift Rapier" at 0.7s, a "Colossal Maul" 
 | Crossbow | 18–26 | Burst ranged; slow |
 | Greatsword (2H) | 18–26 | Slow, big per-hit; 2H skill adds 10–15% on top |
 | Wand | 6–10 | Caster filler; 100% Magic; intentionally low DPS compared to spells |
+
+## Auto-Attack Simulation Rules
+
+Every unit has a default **Auto-Attack** using their equipped weapon, or the Unarmed/Fists skill if unarmed.
+
+- **Universal Toggleable Ability:** Auto-Attack is a universal ability. It can be assigned to the hotbar like any other ability.
+- **Toggle Behavior:** Right-clicking an enemy with mouse, or using the controller engage input, toggles Auto-Attack on against that target. Disengaging, losing range, or gaining Stealthed toggles Auto-Attack off.
+- **Cost:** 0 Stamina, 0 Mana.
+- **GCD:** Auto-attacks do **not** trigger or respect the GCD. They run on the weapon's independent auto-attack timer.
+- **Damage:** 100% of the equipped weapon's base damage range, scaled by that weapon's authored 70/30 stat profile. Formula: `base_damage × (0.7 × primary_stat/10 + 0.3 × secondary_stat/10)`. (Provisional; see [[Weapon Data Model]].)
+- **Status Effects:** Auto-attacks deal the weapon's authored damage type(s) but do **not** apply status effects. Status effects come exclusively from abilities, consumables, and explicit effects. A weapon may deal Fire damage on auto-attack without applying Burn; Burn comes from a Fire Magic ability.
+- **Movement:** Movement does **not** cancel or pause the auto-attack timer while Auto-Attack is enabled.
+- **Skill XP:** A qualifying auto-attack awards an interval-normalized per-action XP budget distributed by equipped hands, including Unarmed/Fists. An executed attack that misses through hit/evasion resolution still earns XP; a failed, cancelled, or ineffective action does not. See [[Skill XP]] for eligibility and hand-share allocation. The old encounter-wide contribution threshold no longer gates these awards.
+- **Stealth Interaction:** Any Auto-Attack that deals damage breaks Stealthed. Gaining Stealthed disables Auto-Attack. Auto-Attack remains disabled while the unit is Stealthed. Removing Stealthed does not automatically re-enable Auto-Attack.
 
 ## Auto-Attack Rules
 
