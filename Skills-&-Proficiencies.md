@@ -47,7 +47,7 @@ Abilities that perform general functions are designed to be as universally appli
 
 ## Information Gathering: Cartography, Hub Intel, and Perception
 
-The [[Encyclopedia]] is always accessible, with entries unlocked through encounters. [[Cartography]] passively records map discovery and progressively records enemy knowledge; its levels qualify the player for [[Hub Intel]] upgrades. Intel begins with no information and expands through general properties, mission rosters, abilities/boss information, and boss mechanics. The complete progression belongs to Cartography.
+The [[Encyclopedia]] is always accessible, with entries unlocked through encounters. [[Cartography]] directly unlocks recording, retains encounter history for eligible retroactive population, and develops map knowledge. Its levels qualify [[Hub Intel]] upgrades, which control pre-mission forecasts rather than recording permission. The working sequence places Attack Types first, followed by defensive profiles, mission rosters, abilities/boss information, and boss mechanics; a levelled Intel skill with two-option passive choices remains a proposal in [[Hub Intel]].
 
 - **Perception (character-owned):** Detects traps, false walls, and similar environmental features. Instant enemy-stat inspection is removed. Detailed detection abilities, XP, and how discoveries enter the shared map remain open. Earlier Mark Target/Weak Point Analysis entries require review against this detection direction; they are not silently removed.
 - **Hub Intel (Hub-owned):** Provides progression-gated information before departure; it is no longer permanently restricted to general information.

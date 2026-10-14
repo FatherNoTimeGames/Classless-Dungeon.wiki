@@ -152,10 +152,13 @@ These examples are not final text strings, but the log should be able to communi
 
 All significant enemy actions and player abilities must communicate intent clearly. Readability trumps realism.
 
+**Invariant rule:** No skill or other mechanic modifies telegraphs. Cartography, Intel, Lore, gear, statuses, and progression cannot improve, degrade, hide, or add information to a live telegraph. Each authored action must communicate its actual behavior consistently, independent of player knowledge.
+
 - **AoE Indicators:** High-contrast shapes such as circles, cones, and rectangles.
 - **Threat Colors:** Warning states and imminent states should be visually distinct.
 - **Occlusion:** Important telegraphs should render clearly even when partially behind terrain.
 - **Audio Support:** Telegraphs should include audio cues where helpful.
+- **Modifier reconciliation:** Existing cast-time and AoE-radius modifiers require a design check against the invariant rule. A telegraph must remain truthful to the action; do not silently resolve that interaction by showing an inaccurate area or timing.
 - **No Hidden Mechanics:** If an action can be reacted to, the player must be given a readable indication of it.
 - **Floating Text Feedback (Resists vs Immunities):**
   - *Damage:* Enemies are never 100% immune to damage. If an attack hits a heavy resistance, floating text or the combat log should indicate **"Resisted"** (or show reduced damage numbers). If it hits a vulnerability, it indicates **"Vulnerable"**.

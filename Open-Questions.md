@@ -177,16 +177,27 @@ Dungeon geography is fixed; placements, objectives, and active entrances/exits v
 The working progression and encountered-entry rules are recorded in [[Cartography]], [[Encyclopedia]], and [[Hub Intel]]. Remaining design decisions include:
 
 - Stable area identity and current-mission placement/entrance/exit data, with retained map discovery.
-- Cartography XP sources, levels, caps, and numeric Intel prerequisites/costs.
-- Whether unlocked enemy fields are populated from earlier encounters or require new encounters.
+- Exact Cartography XP events/awards and repeat rules, levels, caps, and numeric Intel prerequisites/costs. The direction is meaningful discoveries, distinct mission objectives, and new enemy knowledge beyond first-time terrain.
+- Evidence requirements for eligible retroactive updates from retained encounters; a forced repeat encounter is not the baseline.
+- Intel's proposed levelled Hub skill, first guaranteed Attack Types unlock versus first-choice pair, and combined versus split Weaknesses/Resistances passives.
 - Enemy-stat disclosure milestones and general/archetype profile labels and granularity.
 - Current versus last-known map markers, their detail, and whether markers reveal surrounding terrain.
-- Encounter definitions, Intel previews of unseen enemies, and undiscovered items in revealed drop tables.
+- Encounter definitions, Intel previews of unseen enemies, and undiscovered items in revealed drop pools. Early records include observed drops; later progression reveals complete pools/quality information.
 - Globally encountered ability/effect entries versus gated enemy capability associations, while preserving actionable combat telegraphs and feedback.
 - How Perception's environmental detections are recorded on the shared map, including fixed secrets and variable trap placements.
 - When existing boss-based derived-stat previews become available under the new boss-information gates.
 - Alternative entrance prerequisites, mission restrictions, and chest-marker unlocks.
 - Prototype scope and always-accessible Encyclopedia UI/pause behavior.
+
+Cartography directly unlocks recording. Intel upgrades govern pre-mission forecasts; purchasing Intel is not a recording requirement. The working sequence moves Attack Types before defensive profiles. The complete branching design remains open.
+
+## Lore / Encyclopedia Completion — Under Discussion
+
+A Lore skill or progression system could reward Encyclopedia discovery and completion. Skill versus milestone-based progression, ownership, completion scopes, and rewards are not adopted yet. It must be evaluated alongside Cartography and Intel rather than silently adding another skill or information gate.
+
+## Telegraph Invariance — Remaining Interaction Review
+
+No skill or other mechanic modifies telegraphs. Intel and knowledge progression cannot change their live presentation. Existing cast-time and 2-Handed AoE-radius modifiers need reconciliation with truthful attack indicators; do not silently alter those existing mechanics or display inaccurate telegraphs. See [[Combat Feedback]], [[Skill List]], and [[Affixes & Modularity]].
 
 ## Dungeon and Mission Open Work
 

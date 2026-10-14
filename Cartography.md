@@ -14,18 +14,26 @@ Cartography is a **player-owned skill** focused on passively clearing dungeon-ma
 
 ## Shared Progression with Hub Intel
 
-Cartography levels are prerequisites for improving Hub Intel. Intel upgrades expand pre-mission knowledge, while Cartography adds the related recording and map capabilities. The following sequence records the proposed progression order; **stage numbers are not skill levels**. Exact Cartography thresholds, Intel costs, and upgrade acquisition rules remain open.
+Cartography directly unlocks Encyclopedia recording capabilities. Hub Intel upgrades control information available before a mission; purchasing Intel is not a requirement to record eligible discoveries. Cartography levels remain prerequisites for improving Intel.
+
+The following sequence is the working progression, with Attack Types first as the first enemy-focused Intel unlock. **Stage numbers are not skill levels.** Intel becoming a levelled Hub skill with two-option passive choices is a proposal in [[Hub Intel]]; its effect on the first unlock remains open. Exact Cartography thresholds, Intel costs, and upgrade acquisition rules remain open.
 
 | Stage | Hub Intel presentation | Cartography / Encyclopedia capability |
 | --- | --- | --- |
-| Initial | No Intel information. | Basic passive fog clearing. Encountered enemies receive entries; advanced capability fields remain locked. |
-| 1 | General enemy damage-type resistances and weaknesses. | Record that information for each specific enemy as it is encountered after the category is unlocked. |
-| 2 | General enemy attack types. | Record attack-type information for specific enemies as they are encountered. |
+| Initial | No Intel information. | Basic passive fog clearing and encountered-enemy entries. Record observed drops as loot is encountered; advanced capability fields remain locked. |
+| 1 | General enemy attack types: the first enemy-focused Intel unlock. | Cartography unlocks recording of attack-type information directly. |
+| 2 | General enemy damage-type resistances and weaknesses. | Cartography unlocks recording of that enemy information directly. |
 | 3 | Specific enemies expected on the selected mission, shown at mission select. | Show enemies on the map in areas whose fog was cleared in previous missions. Current positions and map-memory rules require the dynamic-location design below. |
 | 4 | Enemy abilities and boss information. | Show enemies on the map inside fog of war. The corresponding enemy-recording details must follow the Encyclopedia's field-unlock rules. |
-| 5 | Detailed boss mechanics. | Add drop tables to enemy Encyclopedia entries. |
+| 5 | Detailed boss mechanics. | Expand earlier observed-drop records into complete available drop pools and quality information. |
 
-Enemy entries are encounter-based. Unlocking a category permits the relevant information to be recorded; whether earlier encounters are populated retroactively or require another encounter remains open. Recorded enemy stats use general profiles, potentially at archetype granularity, rather than frozen exact values from a prior mission. Precise presentation and the stat-disclosure stage remain open.
+Encounter history is retained from the start. New recording unlocks populate eligible information for previously encountered subjects without requiring another encounter solely to fill those fields. Exact observation/evidence requirements still need authoring. Recorded enemy stats use general profiles, potentially at archetype granularity, rather than frozen exact mission values. Precise presentation and the stat-disclosure stage remain open.
+
+## XP Direction
+
+Cartography XP should reward meaningful exploration and knowledge acquisition: newly discovered areas/features, distinct mission objectives, and new enemy knowledge. It must have useful progression opportunities beyond first-time terrain discovery. Exact events, first-discovery versus repeat rewards, awards, leveling curve, and cap remain open.
+
+Fixed geography stays charted. Do not reset discovered fog solely to create repeat XP. Later marker and entrance perks must retain value across new dungeons, unexplored branches, and different missions.
 
 ## Additional Meta Passives
 
@@ -43,11 +51,11 @@ Perception is character-owned detection of traps, false walls, and similar envir
 
 ## Remaining Decisions
 
-- Cartography XP sources, repeat-discovery rules, leveling curve, and cap.
+- Exact qualifying exploration/knowledge events, repeat rewards, XP amounts, leveling curve, and cap.
 - Numeric Cartography prerequisites and Intel upgrade costs.
-- Whether recording permissions unlock from Cartography level alone or also require acquiring the qualified Intel upgrade.
+- Intel's proposed levelled-skill model, first unlock versus choice pair, and numeric prerequisites.
 - Stable map-area identity, retained discovery, and changing mission placements/route availability.
-- Initial visibility, retroactive entry updates, stat disclosure, and recording triggers.
+- Initial visibility, exact evidence for retroactive population, stat disclosure, and recording triggers.
 - Enemy/chest marker detail, update frequency, and terrain-reveal interaction.
 - Entrance unlocks and mission restrictions.
 - Recording environmental discoveries from character Perception in [[Skills & Proficiencies]].

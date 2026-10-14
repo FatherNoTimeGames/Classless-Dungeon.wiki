@@ -84,7 +84,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Hub|Hub & Persistence]]:** Between-mission base for managing party, upgrading equipment, training skills.
 
-- **[[Hub Intel]]:** Cartography-gated Hub upgrades that expand mission-select information from none through general enemy properties, rosters, abilities/boss information, and mechanics.
+- **[[Hub Intel]]:** Cartography-gated Hub forecasting progression. Attack Types comes first in the working sequence; a levelled skill with two-option passive choices is under discussion. It does not gate Encyclopedia recording.
 
 ## I
 
@@ -152,7 +152,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Tactical Directives|Tactical Directives]]:** Player-programmed behavior logic for party members. 10 directive slots per character.
 
-- **[[Telegraph|Combat Feedback]]:** Visual/audio indicator of incoming enemy action. All reactable enemy behaviors are telegraphed.
+- **[[Telegraph|Combat Feedback]]:** Consistent authored visual/audio indicator of an incoming action. No skill or other mechanic modifies telegraphs. All reactable enemy behaviors remain telegraphed.
 
 - **[[Threat|Threat & Targeting]]:** Value determining enemy targeting. 1 damage = 1 threat, 1 effective healing = 1.5 threat.
 

@@ -27,7 +27,7 @@ Trash mobs are CC-susceptible unless authored otherwise. Elites and Bosses use a
 
 ### Phases
 
-Bosses have authored phase thresholds (e.g., 70% / 40% Health) that change behavior, add abilities, or alter telegraphs. Phase changes are telegraphed and logged.
+Bosses have authored phase thresholds (e.g., 70% / 40% Health) that change behavior or introduce abilities, each with its own consistent authored telegraph. Phases do not modify existing telegraphs. Phase changes are telegraphed and logged; the invariant rule is defined in [[Combat Feedback]].
 
 ### Enrage Timers — PARKED
 
