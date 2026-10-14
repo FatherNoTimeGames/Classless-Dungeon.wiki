@@ -8,6 +8,7 @@ Characters are blank-slate recruits without fixed classes. Equipment, learned ab
 
 While the game features a full party of AI-controlled allies governed by [[Tactical Directives]], the player is the commander on the ground.
 
+- **Full Party Size:** Five characters.
 - **Hub Swapping:** The player chooses which party member they directly control in the Hub between expeditions. The controlled character cannot be changed during an expedition. See [[Hub & Persistence]] for party management and snapshot recalculation.
 - **In-Run Continuity:** If the directly controlled character is killed, downed, or mind-controlled during a run, the player cannot swap to another character mid-fight. The player must rely on the [[Combat Overview]] Pause Commands and their pre-programmed [[Tactical Directives]] to manage the rest of the squad and recover the situation.
 

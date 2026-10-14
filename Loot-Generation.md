@@ -2,7 +2,7 @@
 
 # Loot Generation
 
-This page owns quality tiers, drop assembly, weighting, pity, shell variants, and set-family drops. Structure is documented as locked in the source; numeric values are tuning baselines. V1 scope conflicts are retained for review in [[Open Questions]].
+This page owns quality tiers, drop assembly, selection rules, pity, shell variants, and set-family drops. Numeric values are tuning baselines. V1 scope conflicts are retained for review in [[Open Questions]].
 
 ## Loot & Progression Hooks
 
@@ -15,7 +15,7 @@ This page owns quality tiers, drop assembly, weighting, pity, shell variants, an
 These are inherited from [[Equipment & Build Synergy]] and [[Design Principles]], restated here so the loot system cannot drift from them.
 
 - **Authored-composed loot.** Items are built from reusable affix blocks. The designer authors the blocks; the engine assembles them at drop time within the item's tier budget. There are no random stat ranges (no "+1 to +50 STR"). Every possible drop is mathematically valid because every block is pre-authored.
-- **No drop-rate chase.** There are no 0.01% legendary drop rates. Pity timers and smart weighting limit arbitrary drop frustration. (See [[Design Principles]] → Transparency Over Mystery, Manageable Frustration.)
+- **No drop-rate chase.** There are no 0.01% legendary drop rates. Curated loot pools and quality-tier pity timers limit arbitrary drop frustration. (See [[Design Principles]] → Transparency Over Mystery, Manageable Frustration.)
 - **Future handcraft freedom.** Bespoke items and signature sets may be authored outside the block system later. This is a design-freedom principle, not a mechanical rule.
 - **Relative Delta Rule.** Gear bonuses are small (+1 to +5 per stat). A single upgrade should move a derived stat by roughly 2–5 percentage points or a pool by roughly 5–15%. If loot reads as noise, raise the per-item stat ceiling, not the slot count. (See [[Derived Stats]].)
 - **Tooltip bubbles.** Item tooltips display block effects in natural language with bubble-highlighted terms (e.g., "Your [Fire Magic] abilities deal +12% damage"). The engine maps those terms to tags internally. The word "tag" never appears in a normal tooltip. (See [[Ability Tags & Authoring]] → Tooltip Bubbles and Engine Tags.)
@@ -56,23 +56,21 @@ When an enemy dies or a chest is opened, the engine generates loot using **bound
 | Base shells (name, slot, armor rating / base damage, damage type split, scaling profile, auto-attack speed, set family) | Which shell drops from which enemy |
 | Affix blocks (name, tier, scope tags, effect type, effect payload, slot restrictions) | Which blocks are assembled onto the shell |
 | Zone loot pools (which shells and blocks are available in each zone) | Quality tier roll (weighted, with pity protection) |
-| Tier point budgets | Smart weighting bias (see below) |
+| Tier point budgets | A legal block composition within the selected tier's budget |
 
 The designer authors the available components; the engine selects combinations at drop time. Every generated combination must be prevalidated to prevent broken or invalid items.
 
-## Smart Drop Weighting
+## Drop Selection
 
-When a drop is generated, there is a **30–50% chance** (tunable) that the engine biases the block selection toward the party's currently active skills, as reported by the [[Skills & Proficiencies]] per-action XP activity.
+Select drops from authored zone pools using the enemy/rank, quality-tier, budget, and item-legality rules. Drop selection does not adapt to the party's skills, XP activity, equipment, or current builds.
 
-- **Example:** If the XP Pool reports the party is actively using Sword, Heavy Armor, and Fire Magic, the engine weights the block pool toward STR/VIT/INT stat blocks, Sword-scoped blocks, Heavy Armor-scoped blocks, and Fire Magic-scoped blocks.
-- **The remaining 50–70%** of drops are rolled without bias, pulling randomly from the zone's full curated pool. This preserves surprise and invites off-spec discovery.
-- **Party-wide input.** The weighting reads all active party members' skills, not just the selected character. A party with a tank, a mage, and a scout will produce a diverse spread of drops.
-- **Not a guarantee.** Smart weighting tilts the odds. It does not guarantee specific blocks or items. Favor current builds without guaranteeing upgrades.
-- **Tunable.** The 30–50% range is a starting point. If playtests show drops feeling too random, raise the bias. If drops feel too predictable, lower it. This lives in `TuningConfig`.
+**Smart drop weighting is removed from the design.** A five-character party should support varied builds and hybrids. Favoring skills already in use could reinforce established builds and limit discovery of new combinations. Loot should give the player opportunities to change direction across the party.
+
+Zone pools and enemy-based quality-tier probabilities remain authored rules. Removing party-based weighting does not require every legal item or tier to have equal drop odds.
 
 ## Pity Timers (Bad Luck Protection)
 
-Pity timers ensure the player never goes too long without seeing a meaningful upgrade. They apply to the **general expedition loot table**, not just boss kills.
+Pity timers limit long streaks without a qualifying quality-tier drop. They apply to the **general expedition loot table**, not just boss kills. They guarantee minimum quality, not suitability for the party's current builds.
 
 ### How Pity Timers Work
 
@@ -87,7 +85,7 @@ Pity timers ensure the player never goes too long without seeing a meaningful up
 | T5 | 20 drops | T5 is endgame-only. |
 
 - **T4 and T5 gates.** Before pity timers even apply, T4 and T5 items are gated behind a general level threshold or expedition-count threshold (e.g., "T4 items begin dropping after Expedition 5"). Exact gates are tuning candidates.
-- **Pity does not override smart weighting.** If the pity timer forces a T3 drop, smart weighting still applies to the block selection within that T3 item.
+- **Pity affects quality.** If a pity timer forces a T3 drop, select its shell and legal blocks from the authored pools without adapting to the party's builds.
 - **Transparency.** The pity counter is not shown to the player directly (to avoid UI clutter), but the combat log can report "Pity timer triggered: guaranteed T3 drop" when it fires, consistent with [[Design Principles]] → Transparency Over Mystery.
 
 ## Base Shell Variants (Scaling Approach)

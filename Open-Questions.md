@@ -4,13 +4,7 @@
 
 ## Editorial Findings Requiring Review
 
-This page consolidates existing open work and editorial findings. A finding identifies a conflict or missing specification; it does not approve a mechanical change. Original disputed values remain in their source-derived sections and the preserved baseline.
-
-### E01 — V1 smart weighting
-
-The roadmap benches smart weighting to V2; the loot page enables it in V1 and declares that scope locked. Keep both statements visible until one is selected.
-
-**Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
+This page consolidates existing open work and editorial findings. A finding identifies a conflict or missing specification; it does not approve a mechanical change. Unresolved disputed values remain in their source-derived sections and the preserved baseline. Accepted resolutions are recorded separately below.
 
 ### E02 — V1 T0 drops and salvage
 
@@ -149,6 +143,18 @@ The latest provisional hand-share table awards bare hands Dual Wield XP and fist
 Borrowed Axe abilities retain Axe affix identity while training the equipped weapons. Universal Strong Strike has several weapon-skill unlock paths. Specify its authored scope identity and same-axis matching behavior so its multiple unlock paths do not accidentally create conflicting affix requirements.
 
 **Source pages:** `Ability-List.md`, `Abilities-&-Spells.md`, `Affixes-&-Modularity.md`.
+
+## Resolved Editorial Findings
+
+### E01 — Smart Drop Weighting — Removed
+
+**Resolution:** Remove smart drop weighting from the game and every prototype scope. Drops use authored pools and item-generation constraints without adapting to the party's skills, XP activity, equipment, or current builds. See [[Loot Generation]].
+
+**Rationale:** The full party has five characters, and hybrids and varied builds should be viable. Favoring skills already in use could reinforce established builds and steer the player away from discovering new combinations.
+
+**Retired proposal:** The old design gave each drop a tunable 30–50% chance to favor blocks matching the party's active skill XP activity, with the remaining 50–70% selected without that bias. Sword, Heavy Armor, and Fire Magic activity could favor STR/VIT/INT and those skill-scoped blocks. Its conflicting V1/V2 placement is superseded by removal. Quality-tier pity protection remains separate from build suitability.
+
+**Original source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
 
 ## Affix Concepts and Deferred Work
 

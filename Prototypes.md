@@ -2,11 +2,13 @@
 
 # Prototypes
 
-> **Review note:** The appended loot-page scope conflicts with the main roadmap on smart weighting and some later features. Both source statements are retained and flagged in [[Open Questions]].
+> **Review note:** The appended loot-page scope still conflicts with the main roadmap on T0 drops, salvage, and crafter scope. These conflicts are retained and flagged in [[Open Questions]].
 
 This page tracks the scope, goals, and feature sets for each major prototype build of **Classless Dungeon**. Prototypes are designed to validate specific pillars of the game before moving on to content expansion.
 
 Features listed under "Benched" are excluded from that build's Godot scope. Some have only a documented direction; their implementation details remain open.
+
+Smart drop weighting is removed from all prototype scopes. Drop selection does not adapt to the party's current builds. See [[Loot Generation]].
 
 ## V1 Prototype: The Math & Mechanics Sandbox
 
@@ -28,7 +30,6 @@ Features listed under "Benched" are excluded from that build's Godot scope. Some
 
 ### Benched (Wait for V2/V3)
 *   Tactical Directives (V1 is strictly manual control).
-*   Smart Drop Weighting (Requires Skill XP backend tracking; benched to V2).
 *   Hub Crafting Bench & Salvage UI.
 *   Factions, Contracts, and Reputation.
 *   Tiered Pity Timers (V1 uses basic drop rates).
@@ -53,7 +54,6 @@ Features listed under "Benched" are excluded from that build's Godot scope. Some
 *   **Crafter NPCs:** Static Blacksmith, Tailor, and Woodworker NPCs with Crafting XP and Tier-gating (Level 1 = T1/T2, Level 5 = T3, etc.).
 *   **Factions & Contracts:** Factions A, B, and C. Expedition contracts that reward specific Expedition Materials and Reputation.
 *   **Recipe System:** Purchasing block/shell recipes with Gold to unlock crafting knowledge.
-*   **Smart Drop Weighting:** 30–50% drop bias toward the party's per-action skill XP activity.
 *   **Pity Timers:** Bad luck protection on the general loot table (T2 at 5 drops, T3 at 10 drops, etc.).
 *   **Vendor Refresh:** Time-based restocking and Gold-paid "Scout Fee" forced refreshes.
 *   **Base Shell Variants:** Introduction of higher-tier base shells (e.g., Cold-Iron, Shadowweave) for higher-level zones.
@@ -85,7 +85,6 @@ The V1 prototype tests the core combat loop. Loot and economy are included only 
 ### In V1
 
 - **Drop engine:** Enemies drop 1–2 items on death using bounded procedural generation. Items are T1–T2, assembled from the V1 seed blocks (Keen Edge, Emberbrand, Warden's Focus) and a small pool of authored base shells.
-- **Smart weighting:** The 30–50% bias toward the party's per-action skill XP activity is active. Tunable via `TuningConfig`.
 - **Salvage:** A simple button in the Hub inventory screen. Destroys the item, adds +10 Crafting Scraps to a global integer. No UI complexity. No per-item breakdown display.
 - **Hub Vendor:** A static list of 5 fully authored items, purchasable with Gold. No restock schedule, no paid refresh, no recipes. Just a fixed shop for the prototype.
 - **Gold:** Earned by selling items to the vendor (flat tier-based price). Spent at the vendor. No other Gold sinks in V1.
