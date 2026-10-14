@@ -12,7 +12,7 @@ The Hub is the between-expedition base for party management, equipment, training
 - **Training Grounds:** Recruits left behind can passively gain Skill XP in a chosen weapon or armor skill. See [[Skills & Proficiencies]].
 - **Hub Intel Upgrades:** Gather general information about mission enemies before departure. Perception supplies individual-enemy information in a mission. See [[Skills & Proficiencies]].
 - **Vendor / Trade:** Buy and sell equipment and manage the Hub economy. Specific trade interactions remain to be designed; no multiplayer trading system is specified. See [[Loot Overview]].
-- **Player-Owned Progression:** [[Salvaging]] belongs to the player independently of recruits or Hub crafter NPCs. Convenient dungeon access is proposed; exact access and recovery rules remain open.
+- **Player-Owned Progression:** [[Salvaging]] belongs to the player independently of recruits or Hub crafter NPCs. It is available in the Hub and between fights during dungeon runs, with passive progression unlocks and no interaction with character training. Recovery rules remain open.
 
 ## Party Swapping
 

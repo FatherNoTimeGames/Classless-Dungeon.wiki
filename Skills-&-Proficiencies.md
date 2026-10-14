@@ -7,7 +7,7 @@ This page defines character proficiencies and distinguishes them from player-own
 ## Skill Ownership
 
 - **Character skills:** Progression belongs to an individual recruit. The proficiency, cap, growth-split, and catch-up rules below apply to these skills.
-- **Player-owned skills:** Progression belongs to the player independently of the party roster. [[Salvaging]] is the first example. It has no direct battle use or consequence and grants no character stat-growth bonus. Its XP, caps, unlocks, and access rules are defined separately.
+- **Player-owned skills:** Progression belongs to the player independently of the party roster. Their abilities are meta progression passives, and they do not interact with character training, including Training Grounds, idle training, or paid catch-up. [[Salvaging]] is the first example: it is available in the Hub and between fights, has no direct battle use or consequence, and grants no character stat-growth bonus. XP, caps, and unlock rules are defined separately.
 
 ## Skill Caps and Thresholds
 

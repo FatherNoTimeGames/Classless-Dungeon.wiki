@@ -12,9 +12,9 @@ This page consolidates existing open work and editorial findings. A finding iden
 
 **Superseded example:** Occasional T0 enemy drops were previously included to test the base-shell data model. The current source baseline replaces that example.
 
-**Salvaging direction:** The player owns the skill independently of party characters and Hub crafter NPCs. It supports lightweight inventory cleanup, potentially during dungeon runs, with no direct battle use or consequence. Higher levels are intended to unlock keeping the T0 shell and/or extracting blocks. The earlier Hub-only salvage restriction is superseded.
+**Salvaging direction:** The player owns the skill independently of party characters and Hub crafter NPCs. It is available in the Hub and between fights during dungeon runs; active and paused combat use are excluded. It has no direct battle use or consequence and no interaction with character training. Abilities are meta progression passives, with higher-level shell retention and/or block extraction intended. The earlier Hub-only restriction is superseded.
 
-**Remaining decisions:** Define access during active/paused combat, equipped-item handling, XP, recovery thresholds and outputs, and prototype milestones. The roadmap still specifies a V1 backend hook, while the appended scope specifies a player-facing inventory button and +10 Scraps per item. General tier salvage examples use T1=5, T3=30, T5=100. Confirm V1 access and distinguish prototype yield overrides from the game's tunable recovery model. See [[Salvaging]].
+**Remaining decisions:** Define equipped-item handling, XP, passive acquisition, recovery thresholds and outputs, and prototype milestones. The roadmap still specifies a V1 backend hook, while the appended scope specifies a player-facing inventory button and +10 Scraps per item. General tier salvage examples use T1=5, T3=30, T5=100. Confirm V1 access and distinguish prototype yield overrides from the game's tunable recovery model. See [[Salvaging]].
 
 **Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
 

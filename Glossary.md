@@ -118,7 +118,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## S
 
-- **[[Salvaging|Salvaging]]:** Player-owned skill that converts unwanted gear into Crafting Scraps, with higher-level shell recovery and block extraction planned. Supports lightweight inventory cleanup; exact in-dungeon access and recovery rules remain open. It has no direct battle use or consequence.
+- **[[Salvaging|Salvaging]]:** Player-owned skill available in the Hub and between fights. Converts unwanted gear into Crafting Scraps, with passive progression unlocks for shell recovery and block extraction planned. No direct battle use or consequence, and no interaction with character training. Recovery thresholds and outputs remain open.
 
 - **[[Set Family|Gear Slots & Silhouette]]:** Thematic family tag on armor base shells. Wearing 2/3/4 pieces activates set bonuses.
 

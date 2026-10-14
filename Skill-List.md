@@ -88,8 +88,8 @@ Non-combat, tactical, or field-support skills that manipulate the battlefield, i
 
 ## Player-Owned Skills
 
-These skills belong to the player independently of recruits. Character growth splits, Hand Share XP, and character skill caps do not automatically apply.
+These skills belong to the player independently of recruits. Their abilities are meta progression passives, and they do not interact with character training. Character growth splits, Hand Share XP, and character skill caps do not automatically apply.
 
 | Skill | Purpose | Progression status |
 | --- | --- | --- |
-| [[Salvaging]] | Inventory cleanup and crafting resources; higher levels are intended to unlock keeping T0 shells and/or extracting affix blocks. No direct battle use or consequence. | XP rules, caps, recovery thresholds, outputs, and exact access remain open. |
+| [[Salvaging]] | Inventory cleanup in the Hub and between fights, plus crafting resources; higher levels are intended to unlock keeping T0 shells and/or extracting affix blocks. No direct battle use or consequence. | Player-owned passive unlocks; XP rules, caps, recovery thresholds, outputs, and equipped-item handling remain open. |

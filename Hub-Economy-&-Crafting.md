@@ -25,7 +25,7 @@ Gold is **not** used to buy crafting materials directly. Materials come from gam
 
 ### Salvage
 
-Unwanted composed items (T1–T5) can be broken down into **Crafting Scraps**, a generic crafting currency. [[Salvaging]] is a player-owned skill, with convenient in-dungeon access proposed; it is no longer restricted to the Hub. Exact combat access remains open.
+Unwanted composed items (T1–T5) can be broken down into **Crafting Scraps**, a generic crafting currency. [[Salvaging]] is a player-owned skill available in the Hub and between fights during dungeon runs. It is unavailable during combat, including paused combat. Its abilities are meta progression passives, and it does not interact with character training.
 
 - Salvage is the primary way to clean up inventory and turn duplicate or off-spec drops into crafting progress.
 - The scrap yield is tier-based (e.g., T1 = 5 scraps, T3 = 30 scraps, T5 = 100 scraps). Exact values are tuning candidates.
