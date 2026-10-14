@@ -27,13 +27,13 @@ The amount `X` and exactly which actions qualify remain tuning/authoring decisio
 | Equipment configuration | XP recipients and multiplicities | Allocation |
 | --- | --- | --- |
 | 1H Axe + 1H Sword | Axe ×1, Sword ×1, Dual Wield ×1, 1-Handed ×2 | Five shares: each share receives `X / 5`; 1-Handed receives `2X / 5` in total. |
-| 2H Sword | Sword ×2, 2-Handed ×1 | Three shares: Sword receives `2X / 3`; 2-Handed receives `X / 3`. |
+| 2H Sword | Sword ×2, 2-Handed ×1 | Provisional three-share baseline: Sword receives `2X / 3`; 2-Handed receives `X / 3`. |
 | Fist weapon + empty off-hand | Unarmed/Fists ×2, 1-Handed ×2, Fencer ×1 | Five shares: Unarmed/Fists `2X / 5`, 1-Handed `2X / 5`, Fencer `X / 5`. |
 | Both hands empty | Unarmed/Fists ×2, 1-Handed ×2, Dual Wield ×1 | Five shares: Unarmed/Fists `2X / 5`, 1-Handed `2X / 5`, Dual Wield `X / 5`. |
 
 For example, an Axe/Sword action awarding 30 XP gives Axe 6, Sword 6, Dual Wield 6, and 1-Handed 12. The total is 30 XP. A fist-weapon/empty-hand action gives Unarmed/Fists 12, 1-Handed 12, and Fencer 6; bare hands give the same first two allocations and Dual Wield 6.
 
-**Confirmed 2H allocation:** Honor both weapon-hand shares. Divide by **three**, so a 30-XP action gives Sword **20 XP** and 2-Handed **10 XP**. This corrects the earlier `XP / 2` shorthand and preserves the 30-XP total.
+**Provisional 2H allocation — open to discussion and tuning:** The current baseline honors both weapon-hand shares and divides by **three**, so a 30-XP action gives Sword **20 XP** and 2-Handed **10 XP**. The relative weapon/support weighting may change after discussion or playtesting. Any revised allocation must still preserve the 30-XP total. This corrects the earlier `XP / 2` shorthand without locking the 2:1 ratio.
 
 For any specified configuration, calculate:
 
