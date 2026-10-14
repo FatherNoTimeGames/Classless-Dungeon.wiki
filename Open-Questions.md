@@ -6,9 +6,13 @@
 
 This page consolidates existing open work and editorial findings. A finding identifies a conflict or missing specification; it does not approve a mechanical change. Unresolved disputed values remain in their source-derived sections and the preserved baseline. Accepted resolutions are recorded separately below.
 
-### E02 — V1 T0 drops and salvage
+### E02 — T0 Sources and V1 Salvage — Partially Resolved
 
-The roadmap specifies T1/T2 drops and a salvage backend hook. The loot page additionally specifies occasional T0 drops, an inventory button, and +10 Scraps. General tier salvage examples use T1=5, T3=30, T5=100. Separate prototype overrides from general yields and confirm V1 scope.
+**Resolved portion — provisional baseline:** T0 equipment is available only through crafting and vendors. Ordinary enemy and chest equipment drops begin at T1. This source restriction remains open to tuning. See [[Loot Generation]] and [[Hub Economy & Crafting]].
+
+**Superseded example:** Occasional T0 enemy drops were previously included to test the base-shell data model. The current source baseline replaces that example.
+
+**Remaining decisions:** The roadmap specifies a salvage backend hook, while the appended loot scope specifies a player-facing inventory button and +10 Scraps per item. General tier salvage examples use T1=5, T3=30, T5=100. Confirm V1 salvage access and distinguish any prototype yield override from the game's tier-based tuning.
 
 **Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
 

@@ -26,14 +26,14 @@ Every item belongs to a quality tier. The tier determines the item's point budge
 
 | Tier | Name | Points | Generator-Legal Compositions | Feel |
 |---|---|---:|---|---|
-| T0 | Base | 0 | No blocks. Clean shell only. | Crafting blank or early-game filler. |
+| T0 | Base | 0 | No blocks. Clean shell only. | Crafting blank or vendor-supplied equipment. |
 | T1 | Starter | 1 | 1 Minor | One clean trick. |
 | T2 | Standard | 2 | 1 Major · 2 Minor | Solid, unfocused. |
 | T3 | Refined | 3 | 1 Major + 1 Minor · 3 Minor | A real build piece. |
 | T4 | Notable | 4 | 2 Major · 1 Major + 2 Minor · 4 Minor | Build-defining. |
 | T5 | Relic | 5 | 2 Major + 1 Minor · 1 Major + 3 Minor · 5 Minor | High-impact Relic item. |
 
-- **T0 items** are unmodified base shells. They drop to pad loot tables and serve as crafting blanks. A T0 Iron Breastplate has armor rating and a set family tag, but zero affix blocks.
+- **T0 items** are unmodified base shells. A T0 Iron Breastplate has armor rating and a set family tag, but zero affix blocks. **Provisional availability baseline:** T0 equipment is obtained only through crafting and vendors; ordinary enemy and chest equipment drops begin at T1. This source restriction remains open to tuning. See [[Hub Economy & Crafting]].
 - **Signature blocks** are outside the generator pool. They are manually authored, attachable to any tier, and consume no budget points. A T1 item may carry a hand-placed signature if intentionally designed. Signature blocks are **deferred from V1**.
 - **T4 and T5** have a general level gate or expedition-count gate (e.g., T4 items do not drop before Expedition 5 or Character Level 20). Exact gates are tuning candidates.
 

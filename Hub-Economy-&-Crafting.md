@@ -56,6 +56,8 @@ Hub crafting is the **deterministic** counterpart to random drops. Where drops a
 
 ### Crafting Flow
 
+**Provisional T0 availability:** Unmodified base shells are obtained through crafting or vendors. Ordinary enemy and chest equipment drops begin at T1. The source restriction remains open to tuning; see [[Loot Generation]].
+
 1. **Forge a T0 base shell.** Cost: Crafting Scraps + basic Expedition Materials. Result: a clean base shell of the player's choice (e.g., T3 Cold-Iron Breastplate, 0 blocks).
 2. **Forge an affix block.** Cost: Crafting Scraps + specific Expedition Materials (e.g., Ember Cores). Result: a specific, fully authored affix block (e.g., the Emberbrand Major block). The player must know the recipe.
 3. **Compose the item.** The player snaps the forged block onto the forged base shell. Result: a complete item (e.g., T3 Cold-Iron Breastplate of Embers). Composition produces the selected components without randomness.
@@ -82,8 +84,9 @@ The Hub has three static crafter NPCs: a **Blacksmith** (weapons and heavy armor
 
 ## Hub Vendor
 
-The Hub Vendor sells a rotating stock of **fully authored items** (complete items with specific blocks already composed, not raw materials).
+The Hub Vendor sells a rotating stock of **fully authored equipment**, including composed items and unmodified T0 base shells. It does not sell raw crafting materials.
 
+- **T0 stock:** Vendors are one of the two allowed T0 equipment sources under the provisional availability baseline, alongside crafting. Exact stock and prices remain tuning decisions.
 - **Restock schedule:** The vendor's inventory refreshes automatically on a schedule (e.g., after every 2 completed expeditions). The exact schedule is a tuning candidate.
 - **Paid refresh:** The player can pay a Gold "Scout Fee" to force an immediate restock at any time. This is a Gold sink for players who want to check the vendor more often.
 - **Inventory composition:** The vendor's stock is a curated, authored list of items appropriate to the player's current progression bracket. It is not randomly generated. The designer controls what can appear.

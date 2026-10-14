@@ -2,13 +2,15 @@
 
 # Prototypes
 
-> **Review note:** The appended loot-page scope still conflicts with the main roadmap on T0 drops, salvage, and crafter scope. These conflicts are retained and flagged in [[Open Questions]].
+> **Review note:** The appended loot-page scope still conflicts with the main roadmap on salvage and crafter scope. These conflicts are retained and flagged in [[Open Questions]].
 
 This page tracks the scope, goals, and feature sets for each major prototype build of **Classless Dungeon**. Prototypes are designed to validate specific pillars of the game before moving on to content expansion.
 
 Features listed under "Benched" are excluded from that build's Godot scope. Some have only a documented direction; their implementation details remain open.
 
 Smart drop weighting is removed from all prototype scopes. Drop selection does not adapt to the party's current builds. See [[Loot Generation]].
+
+**Provisional T0 availability:** T0 equipment comes only from crafting and vendors; ordinary enemy and chest equipment drops begin at T1. This remains open to tuning. Crafting is deferred from V1, so any V1 T0 availability comes from authored vendor stock.
 
 ## V1 Prototype: The Math & Mechanics Sandbox
 
@@ -88,7 +90,7 @@ The V1 prototype tests the core combat loop. Loot and economy are included only 
 - **Salvage:** A simple button in the Hub inventory screen. Destroys the item, adds +10 Crafting Scraps to a global integer. No UI complexity. No per-item breakdown display.
 - **Hub Vendor:** A static list of 5 fully authored items, purchasable with Gold. No restock schedule, no paid refresh, no recipes. Just a fixed shop for the prototype.
 - **Gold:** Earned by selling items to the vendor (flat tier-based price). Spent at the vendor. No other Gold sinks in V1.
-- **T0 base shells:** Drop occasionally from enemies to test the base-shell data model. Not craftable in V1.
+- **T0 base shells:** Available through authored vendor stock under the provisional source baseline; excluded from enemy and chest drops. Not craftable in V1.
 
 ### Benched (V2/V3)
 
