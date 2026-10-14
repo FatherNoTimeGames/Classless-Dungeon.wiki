@@ -136,7 +136,7 @@ Some pages describe content as implemented or fully designed even though the gam
 
 ### E22 — V1 ability count
 
-There are 27 skill catalog entries, but Strong Strike appears under both Sword and Bow. Keep all entries; distinguish catalog entries from unique ability implementations when estimating work.
+The original estimate was 27 skill catalog entries. Removing Scrutiny leaves 26 previously specified entries and one unfilled Perception Level 1 detection slot; older Perception Level 2 entries also need review. Strong Strike still appears under both Sword and Bow. Distinguish authored entries, planning slots, and unique implementations when estimating work.
 
 **Source pages:** `Prototypes.md`, `Ability-List.md`.
 
@@ -164,25 +164,33 @@ Borrowed Axe abilities retain Axe affix identity while training the equipped wea
 
 **Original source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
 
+### Enemy Inspection — Scrutiny Removed
+
+Scrutiny is removed. Its retired behavior was a 0-cost, 10-second-cooldown active reveal of target resistances, vulnerabilities, and immunities. Perception remains character-owned with a trap, false-wall, and similar environmental-detection direction. Replacement ability details and review of older marking/combat abilities remain open.
+
+### Dungeon Geography and Recorded Enemy Stats — Direction Established
+
+Dungeon geography is fixed; placements, objectives, and active entrances/exits vary by mission. Previously discovered geography persists. Recorded enemy stats should be general, potentially archetype-based for readability, rather than exact cached mission numbers. Profile format and disclosure stages remain open.
+
 ## Cartography, Encyclopedia, and Intel Open Work
 
 The working progression and encountered-entry rules are recorded in [[Cartography]], [[Encyclopedia]], and [[Hub Intel]]. Remaining design decisions include:
 
-- Layout versus enemy/chest/objective placement variability and persistence of previously cleared fog.
+- Stable area identity and current-mission placement/entrance/exit data, with retained map discovery.
 - Cartography XP sources, levels, caps, and numeric Intel prerequisites/costs.
 - Whether unlocked enemy fields are populated from earlier encounters or require new encounters.
-- Enemy-stat display milestones and authored reference data versus current mission-generated values.
+- Enemy-stat disclosure milestones and general/archetype profile labels and granularity.
 - Current versus last-known map markers, their detail, and whether markers reveal surrounding terrain.
 - Encounter definitions, Intel previews of unseen enemies, and undiscovered items in revealed drop tables.
 - Globally encountered ability/effect entries versus gated enemy capability associations, while preserving actionable combat telegraphs and feedback.
-- How Perception's immediate inspection coexists with permanent enemy-recording gates.
+- How Perception's environmental detections are recorded on the shared map, including fixed secrets and variable trap placements.
 - When existing boss-based derived-stat previews become available under the new boss-information gates.
 - Alternative entrance prerequisites, mission restrictions, and chest-marker unlocks.
 - Prototype scope and always-accessible Encyclopedia UI/pause behavior.
 
 ## Dungeon and Mission Open Work
 
-Multiple routes, entrances, exits, and different mission experiences within one dungeon are the direction in [[Dungeon & Mission Design]], with Blackrock Depths as a structural reference. Layout persistence, objective/encounter placement, mission eligibility, and arrival/departure rules remain open.
+Multiple routes, entrances, exits, and different mission experiences within fixed dungeon geography are the direction in [[Dungeon & Mission Design]], with Blackrock Depths as a structural reference. Placements, objectives, and active entrances/exits vary. Mission eligibility, authoring, and arrival/departure rules remain open.
 
 ## Affix Concepts and Deferred Work
 
@@ -199,7 +207,7 @@ Multiple routes, entrances, exits, and different mission experiences within one 
 - **Enemy crit defaults:** currently enemies do not crit unless authored. Whether generated Anti-Crit or crit chance becomes standard for elites/bosses is a tuning question.
 - **Enemy LCK:** none. Luck remains a player-side stat.
 - **Search behavior depth:** how long enemies investigate last-known positions while all targets are Stealthed. Prototype-level detail.
-- **Boss CC Meter visibility:** visible bar vs. Perception-only reveal. UI decision.
+- **Boss CC Meter visibility:** visible live bar and its relationship to Cartography/Intel boss-mechanic information remain a UI decision. The older Perception-reveal option is superseded by its environmental-detection direction.
 
 ## Hub and Persistence Open Work
 

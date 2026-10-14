@@ -139,4 +139,4 @@ Periodic effects are status effects that repeat over time, such as Burn, Bleed, 
 - Enemies use the same Physical/Elemental split as players ([[Core Stats & Progression]]): Slash/Pierce/Blunt vs. Armor; Fire/Frost/Lightning/Holy/Nature/Dark vs. Magic Resistance.
 - **No damage immunities.** Enemies may resist heavily or be vulnerable, but never take 0% of a damage type. Only CC and statuses may be fully immune.
 - **The boss-killer fantasy:** Archetype mitigation biases make pure-damage weapons meaningful. A Brute with high Armor and low MR is punished by magic; a Caster with high MR and high Dodge is punished by accurate physical bursts.
-- Vulnerabilities and specific resistances are authored overrides on generated values, visible via Perception or Hub Intel.
+- Vulnerabilities and specific resistances are authored overrides on generated values, disclosed through [[Cartography]]/[[Hub Intel]] progression and the [[Encyclopedia]]. Live combat resolution feedback remains readable under [[Combat Feedback]].

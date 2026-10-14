@@ -18,7 +18,7 @@ Hub Intel provides pre-expedition information for dungeon and mission planning. 
 - Exact relationship between Cartography level, purchased Intel upgrades, and enemy-recording permissions.
 - General-information summaries for missions with diverse enemy types.
 - Roster-preview detail, boss information, and the treatment of unseen Encyclopedia subjects.
-- How existing Perception abilities and boss-based derived-stat tooltips interact with progression gates.
+- How boss-based derived-stat tooltips interact with progression gates and general/archetype-level recorded enemy profiles.
 - Prototype implementation scope.
 
 ## Related Pages

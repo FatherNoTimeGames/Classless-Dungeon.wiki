@@ -87,7 +87,7 @@ The designer authors:
 - **CC Thresholds and immunities.**
 - **Leash radius.**
 - **Threat modifiers** (e.g., an enemy ability that generates extra threat on the tank).
-- **Tags** for AI, loot pools, and Perception queries.
+- **Tags** for AI, loot pools, and Encyclopedia/Intel queries.
 
 Everything else is generated. Adding a new enemy should require zero GDScript edits, per [[Coding Principles]].
 

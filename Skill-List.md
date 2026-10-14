@@ -81,7 +81,7 @@ Non-combat, tactical, or field-support skills that manipulate the battlefield, i
 
 | Skill | Growth split | Description and requirements | Notes |
 | --- | --- | --- | --- |
-| Perception | 70 DEX / 30 WIS | Information gathering, enemy marking, and threat manipulation. |  |
+| Perception | 70 DEX / 30 WIS | Detects traps, false walls, and similar environmental features. | Character-owned. Enemy-stat inspection is removed; detailed detection design and review of older marking/combat entries remain open. |
 | First Aid | 70 WIS / 30 DEX | Medical support, including potential bandaging and treatment of physical ailments. | Character-owned. Detailed mechanics are not yet designed; not inherently restricted to out-of-combat use. Should be meaningfully distinct from other healing. |
 | Beast Taming | 70 WIS / 30 AGI | Taming, commanding, and synergizing with animal companions. | Canonical Name: Beast Taming. Retain the `beast_taming` tag; the alternate "Animal Handling" label from the condensed export is not adopted. |
 | Stealth | 70 AGI / 30 DEX | Physical concealment, sneaking, backstabs, and trap disarming. (Distinct from the magical cloaking of Shadow Magic). |  |
@@ -95,4 +95,4 @@ Their scope is shared player-facing systems with useful in-dungeon operations. S
 | Skill | Purpose | Progression status |
 | --- | --- | --- |
 | [[Salvaging]] | Inventory processing in the Hub and between fights, component recovery, and primary recipe discovery through integrated item analysis. No direct battle use or consequence. | Per-source-item XP with equal batch/individual totals is the provisional baseline. Awards, eligibility, caps, recovery/discovery thresholds, outputs, and equipped-item handling remain open. |
-| [[Cartography]] | Passive fog clearing, shared Encyclopedia recording, enemy/chest map markers, Hub Intel prerequisites, and higher-level alternative entrances. | Ordered information progression is documented; numeric levels, XP, dynamic-map persistence, and detailed unlock rules remain open. |
+| [[Cartography]] | Passive fog clearing, shared Encyclopedia recording, enemy/chest map markers, Hub Intel prerequisites, and higher-level alternative entrances. | Fixed geography and cleared fog persist; current placements/mission access vary. Numeric levels, XP, marker details, and unlock rules remain open. |

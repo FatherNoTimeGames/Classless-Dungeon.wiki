@@ -26,7 +26,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## C
 
-- **[[Cartography]]:** Player-owned skill that passively clears dungeon-map fog, develops Encyclopedia recording and map markers, qualifies Hub Intel upgrades, and enables alternative entrances at higher levels. Exact levels, XP, and dynamic-map persistence remain open.
+- **[[Cartography]]:** Player-owned skill that retains discovered fixed geography, develops current-mission map markers and Encyclopedia knowledge, qualifies Hub Intel upgrades, and enables alternative entrances at higher levels. Levels, XP, marker precision, and unlock rules remain open.
 
 - **[[CC (Crowd Control)|Enemy Behavior]]:** Status effects restricting enemy movement or actions (Stun, Slow, etc.).
 
@@ -40,7 +40,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## D
 
-- **[[Dungeon|Dungeon & Mission Design]]:** Multi-route space with multiple entrances/exits, supporting different missions and experiences within the same dungeon.
+- **[[Dungeon|Dungeon & Mission Design]]:** Fixed multi-route geography supporting different missions, with varying placements, objectives, and active entrances/exits.
 
 - **[[Damage Classification|Combat Resolution]]:** Physical or magical classification used to route mitigation. Magical sources include elemental and generic magic damage.
 
@@ -104,6 +104,8 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## P
 
+- **[[Perception|Skills & Proficiencies]]:** Character-owned detection of traps, false walls, and similar environmental features. Detailed abilities remain open; instant enemy-stat inspection is removed.
+
 - **[[Parry|Combat Resolution]]:** Secondary avoidance roll. Governed by equipped Weapon Skill Level. Fully mitigates damage.
 
 - **[[Party Snapshot|Enemy Generation]]:** The averaged party anchor used for enemy generation, including inherent stats, gear, passives, and Skill Levels while excluding temporary modifiers.
@@ -158,4 +160,4 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## V
 
-- **[[Vulnerability|Combat Resolution]]:** When enemy takes increased damage from specific type. Visible via Perception or Hub Intel.
+- **[[Vulnerability|Combat Resolution]]:** Increased damage taken from a specific type. Recorded knowledge follows Cartography/Intel progression; live resolution feedback remains readable.

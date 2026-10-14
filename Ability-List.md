@@ -102,9 +102,11 @@ The following abilities are specified for the V1 Prototype to test the core comb
 
 ### 9. Perception (Utility)
 
+Perception's current direction is trap, false-wall, and similar environmental detection. Its Level 1 ability needs authoring. The two older Level 2 entries below remain provisional and require review against that direction.
+
 | Unlock / choice and ability | Cost and behavior |
 | --- | --- |
-| Level 1 - Scrutiny (Active) | (0 Cost, 10s Cooldown) Instantly reveals target's resistances, vulnerabilities, and immunities. |
+| Level 1 - Detection ability pending design | No replacement ability, cost, cooldown, or reveal rules have been authored yet. |
 | Level 2 Choice A - Mark Target (Active) | (15 Stamina) Applies `neutral_marked`. Target takes +10% damage from the caster. |
 | Level 2 Choice B - Weak Point Analysis (Passive) | Attacks against `Marked` or `Analyzed` targets gain +10% Accuracy and +10% Armor Penetration. |
 

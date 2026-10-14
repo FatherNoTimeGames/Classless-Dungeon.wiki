@@ -23,7 +23,7 @@ Trash mobs are CC-susceptible unless authored otherwise. Elites and Bosses use a
 - **CC Meter:** Fills when CC effects land, by authored CC Weight (provisional examples: 2s Stun = 20 points, 5s Slow = 10 points, Knockback = 15 points).
 - **Stagger:** At 100 points, the boss Staggers (provisional: 3s stun, +20% damage taken) and the meter resets.
 - **Immunity windows:** During Stagger recovery or authored phases, the boss is fully CC-immune. Floating text ("Immune: Stun") appears per readability rules.
-- **Transparency:** The CC Meter is inspectable (visible bar or Perception reveal), per Transparency Over Mystery.
+- **Transparency:** The CC Meter must be inspectable, per Transparency Over Mystery. Its visible UI and relationship to Cartography/Intel boss-information unlocks remain open; Perception's environmental-detection direction supersedes the older Perception-reveal proposal.
 
 ### Phases
 

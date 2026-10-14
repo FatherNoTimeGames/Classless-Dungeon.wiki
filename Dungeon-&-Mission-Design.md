@@ -13,15 +13,15 @@ Dungeons should support multiple routes, possibilities, entrances, and exits. Di
 - Higher-level [[Cartography]] can unlock alternative player-chosen entrances. Exact discovery prerequisites and permitted entrances for each mission remain open.
 - [[Hub Intel]] describes the selected mission's expected enemies and, at higher progression, boss capabilities and mechanics.
 
-## Variable Locations — Open Design
+## Fixed Geography and Variable Missions
 
-Map locations are not static. Clarify whether the physical dungeon layout changes between missions, whether enemies/chests/objectives move within stable geography, or whether both approaches are used. Do not infer procedural room generation from the variable-location requirement alone.
+The dungeon's physical geography is fixed. Placements, objectives, and available entrances/exits vary between missions. This permits different mission experiences within a familiar dungeon without rearranging its physical layout.
 
-Persistent map discovery must have a defined relationship to the current mission. [[Cartography]] owns fog clearing and map markers; the [[Encyclopedia]] holds the player's discovered map knowledge. Previously learned geography and current enemy/chest positions must be distinguished.
+[[Cartography]] retains discovered geography across missions in the same dungeon. The [[Encyclopedia]] holds that map knowledge. Current enemy/chest placements, objectives, and active entrances/exits are mission-specific state, not remembered spawn coordinates. Exact marker update rules and entrance-selection eligibility remain open.
 
 ## Remaining Decisions
 
-- Layout persistence, room/route identity, and placement variation.
+- Stable room/route identity and mission-specific placement/availability authoring.
 - Mission objectives and how each mission uses the dungeon's routes.
 - Entrance/exit selection, unlocks, eligibility, and arrival/departure rules.
 - Encounter and boss placement, including how the roster and Intel summaries are authored.

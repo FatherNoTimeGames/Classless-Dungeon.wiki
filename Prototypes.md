@@ -24,7 +24,7 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
 ### In Scope (Must Build)
 *   **RTwP Combat Core:** Global Cooldown (1.2s), independent Auto-Attack toggle (hotbar bindable), Hit Resolution (Accuracy/Dodge/Parry/Block/Armor/MR), Threat generation, and Pause Commands.
 *   **Stealth & Movement:** Auto-attack suppression, stealth-breaking rules (breaks on damage dealt/taken), and movement continuity.
-*   **Skills & Abilities:** 9 specific Character Skills (Sword, Bow, 1-Handed, Shield, Heavy Armor, Light Armor, Fire Magic, Light Magic, Perception) and their 27 associated V1 Abilities (3 per skill).
+*   **Skills & Abilities:** 9 scoped Character Skills (Sword, Bow, 1-Handed, Shield, Heavy Armor, Light Armor, Fire Magic, Light Magic, Perception). The catalog now has 26 previously specified entries and a Perception Level 1 detection slot pending design. Perception's detection direction and V1 test requirements need review; three slots per skill is a planning structure, not a claim that every ability is authored.
 *   **Resources:** Stamina and Mana pools, regeneration, and cantrip/heavy-hitter cost balancing. (Dodge/Parry/Block cost 0 Stamina).
 *   **Status Effects:** Periodic effects (Burn, Bleed), mitigation modifiers (Fortify, Aura of Warding), and control states (Stun, Slow, Stealthed, Marked).
 *   **V1 Enemy Dummies:** Four hand-authored test enemies (Ironclad Brute, Ember Caster, Skittering Swarm, Pack Alpha) with fixed flat stats for deterministic math validation. The snapshot generator is not used in V1.

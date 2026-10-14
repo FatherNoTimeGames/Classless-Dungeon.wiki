@@ -160,7 +160,7 @@ All significant enemy actions and player abilities must communicate intent clear
 - **Floating Text Feedback (Resists vs Immunities):**
   - *Damage:* Enemies are never 100% immune to damage. If an attack hits a heavy resistance, floating text or the combat log should indicate **"Resisted"** (or show reduced damage numbers). If it hits a vulnerability, it indicates **"Vulnerable"**.
   - *Status/CC:* If a status effect or crowd control ability fails due to a target's complete immunity (or Boss Threshold), floating text must appear above the target (e.g., "Immune: Stun", "Immune: Charm") to provide immediate visual confirmation.
-- **Information Gathering:** The [[Encyclopedia]] is always accessible, but enemy fields and map markers follow [[Cartography]]/[[Hub Intel]] progression. Perception retains its existing character inspection and marking abilities; immediate inspection versus persistent recording, target-frame disclosure, and the new knowledge gates require reconciliation in [[Skills & Proficiencies]].
+- **Information Gathering:** The [[Encyclopedia]] is always accessible, but enemy fields and map markers follow [[Cartography]]/[[Hub Intel]] progression. Recorded stats are general profiles, potentially archetype-based. Perception detects environmental features such as traps and false walls; enemy-stat inspection is removed. Detection feedback and target-frame disclosure remain to be designed in [[Skills & Proficiencies]].
 
 ## Derived-Stat Tooltips
 
