@@ -29,6 +29,7 @@ Start with [[Design Principles]] and [[Prototypes]]. Use [[Open Questions]] for 
 - [[Skills & Proficiencies]]
 - [[Skill XP]]
 - [[Skill List]]
+- [[Salvaging]]
 - [[Abilities & Spells]]
 - [[Ability List]]
 

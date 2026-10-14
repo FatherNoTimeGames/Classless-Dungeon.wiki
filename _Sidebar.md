@@ -15,6 +15,7 @@
 - [[Skills & Proficiencies]]
 - [[Skill XP]]
 - [[Skill List]]
+- [[Salvaging]]
 - [[Abilities & Spells]]
 - [[Ability List]]
 

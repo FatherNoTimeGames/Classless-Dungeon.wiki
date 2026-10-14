@@ -118,11 +118,13 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## S
 
+- **[[Salvaging|Salvaging]]:** Player-owned skill that converts unwanted gear into Crafting Scraps, with higher-level shell recovery and block extraction planned. Supports lightweight inventory cleanup; exact in-dungeon access and recovery rules remain open. It has no direct battle use or consequence.
+
 - **[[Set Family|Gear Slots & Silhouette]]:** Thematic family tag on armor base shells. Wearing 2/3/4 pieces activates set bonuses.
 
 - **[[Signature Block|Affixes & Modularity]]:** Hand-authored affix outside the generator pool. It consumes no budget points and is deferred from V1.
 
-- **[[Skill|Skills & Proficiencies]]:** Foundational training in weapon type, support stance, armor type, magic school, or utility discipline.
+- **[[Skill|Skills & Proficiencies]]:** Progression owned by a character or the player. Character skills train weapon types, support stances, armor types, magic schools, or utility disciplines. Player-owned skills, beginning with Salvaging, have separate progression rules.
 
 - **[[Skill XP Per Action|Skill XP]]:** Each qualifying action produces an XP budget distributed to eligible skills. Weapon/support XP uses equipped-hand shares and conserves the total budget. This replaces the old end-of-encounter Skill XP Pool.
 

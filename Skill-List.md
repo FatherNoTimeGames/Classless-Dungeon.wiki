@@ -2,9 +2,9 @@
 
 # Skill List
 
-This page catalogs all trainable Skills in **Classless Dungeon**. A "Skill" represents a character's foundational training in a specific weapon type, support stance, armor type, magic school, or utility discipline. Skills level up through active use in combat (or field use), grant specific combat benefits, and provide permanent `accumulated_skill_bonus` growth to linked stats.
+This page catalogs trainable character and player-owned skills in **Classless Dungeon**. Character skills represent foundational training in a weapon type, support stance, armor type, magic school, or utility discipline. They level through combat or field use, grant character benefits, and provide permanent `accumulated_skill_bonus` growth to linked stats. Player-owned skills are listed separately and have independent progression rules.
 
-All skills universally use a **70/30 primary/secondary split**. For weapon skills, this split serves a dual purpose: it is the skill's canonical **Growth Split** (feeding `accumulated_skill_bonus`), and it is the **default Damage Scaling profile** for that weapon type's items. Most weapons of a type should follow that default profile. Individual weapon items may deviate, but deviations should be rare so the weapon type remains readable and the growth formula continues to support the intended archetype.
+Character skills use a **70/30 primary/secondary split**. For weapon skills, this split serves a dual purpose: it is the skill's canonical **Growth Split** (feeding `accumulated_skill_bonus`), and it is the **default Damage Scaling profile** for that weapon type's items. Most weapons of a type should follow that default profile. Individual weapon items may deviate, but deviations should be rare so the weapon type remains readable and the growth formula continues to support the intended archetype.
 
 For non-weapon skills (armor, support, magic, utility), the split is purely the Growth Split. Damage scaling for spells is authored per ability. (See [[Derived Stats]] and [[Weapon Data Model]].)
 
@@ -85,3 +85,11 @@ Non-combat, tactical, or field-support skills that manipulate the battlefield, i
 | First Aid | 70 WIS / 30 DEX | Out-of-combat healing, applying bandages, and curing physical ailments. |  |
 | Beast Taming | 70 WIS / 30 AGI | Taming, commanding, and synergizing with animal companions. | Canonical Name: Beast Taming. Retain the `beast_taming` tag; the alternate "Animal Handling" label from the condensed export is not adopted. |
 | Stealth | 70 AGI / 30 DEX | Physical concealment, sneaking, backstabs, and trap disarming. (Distinct from the magical cloaking of Shadow Magic). |  |
+
+## Player-Owned Skills
+
+These skills belong to the player independently of recruits. Character growth splits, Hand Share XP, and character skill caps do not automatically apply.
+
+| Skill | Purpose | Progression status |
+| --- | --- | --- |
+| [[Salvaging]] | Inventory cleanup and crafting resources; higher levels are intended to unlock keeping T0 shells and/or extracting affix blocks. No direct battle use or consequence. | XP rules, caps, recovery thresholds, outputs, and exact access remain open. |

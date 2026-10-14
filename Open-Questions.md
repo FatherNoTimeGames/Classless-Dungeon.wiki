@@ -8,11 +8,13 @@ This page consolidates existing open work and editorial findings. A finding iden
 
 ### E02 — T0 Sources and V1 Salvage — Partially Resolved
 
-**Resolved portion — provisional baseline:** T0 equipment is available only through crafting and vendors. Ordinary enemy and chest equipment drops begin at T1. This source restriction remains open to tuning. See [[Loot Generation]] and [[Hub Economy & Crafting]].
+**Resolved portion — provisional baseline:** T0 equipment comes from crafting and vendors; higher-level [[Salvaging]] is also intended to recover T0 shells from composed gear. Ordinary enemy and chest equipment drops begin at T1. Source restrictions and recovery thresholds remain open to tuning. See [[Loot Generation]] and [[Hub Economy & Crafting]].
 
 **Superseded example:** Occasional T0 enemy drops were previously included to test the base-shell data model. The current source baseline replaces that example.
 
-**Remaining decisions:** The roadmap specifies a salvage backend hook, while the appended loot scope specifies a player-facing inventory button and +10 Scraps per item. General tier salvage examples use T1=5, T3=30, T5=100. Confirm V1 salvage access and distinguish any prototype yield override from the game's tier-based tuning.
+**Salvaging direction:** The player owns the skill independently of party characters and Hub crafter NPCs. It supports lightweight inventory cleanup, potentially during dungeon runs, with no direct battle use or consequence. Higher levels are intended to unlock keeping the T0 shell and/or extracting blocks. The earlier Hub-only salvage restriction is superseded.
+
+**Remaining decisions:** Define access during active/paused combat, equipped-item handling, XP, recovery thresholds and outputs, and prototype milestones. The roadmap still specifies a V1 backend hook, while the appended scope specifies a player-facing inventory button and +10 Scraps per item. General tier salvage examples use T1=5, T3=30, T5=100. Confirm V1 access and distinguish prototype yield overrides from the game's tunable recovery model. See [[Salvaging]].
 
 **Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
 
@@ -180,6 +182,7 @@ Borrowed Axe abilities retain Axe affix identity while training the equipped wea
 ## Hub and Persistence Open Work
 
 - Save/load schema, versioning, migrations, and recovery.
+- Persistence of player-owned skill progression, including Salvaging, independently of party membership.
 - Downing, death, injuries, failed-expedition consequences, and loot retention.
 - Recruitment and dismissal costs and safeguards.
 - Stash/inventory limits and expansion.

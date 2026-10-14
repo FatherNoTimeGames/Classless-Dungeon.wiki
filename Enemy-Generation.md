@@ -22,6 +22,7 @@ Enemy generation is anchored to a snapshot of the party, not to an abstract leve
 - **What is included:** Inherent stats, gear bonuses, passives, and Skill Levels earned in previous runs.
 - **What is excluded:** Buffs, temporary statuses, and any runtime modifiers.
 - **Averaged, not summed:** Per-enemy quality scales off the *average*, so a bigger party does not inflate individual enemies. Encounter count handles party size.
+- **Character skills only:** Player-owned progression, including [[Salvaging]], is excluded from the party snapshot and enemy scaling.
 - **Hub Party-Swap Exception:** When any active party member is swapped in the Hub, immediately recalculate the Lagging Snapshot using the updated party composition. Include inherent stats, gear bonuses, passives, and Skill Levels; exclude temporary buffs and runtime modifiers. Continue to average rather than sum and retain the Gear Damping Weight. This changes the anchor for the next expedition; it does not rescale enemies during a running expedition. See [[Hub & Persistence]].
 - **New Hire Protection:** Adding a low-level recruit to the active party can lower its average. The Hub party-swap recalculation makes that updated composition available to the next expedition; merely hiring a recruit who stays behind does not change the active-party average.
 - **First Expedition:** The very first expedition of a new game simply uses the hire-time snapshot of the starting party.

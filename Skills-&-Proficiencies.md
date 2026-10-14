@@ -2,7 +2,12 @@
 
 # Skills & Proficiencies
 
-This page defines the proficiency system. In **Classless Dungeon**, a "Skill" represents a character's foundational training in a specific weapon type, support stance, armor type, magic school, or utility discipline (full catalog: [[Skill List]]). Skills level through use, grant combat benefits, and feed permanent stat growth via `accumulated_skill_bonus` (see [[Derived Stats]]).
+This page defines character proficiencies and distinguishes them from player-owned skills. A character skill represents foundational training in a weapon type, support stance, armor type, magic school, or utility discipline (full catalog: [[Skill List]]). Character skills level through use, grant combat benefits, and feed permanent stat growth via `accumulated_skill_bonus` (see [[Derived Stats]]).
+
+## Skill Ownership
+
+- **Character skills:** Progression belongs to an individual recruit. The proficiency, cap, growth-split, and catch-up rules below apply to these skills.
+- **Player-owned skills:** Progression belongs to the player independently of the party roster. [[Salvaging]] is the first example. It has no direct battle use or consequence and grants no character stat-growth bonus. Its XP, caps, unlocks, and access rules are defined separately.
 
 ## Skill Caps and Thresholds
 

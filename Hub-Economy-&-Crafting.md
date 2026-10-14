@@ -2,7 +2,7 @@
 
 # Hub Economy & Crafting
 
-This page owns Gold, salvage, materials, recipes, deterministic composition, crafters, vendor stock, and faction direction. Numeric prices, yields, and thresholds are tuning baselines.
+This page owns Gold, salvage outputs and their crafting use, materials, recipes, deterministic composition, crafters, vendor stock, and faction direction. [[Salvaging]] owns the player skill, access rules, and recovery progression. Numeric prices, yields, and thresholds are tuning baselines.
 
 ## The Economy
 
@@ -25,11 +25,11 @@ Gold is **not** used to buy crafting materials directly. Materials come from gam
 
 ### Salvage
 
-Unwanted composed items (T1–T5) can be broken down at the Hub into **Crafting Scraps**, a generic crafting currency.
+Unwanted composed items (T1–T5) can be broken down into **Crafting Scraps**, a generic crafting currency. [[Salvaging]] is a player-owned skill, with convenient in-dungeon access proposed; it is no longer restricted to the Hub. Exact combat access remains open.
 
 - Salvage is the primary way to clean up inventory and turn duplicate or off-spec drops into crafting progress.
 - The scrap yield is tier-based (e.g., T1 = 5 scraps, T3 = 30 scraps, T5 = 100 scraps). Exact values are tuning candidates.
-- Salvage does not return specific expedition materials. It returns generic scraps only.
+- Basic salvage returns generic scraps rather than specific Expedition Materials. Higher Salvaging levels are intended to unlock retaining the T0 shell and/or extracting affix blocks for later composition. Exact outputs and recovery thresholds remain open in [[Salvaging]].
 - T0 base shells can also be salvaged, but their yield is low (they are already nearly raw materials).
 
 ### Expedition Materials
@@ -56,7 +56,7 @@ Hub crafting is the **deterministic** counterpart to random drops. Where drops a
 
 ### Crafting Flow
 
-**Provisional T0 availability:** Unmodified base shells are obtained through crafting or vendors. Ordinary enemy and chest equipment drops begin at T1. The source restriction remains open to tuning; see [[Loot Generation]].
+**Provisional T0 availability:** Unmodified base shells are obtained through crafting or vendors, with higher-level [[Salvaging]] intended to recover them from composed gear. Ordinary enemy and chest equipment drops begin at T1. Source restrictions and recovery thresholds remain open to tuning; see [[Loot Generation]].
 
 1. **Forge a T0 base shell.** Cost: Crafting Scraps + basic Expedition Materials. Result: a clean base shell of the player's choice (e.g., T3 Cold-Iron Breastplate, 0 blocks).
 2. **Forge an affix block.** Cost: Crafting Scraps + specific Expedition Materials (e.g., Ember Cores). Result: a specific, fully authored affix block (e.g., the Emberbrand Major block). The player must know the recipe.
@@ -86,7 +86,7 @@ The Hub has three static crafter NPCs: a **Blacksmith** (weapons and heavy armor
 
 The Hub Vendor sells a rotating stock of **fully authored equipment**, including composed items and unmodified T0 base shells. It does not sell raw crafting materials.
 
-- **T0 stock:** Vendors are one of the two allowed T0 equipment sources under the provisional availability baseline, alongside crafting. Exact stock and prices remain tuning decisions.
+- **T0 stock:** Vendors supply unmodified T0 equipment alongside crafting; higher-level [[Salvaging]] is also intended to recover existing shells. Exact stock and prices remain tuning decisions.
 - **Restock schedule:** The vendor's inventory refreshes automatically on a schedule (e.g., after every 2 completed expeditions). The exact schedule is a tuning candidate.
 - **Paid refresh:** The player can pay a Gold "Scout Fee" to force an immediate restock at any time. This is a Gold sink for players who want to check the vendor more often.
 - **Inventory composition:** The vendor's stock is a curated, authored list of items appropriate to the player's current progression bracket. It is not randomly generated. The designer controls what can appear.

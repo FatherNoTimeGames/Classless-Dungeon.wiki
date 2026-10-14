@@ -23,3 +23,5 @@ To maintain readability and support the Controller-First design pillar, the UI s
 ## Shared Party Inventory
 
 Equipment and expedition loot are managed through a shared party inventory. The Hub supports equipping and unequipping gear; pause-menu item commands draw from that shared inventory. Selling, salvage, and crafting are defined in [[Loot Overview]]. Inventory capacity, stash expansion details, and item access restrictions remain to be specified in [[Hub & Persistence]].
+
+[[Salvaging]] is player-owned rather than character-owned. Convenient in-dungeon inventory cleanup is proposed; exact access during combat remains open.

@@ -10,7 +10,9 @@ Features listed under "Benched" are excluded from that build's Godot scope. Some
 
 Smart drop weighting is removed from all prototype scopes. Drop selection does not adapt to the party's current builds. See [[Loot Generation]].
 
-**Provisional T0 availability:** T0 equipment comes only from crafting and vendors; ordinary enemy and chest equipment drops begin at T1. This remains open to tuning. Crafting is deferred from V1, so any V1 T0 availability comes from authored vendor stock.
+**Provisional T0 availability:** T0 equipment comes from crafting and vendors, with higher-level [[Salvaging]] intended to recover shells from composed gear. Ordinary enemy and chest equipment drops begin at T1. This remains open to tuning. Crafting is deferred from V1; Salvaging's basic access and recovery milestones remain open.
+
+[[Salvaging]] is a player-owned skill with no direct battle use or consequence. The conflicting V1 salvage scope below remains unresolved; the new progression direction does not assign advanced recovery to a prototype yet.
 
 ## V1 Prototype: The Math & Mechanics Sandbox
 
@@ -20,7 +22,7 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
 ### In Scope (Must Build)
 *   **RTwP Combat Core:** Global Cooldown (1.2s), independent Auto-Attack toggle (hotbar bindable), Hit Resolution (Accuracy/Dodge/Parry/Block/Armor/MR), Threat generation, and Pause Commands.
 *   **Stealth & Movement:** Auto-attack suppression, stealth-breaking rules (breaks on damage dealt/taken), and movement continuity.
-*   **Skills & Abilities:** 9 specific Skills (Sword, Bow, 1-Handed, Shield, Heavy Armor, Light Armor, Fire Magic, Light Magic, Perception) and their 27 associated V1 Abilities (3 per skill).
+*   **Skills & Abilities:** 9 specific Character Skills (Sword, Bow, 1-Handed, Shield, Heavy Armor, Light Armor, Fire Magic, Light Magic, Perception) and their 27 associated V1 Abilities (3 per skill).
 *   **Resources:** Stamina and Mana pools, regeneration, and cantrip/heavy-hitter cost balancing. (Dodge/Parry/Block cost 0 Stamina).
 *   **Status Effects:** Periodic effects (Burn, Bleed), mitigation modifiers (Fortify, Aura of Warding), and control states (Stun, Slow, Stealthed, Marked).
 *   **V1 Enemy Dummies:** Four hand-authored test enemies (Ironclad Brute, Ember Caster, Skittering Swarm, Pack Alpha) with fixed flat stats for deterministic math validation. The snapshot generator is not used in V1.
