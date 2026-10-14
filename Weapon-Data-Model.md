@@ -62,6 +62,8 @@ auto_attack_damage = base_damage × (0.7 × primary_stat/10 + 0.3 × secondary_s
 
 **Normalization note:** Auto-attack speeds are tuned so that DPS (damage per second) is roughly comparable across weapon types at the auto-attack layer. Weapon identity lives in rhythm, proc frequency, crit opportunity, damage type, and ability synergy — not in raw auto-attack DPS gaps.
 
+**XP normalization baseline:** A qualifying auto-attack awards `target_auto_attack_xp_per_second × configured_attack_interval_seconds`, then distributes that budget through [[Skills & Proficiencies]] Hand Share XP. This normalizes the total theoretical auto-attack XP rate rather than creating a different XP-cost curve for every weapon skill. The numerical target rate, base-versus-effective interval policy, and dual-wield XP-event boundary remain tuning/design work. Activated abilities do not automatically inherit this interval-based award.
+
 ## Default Auto-Attack Speeds (Provisional)
 
 | Weapon | Speed (s/swing) | Feel |

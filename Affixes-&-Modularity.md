@@ -31,6 +31,7 @@ The player reads normal game language. The engine resolves the underlying tag ma
 These rules are entailed by already-locked systems. They are restated here so the affix system cannot silently contradict the rest of the wiki.
 
 - **Blocks scope by tag/category by default.** A block normally reads “your `[Fire Magic]` abilities…”, not “your Fireball…”. Specific-ability targeting exists only as a hand-placed **signature** effect.
+- **Borrowed abilities retain their authored skill-scope identity.** A block boosting Axe abilities still affects an Axe ability performed with a Sword when that ability is legally cross-compatible. Its qualifying weapon XP goes to the equipped Sword configuration, not Axe. Equipment requirements, discovery metadata, affix scope, and XP routing are separate roles; see [[Abilities & Spells]].
 - **Tags are engine-facing, not tooltip-facing.** Tooltips use natural language with bubble-highlighted terms where appropriate.
 - **Gear stat bonuses live on blocks, not on item shells.** Armor pieces do not inherently carry stats (see [[Armor Data Model]]). Weapon shells carry base damage, damage type split, scaling profile, and auto-attack speed, not stat bonuses. The +1…+5 stat budget from the Relative Delta Rule (see [[Stat Math & Derived Values]]) is delivered through stat blocks.
 - **Specific elemental resistances live on blocks, passives, or statuses, never inherently on armor shells** (see [[RTwP Combat Core]] → Defensive Rolls). The engine clamps each element’s total resistance at 75% regardless of stacking.

@@ -14,7 +14,19 @@ These are separate authored properties. An ability's discovery skill determines 
 
 **Confirmed weapon XP rule:** When a qualifying weapon ability is cross-compatible, it trains the equipped weapon skills rather than its discovery skill. An ability learned through Axe but performed with a Sword trains the Sword configuration. The current provisional [[Skills & Proficiencies]] Hand Share XP baseline determines weapon/support allocation.
 
-Concrete tag and Resource-field representation is still under discussion. Do not use one origin-skill tag to silently impose a weapon restriction or redirect XP. Damage classification and affix-scope tags retain their own meanings; their interaction with borrowed abilities should be specified explicitly. Magic and utility XP routing remain separate design work.
+**Agreed authoring approach:** Use tags with explicit roles, exposed through labeled Godot Inspector fields and dropdowns. Tags can be generated or selected through those fields; routine authoring should not require memorizing tag syntax. Numeric requirements such as a skill-level threshold also have an explicit value field.
+
+| Authored property | Example | Purpose |
+| --- | --- | --- |
+| Unlock skill and threshold | Axe, level threshold | How the ability is discovered. |
+| Equipment requirements | Melee weapon | Which equipment can legally perform it. |
+| XP category / routing | Weapon / equipped hands | Which skills the qualifying action trains. |
+| Effect categories | Physical, Slash, Damage | Mitigation, effect queries, and matching. |
+| Ability skill-scope identity | Axe | Which skill-scoped ability affixes match. |
+
+**Agreed borrowed-ability affix rule:** An item that boosts Axe abilities affects an Axe ability performed with a Sword. The ability retains its authored Axe identity for that affix match, while the weapon action trains the equipped Sword configuration. Merely wielding a Sword does not rewrite the ability's skill-scope tags. Discovery, legality, affix matching, and XP routing must remain independently interpretable.
+
+Exact Resource-field names, the tag registry, requirement-combination syntax, and validation messages remain implementation work. Do not use one origin-skill tag to silently impose a weapon restriction or redirect XP. Magic and utility XP routing remain separate design work.
 
 ## Damage Classification Tags
 

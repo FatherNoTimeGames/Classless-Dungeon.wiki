@@ -72,7 +72,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## H
 
-- **[[Hand Share XP|Skills & Proficiencies]]:** A provisional baseline, open to discussion and tuning, for distributing a qualifying weapon action's XP budget by equipped hands. Current dual-1H and fist/bare-hand configurations use five shares; 2H uses three. Recipients and weights may change; total awarded XP must be conserved.
+- **[[Hand Share XP|Skills & Proficiencies]]:** A provisional baseline, open to discussion and tuning, for distributing a qualifying weapon action's XP budget by equipped hands. Auto-attack budgets scale with attack interval; current dual-1H and fist/bare-hand configurations use five shares, and 2H uses three. Recipients and weights may change; distribution conserves each action's budget.
 
 - **[[Healer Threat Grace|RTwP Combat Core]]:** A provisional 1–2 second window that delays enemy target switches caused by healing while healing threat accumulates normally. Show a visible UI indicator; trigger/refresh details remain open.
 
