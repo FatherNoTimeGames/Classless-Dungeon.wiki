@@ -60,11 +60,11 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## F
 
-- **[[Forced Stealth|RTwP Combat Core]]:** Explicit forced-stealth effects have a maximum 3-second untargetable window and a provisional 3–5 minute cooldown for repositioning or follow-up abilities. See RTwP Combat Core for state and break-rule details.
+- **[[Forced Stealth|RTwP Combat Core]]:** Explicit forced-stealth effects have a maximum 3-second untargetable window and an earlier provisional 3–5 minute cooldown estimate for repositioning or follow-up abilities, now under review against the newer roughly one-minute mission-pacing guideline. See RTwP Combat Core for state and break-rule details.
 
 ## G
 
-- **[[GCD (Global Cooldown)|RTwP Combat Core]]:** 1.2-second cooldown applied after most activated abilities. Prevents ability spam.
+- **[[GCD (Global Cooldown)|RTwP Combat Core]]:** Per-unit cooldown applied after most activated abilities. Current baseline 1.2 seconds; a rounded 1.0-second replacement is proposed. Personal-cooldown overlap versus sequential timing remains open.
 
 - **[[Gear Damping Weight|Enemy Design & Threat]]:** Tuning parameter (default 0.5) reducing how much gear upgrades affect party snapshot.
 

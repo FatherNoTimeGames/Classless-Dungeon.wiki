@@ -65,7 +65,7 @@ These are the buff statuses used for the V1 prototype. Values are provisional tu
 
 ## Forced Stealth Scope
 
-The revised combat source gives explicit forced-stealth effects a maximum 3-second untargetable window and a provisional 3–5 minute cooldown. This does not replace the authored `Until Removed` duration of `buff_stealthed`. State composition and break interactions remain open in [[RTwP Combat Core]] and [[Status Effects Schema]]; no new forced-stealth status or ability is invented here.
+The revised combat source gives explicit forced-stealth effects a maximum 3-second untargetable window and an earlier provisional 3–5 minute cooldown estimate, now under review against the newer roughly one-minute mission-pacing guideline. This does not replace the authored `Until Removed` duration of `buff_stealthed`. State composition and break interactions remain open in [[RTwP Combat Core]] and [[Status Effects Schema]]; no new forced-stealth status or ability is invented here.
 
 ## Future Buffs
 

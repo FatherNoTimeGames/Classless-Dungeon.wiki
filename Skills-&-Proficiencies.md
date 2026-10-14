@@ -78,7 +78,7 @@ The existing Strong Strike entry explicitly grants XP only to the equipped weapo
 **Agreed direction:** Account for weapon speed in the auto-attack award formula rather than compensate with a different XP-cost curve for each weapon skill. Normalize the total auto-attack training budget before distributing it through Hand Share XP.
 
 ```text
-auto_attack_xp = target_auto_attack_xp_per_second × configured_attack_interval_seconds
+auto_attack_xp = target_auto_attack_xp_per_second × effective_attack_interval_seconds
 skill_xp = auto_attack_xp × skill_share_weight / total_share_weight
 ```
 
@@ -86,7 +86,7 @@ The target rate is an exported tuning value. As an illustrative example, a targe
 
 This replaces the earlier goal of identical auto-attack XP per action with comparable total auto-attack XP per combat time. Hand-share weights still intentionally affect how much each individual skill receives; equal total rates do not guarantee equal per-skill progression. Actual encounter rates can differ through movement, interruptions, and action eligibility.
 
-Use the configured simulation interval, not how long the player happened to wait before attacking. Award on a qualifying action; waiting or pausing alone does not generate training credit. Still decide whether the configured interval is the authored base value or the effective value after speed modifiers. **Effective interval** means the interval actually used by the simulation after applicable modifiers: a Sword with a normal 1.4-second interval that is changed to 1.0 second by a speed buff has an effective interval of 1.0 second. This is not elapsed time since the last attack. Using the authored base permits haste to increase XP rate; using the effective interval can keep the target rate neutral to haste.
+**Confirmed interval choice:** Use the effective simulation interval after speed modifiers, not the authored base value and not how long the player happened to wait before attacking. A Sword changed from 1.4 seconds to 1.0 second by a speed buff uses 1.0 second in the XP formula. This keeps the theoretical total auto-attack XP rate neutral to haste. Waiting or pausing alone does not generate training credit. Snapshot the interval associated with the qualifying attack rather than retroactively changing a completed attack's award when a modifier changes.
 
 Dual-wield attack cycles and off-hand strikes still need one explicit XP-event boundary. The normalization must not accidentally award two complete shared budgets for one combined action. See [[Weapon Data Model]].
 
@@ -104,23 +104,25 @@ Award XP for a successfully executed qualifying cast/action. Distinguish executi
 
 An executed miss is practice and is not a failed cast for XP purposes. Do not require positive damage to grant attack XP, and do not interpret a `Missed` or `Dodged` result as an execution failure. Determine eligibility from the action lifecycle and effect category, not simply from the damage number. Exact useful-effect tests for buffs and utility remain authoring work, consistent with the rule that ineffective repetition earns nothing.
 
-### Cooldown-Weighted Activated Ability XP — Proposal for Discussion
+### Activated Ability XP — Agreed Provisional Structure
 
-The latest proposal replaces the earlier equal-award proposal with a common GCD-only award and an increasing award for an ability's own cooldown: a 2-second cooldown grants somewhat more than a GCD-only action, a 3-second cooldown somewhat more again. The exact formula is not yet adopted.
-
-**Agreed ability-frequency direction:** Activated abilities that ignore the GCD or have their own cooldown should be few and far between. Those exceptional abilities can have explicitly authored and tuned XP rules. Most activated abilities use the common GCD-only baseline. This does not place auto-attacks on the GCD or remove the established movement/interrupt exceptions.
-
-An illustrative linear formula to evaluate is:
+Use a common GCD-only award, a bounded cooldown bonus, and explicitly tuned exceptions for rare unusual abilities. This structure is agreed as a provisional baseline; numerical awards, bonus shape, and the cap remain tuning work.
 
 ```text
-ability_xp = gcd_only_xp × max(applicable_gcd, ability_cooldown) / applicable_gcd
+ability_xp = gcd_only_xp × bounded_cooldown_bonus
 ```
 
-At a 1.2-second GCD and an illustrative 12-XP baseline, this yields 12 XP for GCD-only, 20 XP for a 2-second cooldown, and 30 XP for a 3-second cooldown. These numbers and linear scaling are discussion examples, not locked tuning. Do not apply this formula to off-GCD actions without an explicit rule.
+The bonus is 1 for an ordinary GCD-only ability. Abilities with their own cooldown may receive a larger award, but the bonus is bounded rather than increasing without limit for every second of cooldown. Rare exceptions use explicit authored values instead of hidden special cases or separate weapon-skill XP-cost curves.
 
-**Independent-cooldown limitation:** Ability cooldowns are separate timers. A character can rotate several cooldown abilities while still acting every GCD, so weighting XP by each cooldown does not normalize the total ability XP rate the way a single auto-attack timer does. Unbounded linear scaling also gives very large awards to long-cooldown abilities. Consider a bounded/softened shared cooldown bonus and the rare hand-authored exceptions rather than assuming every cooldown second should pay linearly.
+**GCD participation:** Most, ideally all, activated combat abilities respect the GCD, including those with personal cooldowns. Explicit off-GCD exceptions should be few and far between. Auto-attacks retain their independent timer. Review existing interrupt, counter-attack, and movement exceptions explicitly rather than silently removing them.
 
-Base-versus-effective cooldown selection, cast/channel duration, charges/resets, bonus limits, one-award-per-activation boundaries, and how ability XP combines with auto-attack XP remain open. Waiting longer than an ability's configured recovery does not increase its award. Eligibility above is agreed regardless of which reward formula is selected.
+**Timer semantics still to resolve:** Respecting the GCD does not itself make personal cooldowns shared or additive. In the usual overlapping model, an ability with a 2-second personal cooldown and 1-second GCD is reusable after 2 seconds, and another ability can be used after 1 second. A custom sequential model could start the 2-second personal timer after the GCD and make that ability reusable after 3 seconds; other abilities could still be used after the 1-second GCD. Do not assume that a sequential per-ability timer blocks all other abilities for its full duration. See [[RTwP Combat Core]].
+
+**Mission pacing direction:** Prefer short cooldowns suitable for mission-based play, generally no longer than roughly 1 minute. This is a tuning guideline, not an established hard cap. Existing multi-minute estimates, including forced stealth's 3–5 minutes, need review against this direction; no replacement duration has been chosen.
+
+**Rotation consideration:** A character can rotate several personally cooled abilities while respecting the common GCD. A bounded bonus limits the extra training reward from that rotation; it does not mathematically equalize every rotation's total XP rate. Whether that additional reward is desirable is a balance question, not evidence that each skill needs a different XP curve.
+
+Bonus shape/cap, base-versus-effective personal cooldown selection, cast/channel duration, charges/resets, one-award-per-activation boundaries, and interaction with auto-attack XP remain open. Waiting longer than an ability's configured recovery does not increase its award. The confirmed action eligibility rules above apply regardless of the final formula.
 
 ## Skill-Driven Stat Growth
 

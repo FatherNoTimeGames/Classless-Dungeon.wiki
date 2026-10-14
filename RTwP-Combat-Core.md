@@ -16,10 +16,12 @@ This page defines the real-time-with-pause simulation layer. All combat interact
 The GCD prevents ability spam while enabling fluid combos. It is a soft cooldown applied per-unit after most **activated** actions.
 
 - **Scope:** The GCD governs abilities, consumables, and activated items. It does **not** govern auto-attacks, which run on an independent per-weapon auto-attack timer (see [[Weapon Data Model]]). The two systems are orthogonal: a unit can auto-attack on its weapon timer while simultaneously being on GCD for abilities.
-- **Base Duration:** 1.2 seconds, tunable.
+- **Base Duration:** Current baseline 1.2 seconds, tunable. A rounded **1.0-second** replacement is proposed for discussion; it is not yet adopted. Preserve the distinction between GCD duration and an ability's personal cooldown.
 - **Exceptions:** Movement, dodges, interrupts, auto-attacks, auto-attack toggles, and abilities tagged `No GCD` do not trigger the GCD.
 - **Visibility:** The UI must clearly show remaining GCD for the selected unit and party frames where useful.
 - **Pause Interaction:** Pause commands do not bypass the GCD. If a commanded action is legally usable outside the GCD, it may execute immediately. Otherwise, it waits until the unit can legally perform it.
+- **Personal Cooldowns:** Most, ideally all, activated combat abilities respect the GCD even when they have their own cooldown. Off-GCD exceptions should be rare and explicitly authored.
+- **Overlap vs Sequential Timing — Open:** A personal cooldown can run concurrently with the GCD, or a custom rule could start it after the GCD. With a proposed 1-second GCD and a 2-second personal cooldown, these models make that ability reusable after 2 or 3 seconds respectively. Either model can allow a different ability after the GCD; respecting the GCD does not by itself make all personal timers shared. Resolve this before using recovery duration in XP tuning.
 
 ## Telegraphs & Readability
 
@@ -270,7 +272,7 @@ Stealth is a targeting state, not simply a visual effect. It is governed by the 
 Explicit forced-stealth effects have the following limits in the revised source:
 
 - **Untargetable window:** A maximum of **3 seconds**.
-- **Cooldown:** **3–5 minutes**, provisional tuning.
+- **Cooldown:** Earlier **3–5 minute** estimate remains provisional and is **under review** against the newer mission-pacing preference for cooldowns generally no longer than roughly 1 minute. No replacement value is chosen; do not treat the multi-minute estimate as a finalized exception.
 - **Purpose:** Repositioning or enabling follow-up abilities.
 - **Threat:** Stealth retains existing threat; forced stealth does not create a threat reset.
 

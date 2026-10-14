@@ -32,7 +32,7 @@ Exact Resource-field names, the tag registry, requirement-combination syntax, an
 
 XP is awarded for successfully executed qualifying casts/actions. Failed or cancelled casts and ineffective repetition earn no XP. A qualifying ability that executes but misses through evasion or hit calculation still earns XP: a missed attack is distinct from a cast that never successfully executes. See [[Skills & Proficiencies]].
 
-Activated abilities that ignore the GCD or have their own cooldown should be rare and can have explicitly authored/tuned XP rules. A common GCD-only award with cooldown-weighted bonuses is currently a proposal, not a finalized formula. Auto-attacks retain their independent timer and interval-normalized award.
+Most, ideally all, activated combat abilities respect the GCD, including those with their own cooldown. Off-GCD and personally cooled exceptions should be rare and can have explicitly authored/tuned XP rules. A common GCD-only XP award, bounded cooldown bonus, and tuned exceptions are now the agreed provisional structure; exact numerical tuning and timer semantics remain open. Prefer mission-appropriate cooldowns generally no longer than roughly 1 minute; this is a guideline rather than a hard cap. Auto-attacks retain their independent timer and effective-interval-normalized award. See [[Skills & Proficiencies]].
 
 ## Damage Classification Tags
 

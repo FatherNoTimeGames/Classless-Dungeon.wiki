@@ -137,7 +137,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
 
 ## Forced Stealth Authoring
 
-The revised source limits forced-stealth effects to a maximum 3-second untargetable window and a provisional 3–5 minute cooldown. Ordinary Stealthed statuses continue to use their authored duration and global stealth rules.
+The revised source limits forced-stealth effects to a maximum 3-second untargetable window and an earlier provisional 3–5 minute cooldown estimate, now under review against the newer roughly one-minute mission-pacing guideline. Ordinary Stealthed statuses continue to use their authored duration and global stealth rules.
 
 The schema currently separates `Stealthed` and `Untargetable`. How a forced-stealth effect combines those states and handles damage, hostile actions, and detection is still an open design question in [[RTwP Combat Core]]. Do not silently redefine either enum value or treat untargetability as damage immunity.
 
