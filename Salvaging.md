@@ -13,6 +13,8 @@ Salvaging is the first **player-owned skill**. It converts unwanted equipment in
 - Salvaging does not interact with the character training system, including Training Grounds, idle training, and paid catch-up training.
 - Inventory management should remain lightweight. Salvaging should provide convenient cleanup rather than frequent mandatory processing.
 
+Player ownership follows from its shared-inventory operation and usefulness during dungeon runs. Its outputs feed crafting without requiring the player to act directly on a character. Crafting itself remains tied to Hub NPC progression.
+
 ## Availability
 
 Salvaging is available in the Hub and between fights during a dungeon expedition, when the party is out of combat. It is unavailable during combat, including while combat is paused. The earlier Hub-only restriction and proposed paused-combat access are superseded. Equipped-item handling remains open.
@@ -38,7 +40,11 @@ Higher-level shell recovery adds a derived T0 source: a dropped composed item ca
 
 ## Progression and Open Work
 
-- Define Salvaging XP eligibility, awards, the leveling curve, and any level cap independently of character skill growth and Hand Share XP.
+**XP source:** Salvaging XP is earned through salvaging itself. It does not require or interact with character training.
+
+**Progression direction:** Favor clear recovery capabilities and predictable outcomes over numerous small percentage bonuses. Basic salvage should be quick, with advanced recovery available when wanted. Detailed output rules remain open.
+
+- Define qualifying salvage events, XP awards, the leveling curve, and any level cap independently of character skill growth and Hand Share XP.
 - Set recovery unlock thresholds and item-tier requirements.
 - Define recovery of Minor, Major, and Signature blocks, and whether extracted blocks require recipes for later use.
 - Choose combinations of scraps, retained shells, and extracted blocks; reconcile them with crafting costs and tier-based salvage yields.

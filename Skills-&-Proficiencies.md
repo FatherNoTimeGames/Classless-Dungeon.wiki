@@ -9,6 +9,10 @@ This page defines character proficiencies and distinguishes them from player-own
 - **Character skills:** Progression belongs to an individual recruit. The proficiency, cap, growth-split, and catch-up rules below apply to these skills.
 - **Player-owned skills:** Progression belongs to the player independently of the party roster. Their abilities are meta progression passives, and they do not interact with character training, including Training Grounds, idle training, or paid catch-up. [[Salvaging]] is the first example: it is available in the Hub and between fights, has no direct battle use or consequence, and grants no character stat-growth bonus. XP, caps, and unlock rules are defined separately.
 
+Player-owned skills support shared player-facing systems, such as the inventory, with operations useful during dungeon expeditions and outputs that feed other systems. They do not represent the player personally performing character actions such as applying bandages. Salvaging's inventory-cleanup purpose is the reason for its ownership.
+
+First Aid remains character-owned. Its detailed mechanics are not yet designed; it is not inherently restricted to out-of-combat use and should be meaningfully distinct from other healing. Crafting remains Hub NPC progression, and Hub Intel remains a Hub-side system. Neither currently needs an in-dungeon player-skill operation. Additional player skills should have a distinct functional purpose; expanding the category alone is not a reason to move existing skills.
+
 ## Skill Caps and Thresholds
 
 Skills have a maximum level cap of at least **20**. The gap between skill level thresholds required to unlock new abilities widens as the skill increases, ensuring that mastering a skill tree is a long-term campaign investment.

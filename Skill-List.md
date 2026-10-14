@@ -82,7 +82,7 @@ Non-combat, tactical, or field-support skills that manipulate the battlefield, i
 | Skill | Growth split | Description and requirements | Notes |
 | --- | --- | --- | --- |
 | Perception | 70 DEX / 30 WIS | Information gathering, enemy marking, and threat manipulation. |  |
-| First Aid | 70 WIS / 30 DEX | Out-of-combat healing, applying bandages, and curing physical ailments. |  |
+| First Aid | 70 WIS / 30 DEX | Medical support, including potential bandaging and treatment of physical ailments. | Character-owned. Detailed mechanics are not yet designed; not inherently restricted to out-of-combat use. Should be meaningfully distinct from other healing. |
 | Beast Taming | 70 WIS / 30 AGI | Taming, commanding, and synergizing with animal companions. | Canonical Name: Beast Taming. Retain the `beast_taming` tag; the alternate "Animal Handling" label from the condensed export is not adopted. |
 | Stealth | 70 AGI / 30 DEX | Physical concealment, sneaking, backstabs, and trap disarming. (Distinct from the magical cloaking of Shadow Magic). |  |
 
@@ -90,6 +90,8 @@ Non-combat, tactical, or field-support skills that manipulate the battlefield, i
 
 These skills belong to the player independently of recruits. Their abilities are meta progression passives, and they do not interact with character training. Character growth splits, Hand Share XP, and character skill caps do not automatically apply.
 
+Their scope is shared player-facing systems with useful in-dungeon operations, such as inventory processing that feeds crafting. Salvaging is the only adopted player skill so far; First Aid, NPC crafting, and Hub Intel retain their existing ownership.
+
 | Skill | Purpose | Progression status |
 | --- | --- | --- |
-| [[Salvaging]] | Inventory cleanup in the Hub and between fights, plus crafting resources; higher levels are intended to unlock keeping T0 shells and/or extracting affix blocks. No direct battle use or consequence. | Player-owned passive unlocks; XP rules, caps, recovery thresholds, outputs, and equipped-item handling remain open. |
+| [[Salvaging]] | Inventory cleanup in the Hub and between fights, plus crafting resources; higher levels are intended to unlock keeping T0 shells and/or extracting affix blocks. No direct battle use or consequence. | XP is earned through salvaging; passive unlocks favor clear capabilities and predictable recovery. XP eligibility/awards, caps, recovery thresholds, outputs, and equipped-item handling remain open. |
