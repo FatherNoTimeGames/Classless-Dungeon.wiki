@@ -24,6 +24,7 @@ Recommended entry fields:
 - **Mitigation Type:** If applicable, states how damage was reduced or avoided. Examples: Dodged, Parried, Blocked, Resisted, Vulnerable, Immune, Ignored Armor.
 - **Directive Reference:** Matched Directive rule, if the action came from Tactical Directives.
 - **Failure Reason:** Reason an action failed, if applicable.
+- **XP Outcome:** When XP feedback is shown, distinguish completed casts/actions from hit results. Executed attacks that miss through hit/evasion resolution can still earn XP; failed, cancelled, and ineffective actions earn none. See [[Skills & Proficiencies]].
 
 ## Resolution Types
 

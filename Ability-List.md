@@ -15,7 +15,7 @@ This page catalogs the executable Abilities and Spells available to characters. 
 - **Stealth:** Gaining Stealthed disables Auto-Attack. Auto-Attack remains disabled while Stealthed. Any Auto-Attack that deals damage breaks Stealthed.
 - **Damage:** Uses the equipped weapon's authored base damage, damage type split, and 70/30 stat scaling profile. See [[Weapon Data Model]].
 - **Status Effects:** Auto-attacks do not apply status effects.
-- **Skill XP:** Qualifying auto-attacks award XP per action, distributed by the equipped-hand configuration. See [[Skills & Proficiencies]]. No encounter-wide contribution threshold applies.
+- **Skill XP:** Qualifying auto-attacks award interval-normalized XP per action, distributed by equipped hands. An executed attack that misses through hit/evasion resolution still earns XP. Failed, cancelled, or ineffective actions do not. See [[Skills & Proficiencies]]. No encounter-wide contribution threshold applies.
 
 ### Strong Strike
 

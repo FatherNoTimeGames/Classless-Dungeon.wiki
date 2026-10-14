@@ -242,7 +242,7 @@ Every unit has a default **Auto-Attack** using their equipped weapon, or the Una
 - **Damage:** 100% of the equipped weapon's base damage range, scaled by that weapon's authored 70/30 stat profile. Formula: `base_damage × (0.7 × primary_stat/10 + 0.3 × secondary_stat/10)`. (Provisional; see [[Weapon Data Model]].)
 - **Status Effects:** Auto-attacks deal the weapon's authored damage type(s) but do **not** apply status effects. Status effects come exclusively from abilities, consumables, and explicit effects. A weapon may deal Fire damage on auto-attack without applying Burn; Burn comes from a Fire Magic ability.
 - **Movement:** Movement does **not** cancel or pause the auto-attack timer while Auto-Attack is enabled.
-- **Skill XP:** A qualifying auto-attack awards a per-action XP budget distributed by equipped hands, including Unarmed/Fists where appropriate. See [[Skills & Proficiencies]] for hand-share allocation. The old encounter-wide contribution threshold no longer gates these awards.
+- **Skill XP:** A qualifying auto-attack awards an interval-normalized per-action XP budget distributed by equipped hands, including Unarmed/Fists. An executed attack that misses through hit/evasion resolution still earns XP; a failed, cancelled, or ineffective action does not. See [[Skills & Proficiencies]] for eligibility and hand-share allocation. The old encounter-wide contribution threshold no longer gates these awards.
 - **Stealth Interaction:** Any Auto-Attack that deals damage breaks Stealthed. Gaining Stealthed disables Auto-Attack. Auto-Attack remains disabled while the unit is Stealthed. Removing Stealthed does not automatically re-enable Auto-Attack.
 
 ## Stealth

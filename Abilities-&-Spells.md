@@ -28,6 +28,12 @@ These are separate authored properties. An ability's discovery skill determines 
 
 Exact Resource-field names, the tag registry, requirement-combination syntax, and validation messages remain implementation work. Do not use one origin-skill tag to silently impose a weapon restriction or redirect XP. Magic and utility XP routing remain separate design work.
 
+## Action Completion and XP Eligibility
+
+XP is awarded for successfully executed qualifying casts/actions. Failed or cancelled casts and ineffective repetition earn no XP. A qualifying ability that executes but misses through evasion or hit calculation still earns XP: a missed attack is distinct from a cast that never successfully executes. See [[Skills & Proficiencies]].
+
+Activated abilities that ignore the GCD or have their own cooldown should be rare and can have explicitly authored/tuned XP rules. A common GCD-only award with cooldown-weighted bonuses is currently a proposal, not a finalized formula. Auto-attacks retain their independent timer and interval-normalized award.
+
 ## Damage Classification Tags
 
 Every damage-dealing ability, spell, auto-attack, and periodic damage effect has an innate damage classification used by the engine for broad effects, conversion effects, mitigation routing, and combat log clarity.

@@ -16,7 +16,7 @@ Skills level up through active use in combat, governed by **Skill XP Per Action*
 
 ## Skill XP Per Action
 
-Skill XP is awarded **per qualifying action**, rather than generated as an end-of-encounter reward. A qualifying weapon action produces an XP budget `X` that is distributed across the character's weapon/support skills according to their equipped hands. Auto-attack budgets are normalized by attack interval as described below; an equal budget for activated abilities is a separate proposal.
+Skill XP is awarded **per qualifying action**, rather than generated as an end-of-encounter reward. A qualifying weapon action produces an XP budget `X` that is distributed across the character's weapon/support skills according to their equipped hands. Auto-attack budgets are normalized by attack interval as described below; cooldown-weighted activated-ability budgets are a separate proposal.
 
 **Conservation rule:** For an action awarding `X` XP, all hand-skill allocations must total exactly `X`. Repeated shares feed the same skill; they do not create extra XP budgets. Speed normalization changes the auto-attack budget per attack so faster and slower weapons can have comparable total XP rates. Hand Share XP then distributes that budget without multiplying it.
 
@@ -69,7 +69,7 @@ The existing Strong Strike entry explicitly grants XP only to the equipped weapo
 - Implement the agreed role-separated tag/Inspector authoring approach; exact schema names, requirements syntax, and validation remain to be specified.
 - Specify Shield/Focus and other hand configurations not covered by the confirmed examples.
 - Define XP events and allocation for Armor, Magic, and Utility skills, including whether they share or have separate action budgets.
-- Define one XP-bearing action for dual strikes, multi-hit attacks, periodic ticks, misses, and triggered counter-attacks to prevent accidental duplicate awards.
+- Define one XP-bearing action for dual strikes, multi-hit attacks, periodic ticks, and triggered counter-attacks to prevent accidental duplicate awards. Completed attacks that miss through hit/evasion resolution still qualify for XP.
 - Define rounding/remainders and maximum-level redistribution while preserving the intended action budget.
 - Compare XP per unit of combat time as well as XP per action; equal awards per action do not by themselves normalize different attack speeds.
 
@@ -86,17 +86,41 @@ The target rate is an exported tuning value. As an illustrative example, a targe
 
 This replaces the earlier goal of identical auto-attack XP per action with comparable total auto-attack XP per combat time. Hand-share weights still intentionally affect how much each individual skill receives; equal total rates do not guarantee equal per-skill progression. Actual encounter rates can differ through movement, interruptions, and action eligibility.
 
-Use the configured simulation interval, not how long the player happened to wait before attacking. Award on a qualifying action; waiting or pausing alone does not generate training credit. Still decide whether the configured interval is the authored base value or the effective value after speed modifiers. The former permits haste to increase XP rate; the latter can keep the target rate neutral to haste.
+Use the configured simulation interval, not how long the player happened to wait before attacking. Award on a qualifying action; waiting or pausing alone does not generate training credit. Still decide whether the configured interval is the authored base value or the effective value after speed modifiers. **Effective interval** means the interval actually used by the simulation after applicable modifiers: a Sword with a normal 1.4-second interval that is changed to 1.0 second by a speed buff has an effective interval of 1.0 second. This is not elapsed time since the last attack. Using the authored base permits haste to increase XP rate; using the effective interval can keep the target rate neutral to haste.
 
 Dual-wield attack cycles and off-hand strikes still need one explicit XP-event boundary. The normalization must not accidentally award two complete shared budgets for one combined action. See [[Weapon Data Model]].
 
-### Activated Ability XP — Proposal for Discussion
+### Qualifying Action XP — Confirmed Eligibility
 
-The proposed baseline is one equal total XP award per qualifying activated-ability use across abilities, independent of the equipped weapon's swing interval. It has not yet been finalized.
+Award XP for a successfully executed qualifying cast/action. Distinguish execution failure from the attack's hit result:
 
-This avoids maintaining a custom XP value for every ability, but it does not equalize XP per second: short-GCD, off-GCD, inexpensive, and rapidly repeatable abilities can qualify more often than long-cooldown abilities. Resource costs, cooldowns, and casts should not silently change the award unless a later explicit rule calls for it.
+| Outcome | XP eligibility |
+| --- | --- |
+| Action fails to execute, such as invalid target, insufficient resources, or an execution-blocking range/legality failure | No XP. |
+| Cast/action is cancelled or interrupted before successful completion | No XP. |
+| Ineffective repetition, such as healing that restores no health or a utility action that achieves no useful effect | No XP. |
+| Qualifying attack executes and hits | XP. |
+| Qualifying auto-attack or ability executes but misses through evasion/hit-chance resolution | XP. |
 
-Possible safeguards to discuss include one award per activation rather than per target/hit/tick, no awards for failed or cancelled actions, and a meaningful-effect requirement for healing/buffs/utility. The exact meaning of a qualifying activation and how ability XP combines with auto-attack XP remain open. These are proposals, not adopted eligibility rules. Relevant Magic and Utility routing also needs definition.
+An executed miss is practice and is not a failed cast for XP purposes. Do not require positive damage to grant attack XP, and do not interpret a `Missed` or `Dodged` result as an execution failure. Determine eligibility from the action lifecycle and effect category, not simply from the damage number. Exact useful-effect tests for buffs and utility remain authoring work, consistent with the rule that ineffective repetition earns nothing.
+
+### Cooldown-Weighted Activated Ability XP — Proposal for Discussion
+
+The latest proposal replaces the earlier equal-award proposal with a common GCD-only award and an increasing award for an ability's own cooldown: a 2-second cooldown grants somewhat more than a GCD-only action, a 3-second cooldown somewhat more again. The exact formula is not yet adopted.
+
+**Agreed ability-frequency direction:** Activated abilities that ignore the GCD or have their own cooldown should be few and far between. Those exceptional abilities can have explicitly authored and tuned XP rules. Most activated abilities use the common GCD-only baseline. This does not place auto-attacks on the GCD or remove the established movement/interrupt exceptions.
+
+An illustrative linear formula to evaluate is:
+
+```text
+ability_xp = gcd_only_xp × max(applicable_gcd, ability_cooldown) / applicable_gcd
+```
+
+At a 1.2-second GCD and an illustrative 12-XP baseline, this yields 12 XP for GCD-only, 20 XP for a 2-second cooldown, and 30 XP for a 3-second cooldown. These numbers and linear scaling are discussion examples, not locked tuning. Do not apply this formula to off-GCD actions without an explicit rule.
+
+**Independent-cooldown limitation:** Ability cooldowns are separate timers. A character can rotate several cooldown abilities while still acting every GCD, so weighting XP by each cooldown does not normalize the total ability XP rate the way a single auto-attack timer does. Unbounded linear scaling also gives very large awards to long-cooldown abilities. Consider a bounded/softened shared cooldown bonus and the rare hand-authored exceptions rather than assuming every cooldown second should pay linearly.
+
+Base-versus-effective cooldown selection, cast/channel duration, charges/resets, bonus limits, one-award-per-activation boundaries, and how ability XP combines with auto-attack XP remain open. Waiting longer than an ability's configured recovery does not increase its award. Eligibility above is agreed regardless of which reward formula is selected.
 
 ## Skill-Driven Stat Growth
 
