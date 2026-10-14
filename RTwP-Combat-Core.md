@@ -21,7 +21,7 @@ The GCD prevents ability spam while enabling fluid combos. It is a soft cooldown
 - **Visibility:** The UI must clearly show remaining GCD for the selected unit and party frames where useful.
 - **Pause Interaction:** Pause commands do not bypass the GCD. If a commanded action is legally usable outside the GCD, it may execute immediately. Otherwise, it waits until the unit can legally perform it.
 - **Personal Cooldowns:** Most, ideally all, activated combat abilities respect the GCD even when they have their own cooldown. Off-GCD exceptions should be rare and explicitly authored.
-- **Overlap vs Sequential Timing — Open:** A personal cooldown can run concurrently with the GCD, or a custom rule could start it after the GCD. With a proposed 1-second GCD and a 2-second personal cooldown, these models make that ability reusable after 2 or 3 seconds respectively. Either model can allow a different ability after the GCD; respecting the GCD does not by itself make all personal timers shared. Resolve this before using recovery duration in XP tuning.
+- **Concurrent Personal Cooldowns — Confirmed:** The shared GCD and an ability's personal cooldown run concurrently. Do not add their durations. The ability must be clear of both timers before reuse; a different ready ability may be used once the GCD ends. With a 1-second GCD and a 2-second personal cooldown, the original ability is reusable after 2 seconds, not 3. Personal cooldowns remain specific to their abilities; ordinary combat-legality checks still apply.
 
 ## Telegraphs & Readability
 

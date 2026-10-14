@@ -64,7 +64,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## G
 
-- **[[GCD (Global Cooldown)|RTwP Combat Core]]:** Per-unit cooldown applied after most activated abilities. Current baseline 1.2 seconds; a rounded 1.0-second replacement is proposed. Personal-cooldown overlap versus sequential timing remains open.
+- **[[GCD (Global Cooldown)|RTwP Combat Core]]:** Per-unit cooldown applied after most activated abilities. Current baseline 1.2 seconds; a rounded 1.0-second replacement is proposed. Personal cooldowns run concurrently with the GCD; do not add the durations. Both timers must allow an action.
 
 - **[[Gear Damping Weight|Enemy Design & Threat]]:** Tuning parameter (default 0.5) reducing how much gear upgrades affect party snapshot.
 
