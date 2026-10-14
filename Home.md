@@ -30,7 +30,7 @@ The mechanical systems that make up the core gameplay loop.
   - [[Affixes & Modularity]]
   - [[Loot, Drops & Economy]]
   - [[Item Levels & Scaling]]
-- [[AI Directives]]
+- [[Tactical Directives]]
 - [[Enemy Design & Threat]]
 - [[Hub & Persistence]]
 - [[Art & Audio Direction]]
@@ -39,3 +39,4 @@ The mechanical systems that make up the core gameplay loop.
 Production tracking, asset management, and prototype scoping.
 - [[Art Asset List]]
 - [[Prototypes]]
+- [[Glossary]]: Quick definitions linked to the detailed system pages.

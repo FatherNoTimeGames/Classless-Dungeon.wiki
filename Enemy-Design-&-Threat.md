@@ -17,12 +17,13 @@ This page defines how enemies are authored, how their stats are generated, and h
 Enemy generation is anchored to a snapshot of the party, not to an abstract level curve. To preserve the "Upgrade Feel" and prevent treadmill parity, the game uses a **Lagging Snapshot**.
 
 - **Running average:** While in the Hub, the game maintains a running average of the party's **Effective Stats** (Inherent + gear + passives).
-- **The Lagging Snapshot (Expedition N-1):** When an expedition loads, it does *not* use the current running average. It uses the snapshot frozen at the end of the **previous** expedition. 
-- **The Power Spike Loop:** If a player finds a massive gear upgrade in Expedition 1, Expedition 2 will still scale to their Expedition 1 stats. The player gets to experience a "Power Spike" run where they over-perform against the enemy curve. By Expedition 3, the snapshot catches up to their new power level.
+- **The Lagging Snapshot (Expedition N-1):** For an unchanged party composition, an expedition uses the previous expedition's frozen snapshot. The Hub party-swap exception below immediately recalculates that anchor when the active roster changes.
+- **The Power Spike Loop:** With the same party composition, the lagging anchor is intended to preserve a run in which newly acquired power outperforms the enemy curve before the snapshot catches up. Swapping an active party member invokes the immediate-recalculation exception. The precise capture point for an unchanged roster still needs to be reconciled with the running-average timeline.
 - **What is included:** Inherent stats, gear bonuses, passives, and Skill Levels earned in previous runs.
 - **What is excluded:** Buffs, temporary statuses, and any runtime modifiers.
 - **Averaged, not summed:** Per-enemy quality scales off the *average*, so a bigger party does not inflate individual enemies. Encounter count handles party size.
-- **New Hire Protection:** Because the snapshot is an average, hiring a low-level recruit drags the average down. The next expedition will scale to a lower snapshot, naturally easing the difficulty while the new recruit levels up.
+- **Hub Party-Swap Exception:** When any active party member is swapped in the Hub, immediately recalculate the Lagging Snapshot using the updated party composition. Include inherent stats, gear bonuses, passives, and Skill Levels; exclude temporary buffs and runtime modifiers. Continue to average rather than sum and retain the Gear Damping Weight. This changes the anchor for the next expedition; it does not rescale enemies during a running expedition. See [[Hub & Persistence]].
+- **New Hire Protection:** Adding a low-level recruit to the active party can lower its average. The Hub party-swap recalculation makes that updated composition available to the next expedition; merely hiring a recruit who stays behind does not change the active-party average.
 - **First Expedition:** The very first expedition of a new game simply uses the hire-time snapshot of the starting party.
 
 ### Gear Damping Weight
@@ -117,6 +118,10 @@ Players generate Threat per [[RTwP Combat Core]]. This section defines how enemi
 - **Stealth interaction:** A Stealthed unit remains in the table but is not a valid target (see [[RTwP Combat Core]] → Stealth). The enemy retargets to the next valid highest Threat and moves toward last known positions. Threat is not cleared.
 - **Forced Target:** Enemy abilities or statuses may apply `Forced Target`, overriding the table per [[Status Effects Schema]].
 - **Multi-enemy:** Each enemy resolves its own table independently. Packs do not share aggro.
+
+### Healing Grace Interaction
+
+The revised combat design adds a provisional **1–2 second healer threat grace period** with a visible UI indicator. Its targeting-versus-threat-generation behavior and interaction with Sticky Aggro are still open in [[RTwP Combat Core]]. Do not infer that effective-healing threat disappears or that ordinary threat decays during this window.
 
 ### Leashing
 
@@ -214,7 +219,7 @@ For V1, the four test dummies below are **hand-authored with fixed flat values**
 ## Confirmed Decisions
 
 - **Stat architecture:** generated flat derived values anchored to a party snapshot; no enemy growth curves. Symmetrical bands, not symmetrical formulas.
-- **Snapshot:** running average of Effective Stats (inherent + gear + passives), frozen at expedition load, buffs excluded, averaged not summed.
+- **Snapshot:** Lagging Snapshot (Expedition N-1) for an unchanged party composition; recalculate immediately when an active party member is swapped in the Hub. Include inherent stats, gear, passives, and Skill Levels; exclude temporary buffs and runtime modifiers. Average rather than sum. Exact capture timing for an unchanged roster remains open.
 - **Gear Damping Weight:** default 0.5, tunable; preserves Upgrade Feel against treadmill parity.
 - **Sticky Aggro:** +10% melee / +30% ranged to switch targets; Taunt bypasses.
 - **No global positional bonuses** for enemies, symmetric with players.

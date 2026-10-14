@@ -59,7 +59,7 @@ Exact reference curve (closed-form: `stat(t) = sqrt(2 × stat_base × t + (stat_
 
 - **Relative Delta Rule:** Because Inherent Stats remain small (capping around 25-30 at endgame), gear bonuses are also kept small (starting at +1, capping around +4 or +5). A single +2 gear upgrade represents a massive ~10% increase to a character's Effective Stat, making loot feel incredibly impactful.
 - **Band Discipline:** Caps sit above what typical stat-plus-gear totals reach. A character should only approach a cap with a dedicated endgame build.
-- **Parallel Enemy Curve:** Enemy stats are generated from a party snapshot taken at expedition load (Effective Stats: inherent + gear + passives, excluding buffs), using the snapshot taken from one expedition before the current one. Full rules in [[Enemy Design & Threat]].
+- **Parallel Enemy Curve:** Enemy stats use a Lagging Snapshot (Expedition N-1), excluding temporary buffs and runtime modifiers. Swapping an active party member in the Hub immediately recalculates that snapshot for the new composition. Full inclusion, averaging, and damping rules live in [[Enemy Design & Threat]]. Exact capture timing for an unchanged roster remains open.
 - **Headroom Audit:** If any derived stat sits within 10% of its cap for a typical build, revisit the conversion or the cap before adding content that pushes it further.
 
 ## Feel Targets & UI Transparency

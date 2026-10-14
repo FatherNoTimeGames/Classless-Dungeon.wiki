@@ -2,7 +2,7 @@
 
 # RTwP Combat Core
 
-This page defines the real-time-with-pause simulation layer. All combat interactions—player, ally, enemy, environmental—are governed by these rules. This system must be stable before [[Classless Characters]], [[AI Directives]], [[Equipment & Build Synergy]], and [[Enemy Design & Threat]] can be meaningfully built.
+This page defines the real-time-with-pause simulation layer. All combat interactions—player, ally, enemy, environmental—are governed by these rules. This system must be stable before [[Classless Characters]], [[Tactical Directives]], [[Equipment & Build Synergy]], and [[Enemy Design & Threat]] can be meaningfully built.
 
 ## Subpages
 
@@ -88,7 +88,7 @@ When an incoming attack successfully bypasses a target's Dodge (Avoidance), it i
 
 ## Threat & Aggro
 
-Threat is the combat system's targeting pressure layer. It is exposed to [[AI Directives]] and enemy behavior.
+Threat is the combat system's targeting pressure layer. It is exposed to [[Tactical Directives]] and enemy behavior.
 
 - **Threat Tables:** Each enemy maintains a threat table of valid hostile units.
 - **Baseline Threat Generation:** 1 point of damage dealt generates 1 point of threat on the target hit. 1 point of **effective** healing generates **1.5 points of threat**, split evenly across all enemies currently in combat. Overhealing generates no threat. This makes healers naturally attractive targets in single-target fights (the tank must work to hold aggro) while remaining manageable in multi-target packs.
@@ -99,6 +99,14 @@ Threat is the combat system's targeting pressure layer. It is exposed to [[AI Di
 - **Inspectable Values:** Threat values must be inspectable in debug and usable by Directive conditions.
 - **No Class Assumptions:** Threat behavior emerges from builds, abilities, gear, and Directives—not from class labels.
 - **Stealth and Threat:** Combat-forced Stealth does not clear threat. A Stealthed unit remains in threat tables but is not a valid target while Stealthed. Non-combat regular stealth does not alter threat.
+
+### Healer Threat Grace
+
+The revised source adds a **1–2 second healer threat grace period**, with a visible UI indicator. Duration is provisional tuning.
+
+**Open behavior:** The export does not state whether the window delays adding healing threat or delays an enemy switching targets because of healing. It also leaves the trigger, refresh behavior, per-enemy scope, and interaction with Sticky Aggro unspecified. Until these are settled, the established effective-healing threat formula remains the baseline; do not silently treat grace as threat removal or a new immunity.
+
+The combat log should identify grace-window events once their behavior is defined. See [[Combat Log UI]] and [[Enemy Design & Threat]].
 
 ## Pause Commands
 
@@ -124,17 +132,17 @@ When the game is paused, a Command Menu opens automatically. The same pause butt
 - **Use Item:** Use a consumable or usable item. Items are drawn from the shared party inventory (see [[Classless Characters]]).
 - **Hold Position:** Do not move. Other behavior may continue according to Directives unless further ordered.
 - **Retreat:** Automatically move a tunable long distance away from enemies using valid navigation.
-- **Stop / Cancel Order:** Clear queued pause commands and return the unit to normal [[AI Directives]] behavior.
+- **Stop / Cancel Order:** Clear queued pause commands and return the unit to normal [[Tactical Directives]] behavior.
 
 ### Command Rules
 
-- Pause commands temporarily override AI Directives.
+- Pause commands temporarily override Tactical Directives.
 - Commands still obey GCD, cast locks, resources, range, status locks, cooldowns, and ability availability.
 - Each unit can queue a maximum of **3 pause commands** for now.
 - A queue limit of **1 per unit** should be prototyped later to compare feel.
 - After queued commands complete or expire, the unit returns to normal Directive behavior.
 - Focus-like targeting during pause is handled by **Attack Target**.
-- Persistent focus logic belongs in AI Directives.
+- Persistent focus logic belongs in Tactical Directives.
 - Mark-type effects, such as a status that increases damage against a marked target, will be defined during ability design.
 
 ## Dual Resource System
@@ -254,3 +262,16 @@ Stealth is a targeting state, not simply a visual effect. It is governed by the 
 - **Stealth-Safe Actions:** Abilities, items, or commands may carry the `stealth_safe` tag. A `stealth_safe` action does not break Stealth by itself unless it also deals damage or is otherwise designated as stealth-breaking.
 - **Movement:** Ordinary movement does not break Stealth by default. This is a provisional prototype rule and may be tuned later. Movement abilities or forced-motion effects may break Stealth if explicitly authored.
 - **Re-Enablement:** Removing Stealthed does not automatically re-enable Auto-Attack. The player must re-engage the target or toggle Auto-Attack back on.
+
+### Forced Stealth Limits
+
+Explicit forced-stealth effects have the following limits in the revised source:
+
+- **Untargetable window:** A maximum of **3 seconds**.
+- **Cooldown:** **3–5 minutes**, provisional tuning.
+- **Purpose:** Repositioning or enabling follow-up abilities.
+- **Threat:** Stealth retains existing threat; forced stealth does not create a threat reset.
+
+These limits describe the forced-stealth effect, rather than making every regular Stealthed status a 3-second effect. The current `buff_stealthed` status remains governed by its authored duration and the ordinary global break rules.
+
+**Open interaction:** Specify how the forced effect combines the schema's separate `Stealthed` and `Untargetable` targeting states, whether damage and hostile actions end its untargetable window, and how detection/reveal affects it. Untargetability is not itself a definition of damage immunity. Do not infer that forced stealth prevents existing periodic damage or extends ordinary stealth indefinitely. See [[Status Effects Schema]] and [[Buffs List]].

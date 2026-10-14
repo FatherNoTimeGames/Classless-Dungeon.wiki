@@ -6,7 +6,7 @@ This page defines the player-facing combat log system. The combat log is a core 
 
 Core combat simulation rules live in [[RTwP Combat Core]].
 
-The combat log exists to support tactical readability, AI debugging, build verification, damage/healing review, status interaction clarity, and player trust in simulation rules. Because the player programs party behavior through AI Directives, the log must make cause and effect explicit.
+The combat log exists to support tactical readability, AI debugging, build verification, damage/healing review, status interaction clarity, and player trust in simulation rules. Because the player programs party behavior through Tactical Directives, the log must make cause and effect explicit.
 
 ## Entry Fields
 
@@ -22,7 +22,7 @@ Recommended entry fields:
 - **Value:** Damage, healing, threat, resource amount, duration, or stack count.
 - **Resolution Type:** Explicitly states what kind of event occurred. See below.
 - **Mitigation Type:** If applicable, states how damage was reduced or avoided. Examples: Dodged, Parried, Blocked, Resisted, Vulnerable, Immune, Ignored Armor.
-- **Directive Reference:** Matched Directive rule, if the action came from AI Directives.
+- **Directive Reference:** Matched Directive rule, if the action came from Tactical Directives.
 - **Failure Reason:** Reason an action failed, if applicable.
 
 ## Resolution Types
@@ -109,11 +109,11 @@ Players should be able to create multiple combat log views.
 - Multiple tabs and multiple detachable windows.
 - Each tab/window can have its own filter set.
 - Windows should be movable and separable where feasible.
-- Players may maintain several logs at once, such as one for damage, one for AI Directives, and one for verbose debugging.
+- Players may maintain several logs at once, such as one for damage, one for Tactical Directives, and one for verbose debugging.
 
-## AI Directive Explanation
+## Tactical Directive Explanation
 
-When an ally acts because of AI Directives, the combat log must explain why.
+When an ally acts because of Tactical Directives, the combat log must explain why.
 
 Example success:
 
@@ -129,6 +129,10 @@ Ally C failed to cast Heal.
 Reason: Insufficient Mana.
 Directive Rule #2 matched: Ally Health < 40%.
 ```
+
+## Healing Grace Feedback
+
+The combat design specifies a visible indicator for the provisional 1–2 second healer threat grace window. Once the behavior is settled, record relevant start/end and delayed-targeting or deferred-threat events so players can inspect the outcome. The export does not yet choose between those behaviors; see [[RTwP Combat Core]].
 
 ## Periodic, Mitigation, Auto-Attack, and Stealth Examples
 

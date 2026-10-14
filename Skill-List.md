@@ -71,6 +71,10 @@ Support skills govern *how* a weapon is wielded. They level up concurrently with
   - **Split:** 70 STR / 30 VIT
   - **Description:** Levels when wielding a 2H weapon. Grants a 10–15% damage bonus on top of normalized base damage, increases AoE weapon ability radius, and generates extra Threat. Grants 1.5x normal skill growth.
 
+### Hand Share XP Reference
+
+The revised equipment XP proposal gives dual-wielding 1H weapons five weapon/support shares and a 2H weapon three shares, with repeated entries feeding the same skill. See [[Skills & Proficiencies]] for the complete breakdown and the open encounter-versus-action allocation decision. These XP shares do not by themselves change the 1.5x permanent 2-Handed growth bonus above.
+
 ## Armor Skills
 Armor skills govern survivability, mitigation layers, and avoidance. All armor skills grant scaling Anti-Crit and feed the stat growth engine based on the physical demands of the armor type.
 
@@ -124,6 +128,7 @@ Non-combat, tactical, or field-support skills that manipulate the battlefield, i
 - **Beast Taming**
   - **Split:** 70 WIS / 30 AGI
   - **Description:** Taming, commanding, and synergizing with animal companions.
+  - **Naming under review:** The condensed exported Skills page calls this skill "Animal Handling," while the embedded source calls it "Beast Taming." The current canonical name and `beast_taming` tag are retained until that rename is confirmed.
 - **Stealth**
   - **Split:** 70 AGI / 30 DEX
   - **Description:** Physical concealment, sneaking, backstabs, and trap disarming. (Distinct from the magical cloaking of Shadow Magic).

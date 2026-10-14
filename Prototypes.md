@@ -9,7 +9,7 @@ Features listed under "Benched" for a specific prototype are fully designed in t
 ## V1 Prototype: The Math & Mechanics Sandbox
 
 **Goal:** Prove the core combat math, RTwP feel, resource flow, and basic loot loop. 
-**Party Control:** Manual only. The player controls all party members directly via the hotbar and pause menu. No AI Directives.
+**Party Control:** Manual only. The player controls all party members directly via the hotbar and pause menu. No Tactical Directives.
 
 ### In Scope (Must Build)
 *   **RTwP Combat Core:** Global Cooldown (1.2s), independent Auto-Attack toggle (hotbar bindable), Hit Resolution (Accuracy/Dodge/Parry/Block/Armor/MR), Threat generation, and Pause Commands.
@@ -25,7 +25,7 @@ Features listed under "Benched" for a specific prototype are fully designed in t
     *   **Salvage (Backend Hook Only):** A debug button to destroy an item and increment a global "Scraps" integer. No UI, just testing the data hook for V2.
 
 ### Benched (Wait for V2/V3)
-*   AI Directives (V1 is strictly manual control).
+*   Tactical Directives (V1 is strictly manual control).
 *   Smart Drop Weighting (Requires Skill XP backend tracking; benched to V2).
 *   Hub Crafting Bench & Salvage UI.
 *   Factions, Contracts, and Reputation.
@@ -39,10 +39,10 @@ Features listed under "Benched" for a specific prototype are fully designed in t
 ## V2 Prototype: The AI & Hub Loop
 
 **Goal:** Prove autonomous party behavior, the deterministic crafting loop, and long-term Hub progression.
-**Party Control:** Autonomous. The player programs party behavior via AI Directives and issues tactical overrides via Pause Commands.
+**Party Control:** Autonomous. The player programs party behavior via Tactical Directives and issues tactical overrides via Pause Commands.
 
 ### In Scope (Must Build)
-*   **AI Directives:** Condition/Action logic slots, threat evaluation, and autonomous ability usage.
+*   **Tactical Directives:** Condition/Action logic slots, threat evaluation, and autonomous ability usage.
 *   **Party Snapshot Enemy Generator:** Running average of party Effective Stats (inherent + gear + passives, no buffs), frozen at expedition load, with archetype multipliers, zone tier multipliers, and Gear Damping Weight.
 *   **Hub Crafting Bench:** 
     *   Forge T0 Base Shells using Scraps + basic Materials.
@@ -72,6 +72,6 @@ Features listed under "Benched" for a specific prototype are fully designed in t
 *   **Signature Layer:** Introduction of manually authored Signature blocks, Signature sets, and Bespoke items.
 *   **Full Skill & Ability Expansion:** Rolling out the remaining weapon types (Axe, Dagger, Whip, etc.), magic schools (Frost, Lightning, Shadow, Blood, Dark, Nature), and utility skills.
 *   **Advanced Crafting:** Reforge mechanics, hub-side composition tweaking.
-*   **Full Enemy Roster:** Boss mechanics, CC thresholds, enemy AI Directives, and vulnerability/resistance matrices.
+*   **Full Enemy Roster:** Boss mechanics, CC thresholds, enemy Tactical Directives, and vulnerability/resistance matrices.
 *   **Art & Audio Pass:** PS1-style aesthetic implementation, telegraph readability, combat log audio cues, and atmospheric sound design.
 *   **Item Levels & Scaling:** Finalizing the mathematical curves that tie base shell stats to the enemy threat curve.

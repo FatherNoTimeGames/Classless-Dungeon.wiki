@@ -14,7 +14,7 @@ Development and testing follow this strict order. Features must be fully functio
 Modular architecture is not a technical luxury—it is a requirement for solo development by an artist-systems designer. Every system must adhere to these rules:
 
 - **Isolated Boundaries:** Systems communicate only through well-defined interfaces. Changing Equipment & Build Synergy must never require touching RTwP Combat Core code.
-- **Data-Driven Content:** All gameplay content, including characters, AI Directives, items, enemies, skills, abilities, statuses, affix blocks, and universal toggle abilities such as Auto-Attack, lives in external data structures. Code defines behavior; data defines values. You should never edit GDScript to add a new skill or tweak a debuff duration.
+- **Data-Driven Content:** All gameplay content, including characters, Tactical Directives, items, enemies, skills, abilities, statuses, affix blocks, and universal toggle abilities such as Auto-Attack, lives in external data structures. Code defines behavior; data defines values. You should never edit GDScript to add a new skill or tweak a debuff duration.
 - **Single Responsibility:** Each script/node does one thing. As a guideline, scripts should stay under ~300 lines to reduce cognitive load. If a file handles multiple concerns, it must be split. Clarity trumps DRY purity.
 - **Safe Iteration:** Systems must fail gracefully. Missing resources or malformed data should log clear errors and use safe defaults—not crash the editor or corrupt saves.
 

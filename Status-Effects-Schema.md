@@ -8,7 +8,7 @@ Authored buff examples live in [[Buffs List]]. Authored debuff and enemy-neutral
 
 When creating a new `StatusEffect` Resource in the Godot Inspector, fields should appear in this order. Fields indented beneath a parent field only appear when the specified condition is met. Optional feature modules are hidden by default and only appear when added to the `features` array.
 
-- `id` (StringName): Unique internal identifier used by the combat engine, AI Directives, and specific targeting. Example: `debuff_bleed`.
+- `id` (StringName): Unique internal identifier used by the combat engine, Tactical Directives, and specific targeting. Example: `debuff_bleed`.
 - `display_name` (String): Player-facing name shown in tooltips, combat log, and UI panels.
 - `description` (String): Tooltip description explaining what the status does in plain language.
 - `category` (Enum: Buff, Debuff, Neutral): Determines UI color coding and sorting.
@@ -16,7 +16,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
   - *Debuff*: Detrimental effect, shown in red.
   - *Neutral*: Neither clearly beneficial nor harmful, shown in grey. Examples: Marked, Channeling, Detected, Mounted.
 
-- `tags` (Array[StringName]): Machine-readable labels used for broad categorization and querying by abilities, dispels, affix blocks, and AI Directives. Examples: `control`, `silence`, `dot`, `hot`, `bleed`, `burn`, `poison`, `physical`, `magical`, `curse`, `disease`, `undispellable`, `stealth`, `marked`, `aura`, `defense`, `armor`, `movement`.
+- `tags` (Array[StringName]): Machine-readable labels used for broad categorization and querying by abilities, dispels, affix blocks, and Tactical Directives. Examples: `control`, `silence`, `dot`, `hot`, `bleed`, `burn`, `poison`, `physical`, `magical`, `curse`, `disease`, `undispellable`, `stealth`, `marked`, `aura`, `defense`, `armor`, `movement`.
   - *Note:* `tags` are engine-facing metadata. Player-facing tooltips should not name raw tags. Tooltips should use natural game language that maps to those tags, with a bubble around the word that corresponds with the tag, such as “[Bleed] stacks,” “[Burn],” “[physical] damage,” or “[magic] damage.” Specific Status Effects still have canonical `id` values; tags are used when an effect intentionally applies to a category.
 - `duration_type` (Enum: Timed, Until Removed, Until Trigger): Defines how the status ends.
   - *Timed*: Ends after a set duration expires.
@@ -135,9 +135,15 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
 - `source_ability`: Ability, item, trap, or effect that applied the status.
 - `source_timestamp`: Time of application, used for sorting and resolution order.
 
+## Forced Stealth Authoring
+
+The revised source limits forced-stealth effects to a maximum 3-second untargetable window and a provisional 3–5 minute cooldown. Ordinary Stealthed statuses continue to use their authored duration and global stealth rules.
+
+The schema currently separates `Stealthed` and `Untargetable`. How a forced-stealth effect combines those states and handles damage, hostile actions, and detection is still an open design question in [[RTwP Combat Core]]. Do not silently redefine either enum value or treat untargetability as damage immunity.
+
 ## Behavior Rules
 
-Behavior overrides use registered behavior handlers rather than raw function references (Callables). The full behavior type list will grow as active abilities, enemy behaviors, and AI Directives are designed.
+Behavior overrides use registered behavior handlers rather than raw function references (Callables). The full behavior type list will grow as active abilities, enemy behaviors, and Tactical Directives are designed.
 
 Current examples: `None`, `Flee`, `Attack Source`, `Stun`, `Silence`, `Charm`, `Resume Directives`.
 

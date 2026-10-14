@@ -27,6 +27,21 @@ After each combat encounter, the game generates a fixed Skill XP pool based on t
 - **No Manual Toggle:** Skills cannot be manually toggled off the pool. Exclusion is organic: stop using an active skill in combat (it forfeits its share), or unequip passive-presence gear (e.g., wear lighter armor to stop feeding Heavy Armor). This prevents funneling meta-game UI while keeping the tradeoff diegetic.
 - **Transparency UI:** The post-combat summary shows each qualifying skill and its share of the pool. Forfeited skills are simply omitted from the breakdown (no "0% - Unused" lines).
 
+### Hand Share XP
+
+The revised source introduces hand-based weapon/support XP shares:
+
+| Equipment configuration | Weapon/support share breakdown | Total shares |
+| --- | --- | ---: |
+| Two 1H weapons | Main-hand weapon: 1; 1-Handed: 1 for the main hand; off-hand weapon: 1; 1-Handed: 1 for the off hand; Dual Wield: 1 | 5 |
+| One 2H weapon | Weapon: 2, representing both hands; 2-Handed: 1 | 3 |
+
+These are **share counts, not distinct skill counts**. Both 1-Handed entries feed the same skill. A 2H weapon's two weapon shares feed one weapon skill. If both 1H weapons have the same type, their weapon shares likewise feed the same skill. The intended tradeoff is that fewer shares let a 2H configuration concentrate its weapon/support XP allocation.
+
+**Integration remains provisional.** The existing system awards an encounter pool, while the new source describes an advantage "per action." Whether hand shares weight that encounter pool or replace it with action-based awards must be decided. Allocation for Shield, Fencer, empty hands, armor, magic, and utility skills is not supplied by this hand-share example. Contribution thresholds, capped-skill redistribution, and the existing encounter-pool baseline remain documented above until that integration is settled.
+
+XP shares are separate from permanent `accumulated_skill_bonus`. The existing 2-Handed growth multiplier is not automatically removed or doubled by this proposal; review their combined balance explicitly. See [[Skill List]] and [[Stat Math & Derived Values]].
+
 ## Skill-Driven Stat Growth
 
 Stat growth is directly influenced by a character's active skill investments. Equipping and using specific skills feeds the `accumulated_skill_bonus`, which grants permanent, targeted stat growth bonuses per level (see [[Stat Math & Derived Values]] for the exact formulas).
