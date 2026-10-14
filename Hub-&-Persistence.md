@@ -10,9 +10,9 @@ The Hub is the between-expedition base for party management, equipment, training
 - **Equipment Management:** Equip and unequip gear and manage the shared party inventory. See [[Equipment & Build Synergy]].
 - **Ability Mastery:** Learn discovered abilities and spend Ability Points. This is also available mid-run through the Character Sheet; the Hub is not an exclusive learning gate. See [[Abilities & Spells]].
 - **Training Grounds:** Recruits left behind can passively gain Skill XP in a chosen weapon or armor skill. See [[Skills & Proficiencies]].
-- **Hub Intel Upgrades:** Gather general information about mission enemies before departure. Perception supplies individual-enemy information in a mission. See [[Skills & Proficiencies]].
+- **Hub Intel Upgrades:** [[Cartography]] levels qualify [[Hub Intel]] improvements. Intel expands pre-mission information from no knowledge through general enemy properties, mission rosters, abilities/boss information, and boss mechanics. The [[Encyclopedia]] holds encounter-based records and dungeon maps.
 - **Vendor / Trade:** Buy and sell equipment and manage the Hub economy. Specific trade interactions remain to be designed; no multiplayer trading system is specified. See [[Loot Overview]].
-- **Player-Owned Progression:** [[Salvaging]] belongs to the player independently of recruits or Hub crafter NPCs. It is available in the Hub and between fights during dungeon runs, with passive progression unlocks and no interaction with character training. Recovery rules remain open.
+- **Player-Owned Progression:** [[Salvaging]] and [[Cartography]] belong to the player independently of recruits or Hub crafter NPCs, with meta progression passives and no character-training interaction. Salvaging is available in the Hub/between fights; Cartography passively develops map and Encyclopedia knowledge during expeditions. Their detailed progression rules have separate owners.
 
 ## Party Swapping
 
@@ -28,7 +28,7 @@ When any active party member is swapped in the Hub, immediately recalculate the 
 - Retain the Gear Damping Weight (provisional default 0.5).
 - Use the updated anchor for the next expedition. Do not change enemies in an ongoing expedition.
 
-Full generation rules live in [[Enemy Overview]]. The capture timeline and running-average window for an unchanged roster remain open.
+Full generation rules live in [[Enemy Overview]]. The capture timeline and running-average window for an unchanged roster remain open. Encyclopedia enemy records must distinguish persistent authored knowledge from snapshot-dependent mission values.
 
 ## Training Grounds
 

@@ -26,6 +26,8 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## C
 
+- **[[Cartography]]:** Player-owned skill that passively clears dungeon-map fog, develops Encyclopedia recording and map markers, qualifies Hub Intel upgrades, and enables alternative entrances at higher levels. Exact levels, XP, and dynamic-map persistence remain open.
+
 - **[[CC (Crowd Control)|Enemy Behavior]]:** Status effects restricting enemy movement or actions (Stun, Slow, etc.).
 
 - **[[CC Threshold|Enemy Behavior]]:** Meter filling when CC effects land on elites/bosses. At 100 points, enemy Staggers.
@@ -37,6 +39,8 @@ A quick reference for design terminology. Linked system pages contain the full r
 - **[[Critical Strike|Derived Stats]]:** Damage multiplier (2.0×) triggered by attacker's Luck stat vs defender's Anti-Crit.
 
 ## D
+
+- **[[Dungeon|Dungeon & Mission Design]]:** Multi-route space with multiple entrances/exits, supporting different missions and experiences within the same dungeon.
 
 - **[[Damage Classification|Combat Resolution]]:** Physical or magical classification used to route mitigation. Magical sources include elemental and generic magic damage.
 
@@ -51,6 +55,8 @@ A quick reference for design terminology. Linked system pages contain the full r
 - **[[Drop Engine|Loot Generation]]:** Bounded procedural generation system assembling items from base shells and affix blocks.
 
 ## E
+
+- **[[Encyclopedia]]:** Always-accessible in-game reference with encounter-unlocked catalogs and dungeon maps. Enemy fields and map capabilities progress through Cartography/Hub Intel. Informational entries do not grant gameplay abilities or crafting recipes.
 
 - **[[Effective Stats|Core Stats & Progression]]:** Inherent Stats + gear + buffs + passives. Used for all combat calculations.
 
@@ -78,7 +84,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Hub|Hub & Persistence]]:** Between-mission base for managing party, upgrading equipment, training skills.
 
-- **[[Hub Intel|Hub & Persistence]]:** Hub upgrade providing general enemy info about mission before departure.
+- **[[Hub Intel]]:** Cartography-gated Hub upgrades that expand mission-select information from none through general enemy properties, rosters, abilities/boss information, and mechanics.
 
 ## I
 
@@ -118,13 +124,13 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## S
 
-- **[[Salvaging|Salvaging]]:** Player-owned skill available in the Hub and between fights. Converts unwanted gear into Crafting Scraps, with passive progression unlocks for shell recovery and block extraction planned. No direct battle use or consequence, and no interaction with character training. Recovery thresholds and outputs remain open.
+- **[[Salvaging|Salvaging]]:** Player-owned Hub/between-fights inventory skill for scraps, component recovery, and primary recipe discovery through integrated analysis. Provisional XP is awarded per source item, equally for individual/batch processing. No direct battle use or character-training interaction. Numeric rewards and recovery/discovery rules remain open.
 
 - **[[Set Family|Gear Slots & Silhouette]]:** Thematic family tag on armor base shells. Wearing 2/3/4 pieces activates set bonuses.
 
 - **[[Signature Block|Affixes & Modularity]]:** Hand-authored affix outside the generator pool. It consumes no budget points and is deferred from V1.
 
-- **[[Skill|Skills & Proficiencies]]:** Progression owned by a character or the player. Character skills train weapon types, support stances, armor types, magic schools, or utility disciplines. Player-owned skills, beginning with Salvaging, have separate progression rules.
+- **[[Skill|Skills & Proficiencies]]:** Progression owned by a character or the player. Character skills train weapon types, support stances, armor types, magic schools, or utility disciplines. Player-owned Salvaging and Cartography have separate progression rules and meta progression passives.
 
 - **[[Skill XP Per Action|Skill XP]]:** Each qualifying action produces an XP budget distributed to eligible skills. Weapon/support XP uses equipped-hand shares and conserves the total budget. This replaces the old end-of-encounter Skill XP Pool.
 

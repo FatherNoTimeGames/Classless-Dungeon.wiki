@@ -90,8 +90,9 @@ Non-combat, tactical, or field-support skills that manipulate the battlefield, i
 
 These skills belong to the player independently of recruits. Their abilities are meta progression passives, and they do not interact with character training. Character growth splits, Hand Share XP, and character skill caps do not automatically apply.
 
-Their scope is shared player-facing systems with useful in-dungeon operations, such as inventory processing that feeds crafting. Salvaging is the only adopted player skill so far; First Aid, NPC crafting, and Hub Intel retain their existing ownership.
+Their scope is shared player-facing systems with useful in-dungeon operations. Salvaging processes inventory and discovers recipes for NPC crafting; Cartography develops the shared map and Encyclopedia and qualifies Hub Intel upgrades. First Aid, NPC crafting, and Hub Intel retain their existing ownership. Item analysis belongs within Salvaging. Material Processing is not adopted because it adds an unnecessary intermediate step.
 
 | Skill | Purpose | Progression status |
 | --- | --- | --- |
-| [[Salvaging]] | Inventory cleanup in the Hub and between fights, plus crafting resources; higher levels are intended to unlock keeping T0 shells and/or extracting affix blocks. No direct battle use or consequence. | XP is earned through salvaging; passive unlocks favor clear capabilities and predictable recovery. XP eligibility/awards, caps, recovery thresholds, outputs, and equipped-item handling remain open. |
+| [[Salvaging]] | Inventory processing in the Hub and between fights, component recovery, and primary recipe discovery through integrated item analysis. No direct battle use or consequence. | Per-source-item XP with equal batch/individual totals is the provisional baseline. Awards, eligibility, caps, recovery/discovery thresholds, outputs, and equipped-item handling remain open. |
+| [[Cartography]] | Passive fog clearing, shared Encyclopedia recording, enemy/chest map markers, Hub Intel prerequisites, and higher-level alternative entrances. | Ordered information progression is documented; numeric levels, XP, dynamic-map persistence, and detailed unlock rules remain open. |

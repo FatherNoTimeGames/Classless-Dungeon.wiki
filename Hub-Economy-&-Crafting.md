@@ -19,7 +19,7 @@ Gold is the primary currency for Hub-side progression and convenience purchases.
 - **Hub upgrades:** Stash expansion, new expedition zone unlocks, Hub Intel upgrades (see [[Hub & Persistence]]).
 - **Skill catch-up training:** Instantly training a secondary skill up to 50% of the character's highest skill level (see [[Skills & Proficiencies]] → Hub Catch-Up Mechanics).
 - **Hub Vendor refresh:** Paying a "Scout Fee" to force an immediate restock of the vendor's inventory.
-- **Recipe purchases:** Buying block recipes and base shell recipes to unlock crafting knowledge (see Hub Crafting below).
+- **Secondary recipe purchases:** Buying block recipes and base shell recipes; analysis through [[Salvaging]] is now the primary discovery route. Exact vendor coverage remains open (see Recipes below).
 
 Gold is **not** used to buy crafting materials directly. Materials come from gameplay (expedition drops and salvage).
 
@@ -43,11 +43,11 @@ Specific materials drop from enemies, chests, and expedition objectives. These a
 
 ### Recipes
 
-Recipes unlock crafting knowledge. They are purchased with **Gold** from the Hub Vendor or earned as faction reputation rewards.
+Recipes unlock crafting knowledge. Item analysis integrated into [[Salvaging]] is the **primary discovery route**. Gold purchases from the Hub Vendor and faction reputation rewards remain secondary sources; their coverage and balance against discovery remain open.
 
 - A recipe teaches a Hub crafter NPC how to forge a specific base shell or affix block.
-- Buying a recipe does not craft the item. The player still needs the required Crafting Scraps and Expedition Materials.
-- This makes Gold a **progression currency** (unlocking knowledge) while Expedition Materials remain the **gameplay currency** (doing the work).
+- Discovering or buying a recipe does not craft the item. The player still needs Crafting Scraps, Expedition Materials, and the appropriate NPC crafting capability.
+- Gold remains a progression currency through recipes and other Hub purchases; Expedition Materials and salvage outputs supply crafting inputs. Seeing an Encyclopedia entry does not itself unlock a recipe.
 - Recipe prices scale with block tier and complexity. Exact prices are tuning candidates.
 
 ## Hub Crafting (Deterministic Composition)
@@ -91,7 +91,7 @@ The Hub Vendor sells a rotating stock of **fully authored equipment**, including
 - **Restock schedule:** The vendor's inventory refreshes automatically on a schedule (e.g., after every 2 completed expeditions). The exact schedule is a tuning candidate.
 - **Paid refresh:** The player can pay a Gold "Scout Fee" to force an immediate restock at any time. This is a Gold sink for players who want to check the vendor more often.
 - **Inventory composition:** The vendor's stock is a curated, authored list of items appropriate to the player's current progression bracket. It is not randomly generated. The designer controls what can appear.
-- **Recipe purchases:** The vendor also sells block recipes and base shell recipes for Gold. These are permanent unlocks, not consumables.
+- **Secondary recipe purchases:** The vendor can sell block and base-shell recipes for Gold alongside primary discovery through [[Salvaging]]. These are permanent unlocks, not consumables. Exact stock and acquisition balance remain open.
 
 ## Factions
 

@@ -14,9 +14,9 @@ This page consolidates existing open work and editorial findings. A finding iden
 
 **Salvaging direction:** The player owns the skill independently of party characters and Hub crafter NPCs. It is available in the Hub and between fights during dungeon runs; active and paused combat use are excluded. It has no direct battle use or consequence and no interaction with character training. Abilities are meta progression passives, with higher-level shell retention and/or block extraction intended. The earlier Hub-only restriction is superseded.
 
-**XP and progression:** XP is earned through salvaging. Progression should favor clear recovery capabilities and predictable outcomes, while keeping basic inventory cleanup quick and advanced recovery optional.
+**XP and progression:** Per-source-item XP is the provisional baseline: individual and batch processing give equal totals, and multiple recovered outputs or analysis within one item's operation do not multiply its XP. Progression should favor clear recovery capabilities and predictable outcomes, while keeping basic inventory cleanup quick and advanced recovery optional. Item analysis is integrated into Salvaging as the primary crafting-recipe discovery route.
 
-**Remaining decisions:** Define equipped-item handling, XP eligibility/awards, passive acquisition, recovery thresholds and outputs, and prototype milestones. The roadmap still specifies a V1 backend hook, while the appended scope specifies a player-facing inventory button and +10 Scraps per item. General tier salvage examples use T1=5, T3=30, T5=100. Confirm V1 access and distinguish prototype yield overrides from the game's tunable recovery model. See [[Salvaging]].
+**Remaining decisions:** Define equipped-item handling, XP eligibility/amounts, passive acquisition, recovery and recipe-discovery thresholds/outputs, and prototype milestones. The roadmap still specifies a V1 backend hook, while the appended scope specifies a player-facing inventory button and +10 Scraps per item. General tier salvage examples use T1=5, T3=30, T5=100. Confirm V1 scope and distinguish prototype yield overrides from the game's tunable recovery model. See [[Salvaging]].
 
 **Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
 
@@ -164,6 +164,26 @@ Borrowed Axe abilities retain Axe affix identity while training the equipped wea
 
 **Original source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
 
+## Cartography, Encyclopedia, and Intel Open Work
+
+The working progression and encountered-entry rules are recorded in [[Cartography]], [[Encyclopedia]], and [[Hub Intel]]. Remaining design decisions include:
+
+- Layout versus enemy/chest/objective placement variability and persistence of previously cleared fog.
+- Cartography XP sources, levels, caps, and numeric Intel prerequisites/costs.
+- Whether unlocked enemy fields are populated from earlier encounters or require new encounters.
+- Enemy-stat display milestones and authored reference data versus current mission-generated values.
+- Current versus last-known map markers, their detail, and whether markers reveal surrounding terrain.
+- Encounter definitions, Intel previews of unseen enemies, and undiscovered items in revealed drop tables.
+- Globally encountered ability/effect entries versus gated enemy capability associations, while preserving actionable combat telegraphs and feedback.
+- How Perception's immediate inspection coexists with permanent enemy-recording gates.
+- When existing boss-based derived-stat previews become available under the new boss-information gates.
+- Alternative entrance prerequisites, mission restrictions, and chest-marker unlocks.
+- Prototype scope and always-accessible Encyclopedia UI/pause behavior.
+
+## Dungeon and Mission Open Work
+
+Multiple routes, entrances, exits, and different mission experiences within one dungeon are the direction in [[Dungeon & Mission Design]], with Blackrock Depths as a structural reference. Layout persistence, objective/encounter placement, mission eligibility, and arrival/departure rules remain open.
+
 ## Affix Concepts and Deferred Work
 
 - **Damage conversion details.** Physical-to-magic, magic-to-elemental, and related conversion effects are conceptual only. They are deferred until the ability/equipment balance pass.
@@ -189,7 +209,7 @@ Borrowed Axe abilities retain Axe affix identity while training the equipped wea
 - Recruitment and dismissal costs and safeguards.
 - Stash/inventory limits and expansion.
 - Training rates and permanent-growth treatment.
-- Detailed Hub Intel, factions, contracts, reputation, and trade interfaces.
+- Numeric Hub Intel upgrade requirements/costs and its interfaces; factions, contracts, reputation, and trade interfaces.
 
 ## Loot and Crafting Deferred Work
 

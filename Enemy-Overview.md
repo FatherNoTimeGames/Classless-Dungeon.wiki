@@ -19,4 +19,4 @@ Enemies use generated derived values rather than player growth curves. Generatio
 
 ## Related Pages
 
-[[Enemy Generation]], [[Enemy Behavior]], [[Enemy Catalog]], [[Threat & Targeting]]
+[[Enemy Generation]], [[Enemy Behavior]], [[Enemy Catalog]], [[Threat & Targeting]], [[Encyclopedia]], [[Dungeon & Mission Design]]

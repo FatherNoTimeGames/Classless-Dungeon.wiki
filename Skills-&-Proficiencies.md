@@ -11,7 +11,7 @@ This page defines character proficiencies and distinguishes them from player-own
 
 Player-owned skills support shared player-facing systems, such as the inventory, with operations useful during dungeon expeditions and outputs that feed other systems. They do not represent the player personally performing character actions such as applying bandages. Salvaging's inventory-cleanup purpose is the reason for its ownership.
 
-First Aid remains character-owned. Its detailed mechanics are not yet designed; it is not inherently restricted to out-of-combat use and should be meaningfully distinct from other healing. Crafting remains Hub NPC progression, and Hub Intel remains a Hub-side system. Neither currently needs an in-dungeon player-skill operation. Additional player skills should have a distinct functional purpose; expanding the category alone is not a reason to move existing skills.
+First Aid remains character-owned. Its detailed mechanics are not yet designed; it is not inherently restricted to out-of-combat use and should be meaningfully distinct from other healing. Crafting remains Hub NPC progression. [[Hub Intel]] remains a Hub-side system, now linked to player-owned [[Cartography]] through upgrade prerequisites and the shared [[Encyclopedia]]. Additional player skills should have a distinct functional purpose; expanding the category alone is not a reason to move existing skills.
 
 ## Skill Caps and Thresholds
 
@@ -45,12 +45,13 @@ Abilities that perform general functions are designed to be as universally appli
 - The **Ability Logic** determines *where* it can be used.
 - *Example:* If a character unlocks *Parry Mastery* via the *Sword* skill, its counter-attack benefit still applies when parrying with a Club. The ability's logic applies universally, regardless of the skill tree that unlocked it.
 
-## Information Gathering: Perception & Hub Intel
+## Information Gathering: Cartography, Hub Intel, and Perception
 
-Transparency is a core design pillar, but information must be earned rather than free. Information gathering exists on two layers:
+The [[Encyclopedia]] is always accessible, with entries unlocked through encounters. [[Cartography]] passively records map discovery and progressively records enemy knowledge; its levels qualify the player for [[Hub Intel]] upgrades. Intel begins with no information and expands through general properties, mission rosters, abilities/boss information, and boss mechanics. The complete progression belongs to Cartography.
 
-- **Perception Skill (In-Run, Specific):** A utility skill that levels through use like any other. Abilities revealed by this skill allow a character to inspect **individual enemies** during a mission (resistances, vulnerabilities, status immunities, threat tendencies). See [[Combat Overview]] for the readability rules this supports.
-- **Hub Intel Upgrade (Pre-Expedition, General):** A Hub-side upgrade, documented in [[Hub & Persistence]], purchased between expeditions. It provides **general information** about the enemies expected in a mission before departure (composition and tendencies), but not per-enemy exact values.
+- **Perception (character-owned):** Existing abilities inspect individual enemies and provide marking/combat benefits. Scrutiny's immediate reveal behavior and its interaction with Cartography's persistent recording/field gates require reconciliation. Perception is not removed or reassigned by the new knowledge system.
+- **Hub Intel (Hub-owned):** Provides progression-gated information before departure; it is no longer permanently restricted to general information.
+- **Cartography (player-owned):** Clears fog, records unlocked knowledge, develops map markers, and unlocks alternative entrance selection at higher levels. It grants information capabilities rather than character stat-growth bonuses.
 
 ## Unarmed / Fists
 

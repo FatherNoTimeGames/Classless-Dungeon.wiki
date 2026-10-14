@@ -14,6 +14,8 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
 
 [[Salvaging]] is a player-owned skill with no direct battle use or consequence. The conflicting V1 salvage scope below remains unresolved; the new progression direction does not assign advanced recovery to a prototype yet.
 
+**New cross-system design:** Salvaging includes item analysis as the primary recipe-discovery route and uses provisional per-source-item XP with equal individual/batch totals. [[Cartography]], [[Encyclopedia]], [[Hub Intel]], and [[Dungeon & Mission Design]] now define exploration/knowledge progression and multiple routes/entrances. Their complete implementation milestones remain open; documenting these systems does not automatically add them to an existing prototype.
+
 ## V1 Prototype: The Math & Mechanics Sandbox
 
 **Goal:** Prove the core combat math, RTwP feel, resource flow, and basic loot loop.
@@ -57,7 +59,7 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
     *   Deterministic composition (snapping blocks to shells).
 *   **Crafter NPCs:** Static Blacksmith, Tailor, and Woodworker NPCs with Crafting XP and Tier-gating (Level 1 = T1/T2, Level 5 = T3, etc.).
 *   **Factions & Contracts:** Factions A, B, and C. Expedition contracts that reward specific Expedition Materials and Reputation.
-*   **Recipe System:** Purchasing block/shell recipes with Gold to unlock crafting knowledge.
+*   **Recipe System:** Recipe knowledge for NPC crafting. Salvaging analysis is the primary discovery route; how much of that loop ships in V2 remains open. Gold purchases are a secondary source.
 *   **Pity Timers:** Bad luck protection on the general loot table (T2 at 5 drops, T3 at 10 drops, etc.).
 *   **Vendor Refresh:** Time-based restocking and Gold-paid "Scout Fee" forced refreshes.
 *   **Base Shell Variants:** Introduction of higher-tier base shells (e.g., Cold-Iron, Shadowweave) for higher-level zones.
@@ -99,7 +101,7 @@ The V1 prototype tests the core combat loop. Loot and economy are included only 
 - **Hub Crafting Bench:** Forging T0 bases, crafting blocks, and composing items. Requires crafting UI, recipe system, material inventory, and crafter NPC implementation.
 - **Factions and Contracts:** Requires faction UI, contract system, reputation tracking, and faction reward tables.
 - **Tiered Pity Timers:** V1 uses basic drop rates without pity protection. Pity timers are added once playtest data shows how drop feel lands.
-- **Gold-based Recipe Purchasing:** Waits until the Crafting Bench is built.
+- **Secondary Gold-based Recipe Purchasing:** Waits until the Crafting Bench is built. Primary recipe discovery is now analysis through Salvaging; its prototype milestones remain open.
 - **Crafter Leveling:** Static NPCs in V1. Crafting XP and tier gating are added with the Crafting Bench.
 - **Paid Vendor Refresh:** V1 vendor is static. Time-based and paid refresh are added once the vendor has a meaningful rotating stock.
 - **Signature Blocks and Signature Sets:** Structurally locked, mechanically deferred.

@@ -2,7 +2,7 @@
 
 # Salvaging
 
-Salvaging is the first **player-owned skill**. It converts unwanted equipment into crafting resources and develops recovery options for existing item components. It supports inventory cleanup and crafting progression.
+Salvaging is the first **player-owned skill**. It converts unwanted equipment into crafting resources, develops recovery options for existing components, and includes item analysis as the primary route for discovering crafting recipes. It supports inventory cleanup and NPC crafting progression.
 
 ## Ownership and Purpose
 
@@ -25,6 +25,14 @@ Salvaging abilities are player-level meta progression passives. They unlock reco
 
 Keeping a shell or extracting blocks is an inventory operation enabled by the relevant passive. Selecting recovery outputs does not turn the passive into an activated character ability. Exact passive names, thresholds, values, and acquisition rules remain open.
 
+## Item Analysis and Recipe Discovery
+
+Item analysis is part of Salvaging, not a separate skill. Analyzing found equipment through Salvaging is the primary way crafting recipes are discovered. It feeds recipe knowledge to the NPC crafting system; manufacturing and crafter levels remain NPC-owned.
+
+Item and component properties remain inspectable. Unlocking an informational [[Encyclopedia]] entry is separate from learning how to craft that item or block.
+
+Define whether analysis occurs automatically during salvage or through a recovery option, what recipes can be learned from a source item, and whether discovery requires one or several qualifying items. Analysis, shell retention, and block extraction do not multiply that source item's Salvaging XP award.
+
 ## Recovery Options
 
 | Option | Intended result | Status |
@@ -42,11 +50,23 @@ Higher-level shell recovery adds a derived T0 source: a dropped composed item ca
 
 **XP source:** Salvaging XP is earned through salvaging itself. It does not require or interact with character training.
 
+### Per-Source-Item XP — Provisional Baseline
+
+- Award one XP budget per qualifying source item processed, not per inventory click or output component.
+- Processing the same items individually or in a batch gives the same total XP.
+- Keeping a shell, extracting several blocks, and performing item analysis within one item's salvage operation draw from that item's single XP award.
+- Numerical awards, eligibility, leveling curve, and cap remain open to tuning.
+
+```text
+batch_salvaging_xp = sum(salvaging_xp_for_source_item(item) for each qualifying source item)
+```
+
 **Progression direction:** Favor clear recovery capabilities and predictable outcomes over numerous small percentage bonuses. Basic salvage should be quick, with advanced recovery available when wanted. Detailed output rules remain open.
 
 - Define qualifying salvage events, XP awards, the leveling curve, and any level cap independently of character skill growth and Hand Share XP.
 - Set recovery unlock thresholds and item-tier requirements.
 - Define recovery of Minor, Major, and Signature blocks, and whether extracted blocks require recipes for later use.
+- Define analysis triggers, recipe-discovery granularity, thresholds, and repeat-item discovery rules.
 - Choose combinations of scraps, retained shells, and extracted blocks; reconcile them with crafting costs and tier-based salvage yields.
 - Define equipped-item handling and a lightweight inventory workflow within the confirmed Hub/between-fights access rule.
 - Define passive unlock acquisition, including whether thresholds grant perks automatically or offer choices.

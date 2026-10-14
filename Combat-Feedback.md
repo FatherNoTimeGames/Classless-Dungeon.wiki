@@ -160,9 +160,10 @@ All significant enemy actions and player abilities must communicate intent clear
 - **Floating Text Feedback (Resists vs Immunities):**
   - *Damage:* Enemies are never 100% immune to damage. If an attack hits a heavy resistance, floating text or the combat log should indicate **"Resisted"** (or show reduced damage numbers). If it hits a vulnerability, it indicates **"Vulnerable"**.
   - *Status/CC:* If a status effect or crowd control ability fails due to a target's complete immunity (or Boss Threshold), floating text must appear above the target (e.g., "Immune: Stun", "Immune: Charm") to provide immediate visual confirmation.
-- **Information Gathering:** Enemy resistances and immunities are not revealed on the target frame by default. The **Perception** skill (see [[Skills & Proficiencies]]) reveals per-enemy information during a mission. A **Hub Intel Upgrade** (see [[Hub & Persistence]]) reveals general enemy information about a mission before the expedition begins.
+- **Information Gathering:** The [[Encyclopedia]] is always accessible, but enemy fields and map markers follow [[Cartography]]/[[Hub Intel]] progression. Perception retains its existing character inspection and marking abilities; immediate inspection versus persistent recording, target-frame disclosure, and the new knowledge gates require reconciliation in [[Skills & Proficiencies]].
 
 ## Derived-Stat Tooltips
 
 - **Transparency UI (Derived-Stat Tooltips):** The Character Sheet shows each mitigation/avoidance stat as its **raw input** number (Total Armor Rating, Dodge %, Magic Resist %, Crit %, Block %, Block Mitigation). Inspecting that number (hover on mouse; a Details/inspect button on controller, per the Controller-First platform priority) opens a **breakdown tooltip** showing the formula output, any block-added flat %, the running total, and the cap.
   - *Dodge sub-case:* the breakdown additionally lists the expected enemy hit chance against the boss — **in the Hub**, for each available mission (side-by-side expedition planning); **during a Mission**, for the current mission's boss only.
+  - *Knowledge-gate review:* The existing boss-based preview above predates Cartography/Intel boss-information gates. Decide when that preview becomes available without concealing the character's own formula breakdown.
