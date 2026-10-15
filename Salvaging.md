@@ -49,12 +49,12 @@ Higher-level shell recovery adds a derived T0 source: a dropped composed item ca
 
 ### Material Recovery and Crafted Sources
 
-- Crafted equipment and crafted loose blocks can be recycled, but grant **no Salvaging XP**.
+- Crafted equipment and crafted loose blocks can grant Salvaging XP under the same qualifying-source rules as found items. Crafted origin alone is not an XP exclusion.
 - Material recovery is generous but partial. Repeated crafting and recycling must consume materials overall; do not fully refund a recipe or create a material profit through recovery, extraction, composition, or cost-reduction interactions.
 - Recovering recipe ingredients is a distinct capability from basic gear salvage's generic Scraps. Exact eligibility, outputs, and unlocks remain open; this does not silently convert all basic gear salvage into specific Expedition Materials.
 - Base an obsolete block's return on that block's own material value, not the newer recipe's value. Show the expected return before processing; exact amounts and rounding remain tuning work.
 - Materials remain ordinary materials. No salvaged-material tag, separate currency, or resource-provenance system is adopted.
-- Non-crafted qualifying sources retain the per-source-item XP baseline below. Item-origin eligibility for extracted/recomposed sources must preserve that baseline and the crafted-source exclusion; detailed implementation remains open.
+- Qualifying found and crafted sources use the same per-source-item XP baseline below. No crafted-origin tracking is required solely to exclude Salvaging XP. Recovery/component event boundaries remain authoring work.
 
 This supports recycling old +2 blocks after a +4 recipe replaces them without upgrading owned components automatically. No separate direct block-upgrade system is selected.
 
@@ -62,7 +62,7 @@ This supports recycling old +2 blocks after a +4 recipe replaces them without up
 
 **XP source:** Salvaging XP is earned through salvaging itself. It does not require or interact with character training.
 
-**Eligibility exception:** Crafted items and crafted blocks award zero Salvaging XP even when recovery succeeds. Partial material loss also prevents cost-free repetition for crafter XP; crafting XP rules otherwise remain unchanged.
+**Crafted-source eligibility:** Crafted items and blocks can award Salvaging XP. Repeated crafting and salvage is resource-funded training, with generous partial recovery preserving a meaningful net material cost. Tune recovery, crafting costs, material availability, and both skills' XP awards together; no crafted-source XP exclusion is adopted.
 
 ### Per-Source-Item XP — Provisional Baseline
 
@@ -78,7 +78,7 @@ batch_salvaging_xp = sum(salvaging_xp_for_source_item(item) for each qualifying 
 **Progression direction:** Favor clear recovery capabilities and predictable outcomes over numerous small percentage bonuses. Basic salvage should be quick, with advanced recovery available when wanted. Detailed output rules remain open.
 
 - Define qualifying salvage events, XP awards, the leveling curve, and any level cap independently of character skill growth and Hand Share XP.
-- Define generous partial recovery rates/rounding and recipe-ingredient recovery unlocks; ensure combined recovery outputs retain a net crafting cost. Crafted-source XP exclusion is agreed.
+- Define generous partial recovery rates/rounding and recipe-ingredient recovery unlocks; ensure combined recovery outputs retain a net crafting cost. Crafted sources use the ordinary qualifying-source XP rules.
 - Set recovery unlock thresholds and item-tier requirements.
 - Define recovery of Minor, Major, and Signature blocks, and whether extracted blocks require recipes for later use.
 - Define analysis triggers, recipe-discovery granularity, thresholds, and repeat-item discovery rules.

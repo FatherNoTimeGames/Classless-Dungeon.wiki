@@ -33,7 +33,7 @@ Unwanted composed items (T1–T5) can be broken down into **Crafting Scraps**, a
 - The scrap yield is tier-based (e.g., T1 = 5 scraps, T3 = 30 scraps, T5 = 100 scraps). Exact values are tuning candidates.
 - Basic salvage returns generic scraps rather than specific Expedition Materials. Higher Salvaging levels are intended to unlock retaining the T0 shell and/or extracting affix blocks for later composition. Exact outputs and recovery thresholds remain open in [[Salvaging]].
 - T0 base shells can also be salvaged, but their yield is low (they are already nearly raw materials).
-- Obsolete loose blocks can be recycled with generous partial material recovery toward newer recipes. Crafted items/blocks grant no Salvaging XP, and recovery must leave a net material cost to repeated crafting. No salvaged-material tag or separate material currency is required. Exact rates and eligibility for recipe-ingredient recovery are owned by [[Salvaging]].
+- Obsolete loose blocks can be recycled with generous partial material recovery toward newer recipes. Crafted items/blocks can grant ordinary qualifying-source Salvaging XP; recovery leaves a meaningful net material cost to training through repeated crafting and recycling. No salvaged-material tag or separate material currency is required. Exact rates and eligibility for recipe-ingredient recovery are owned by [[Salvaging]].
 
 ### Expedition Materials
 
