@@ -72,7 +72,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[GCD (Global Cooldown)|Combat Timing & Actions]]:** Per-unit cooldown applied after most activated abilities. Current baseline 1.2 seconds; a rounded 1.0-second replacement is proposed. Personal cooldowns run concurrently with the GCD; do not add the durations. Both timers must allow an action.
 
-- **[[Gear Damping Weight|Enemy Generation]]:** Tuning parameter (default 0.5) weighting gear and permanent character-passive contributions to the enemy-scaling anchor. It does not reduce the party's actual bonuses.
+- **[[Gear Damping Weight|Retired Party Snapshot Scaling]]:** Retired 0.5 weight from the historical effective-stat scaling proposal. The current party-level reference does not count equipment or passive effects directly.
 
 - **[[Growth Split|Skill List]]:** 70/30 primary/secondary stat split defining how skill feeds accumulated_skill_bonus.
 
@@ -92,7 +92,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## L
 
-- **[[Lagging Snapshot|Enemy Generation]]:** The older of two retained mission snapshots (Mission N-2), used as the unchanged party's frozen whole-mission generation anchor. Temporary modifiers and player meta rewards are excluded. The Hub roster-reset exception remains under safeguard review.
+- **[[Lagging Snapshot|Retired Party Snapshot Scaling]]:** Retired mission-before-last difficulty anchor, superseded by average active-party character level at launch and Easy/Normal/Hard profiles.
 
 - **[[Leashing|Threat & Targeting]]:** When enemy pulled beyond leash radius, becomes untargetable, clears threat, regenerates health.
 
@@ -108,7 +108,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Parry|Combat Resolution]]:** Secondary avoidance roll. Governed by equipped Weapon Skill Level. Fully mitigates damage.
 
-- **[[Party Snapshot|Enemy Generation]]:** A party-member average used for enemy generation, including inherent stats, gear, permanent character passives, and Skill Levels while excluding temporary modifiers and player meta progression. Capture timing remains open.
+- **[[Party Progression Reference|Enemy Generation]]:** Initially, average active-party character level at mission launch. Enemy presets and the selected difficulty use this reference for the whole mission; gear and temporary effects do not change it. Historical party-stat snapshots are retired.
 
 - **[[Pause Commands|Combat Timing & Actions]]:** Tactical commands issued while game is paused. Each unit can queue max 3 commands.
 

@@ -19,6 +19,10 @@ The dungeon's physical geography is fixed. Placements, objectives, and available
 
 [[Cartography]] retains discovered geography across missions in the same dungeon. The [[Encyclopedia]] holds that map knowledge. Current enemy/chest placements, objectives, and active entrances/exits are mission-specific state, not remembered spawn coordinates. Exact marker update rules and entrance-selection eligibility remain open.
 
+## Progression and Difficulty
+
+Missions scale with party progression and offer Easy, Normal, and Hard with different expected rewards. Average active-party character level at launch supplies the initial progression reference; Normal is the baseline for balancing progression. Enemy presets use the shared actor stat framework, and the selected progression/difficulty baseline persists for the whole mission. Equipment and temporary effects do not directly raise this level-based reference. See [[Enemy Generation]] and [[Loot Generation]].
+
 ## Remaining Decisions
 
 - Stable room/route identity and mission-specific placement/availability authoring.

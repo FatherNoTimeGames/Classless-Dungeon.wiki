@@ -27,7 +27,7 @@ Define what counts as an encounter for each category. Intel roster previews, ven
 - Later progression supports ability/boss information, detailed mechanics, and full drop-pool disclosure. The working sequence is owned by [[Cartography]]. Intel upgrades govern mission forecasts rather than recording permissions.
 - Field unlocks reveal information; they do not change enemy behavior or the party's combat capabilities.
 - Existing live-combat readability requirements still apply: actionable telegraphs and resolution feedback must remain readable. Persistent reference-field gates must be reconciled with observed ability/effect entries.
-- Recorded enemy stats should be general, potentially summarized by archetype for readability. They are not exact cached mission values; generated enemy numbers still vary with snapshots and mission tuning.
+- Recorded enemy stats should be general, potentially summarized by archetype for readability. They are not exact cached mission values; generated enemy numbers still vary with mission progression, selected difficulty, and enemy presets.
 - Individual enemy entries can retain unlocked enemy-specific capabilities, resistances/weaknesses, and drop information alongside those general profiles. Exact profile granularity and labels remain open.
 - Define exact evidence for retroactive population, stat-summary disclosure stages, and disclosure of unseen items in unlocked drop tables.
 
@@ -48,7 +48,7 @@ Encyclopedia progress should provide a **small material-gain benefit**. It is te
 - Ordinary exploration earns most of the benefit.
 - Rewards accumulate across progress milestones rather than depending on complete collections.
 - Total benefit has a modest ceiling; focused completion can remain optional.
-- Normal combat difficulty does not assume these rewards, and the material benefit is excluded from party-snapshot enemy scaling.
+- Normal combat difficulty does not assume these rewards, and the material benefit is excluded from the party-level enemy-scaling reference.
 - Lore pages, illustrations, titles, and other aesthetic/story unlocks are not the mechanical reward model. Automatic entry text remains complementary.
 
 Exact milestones, eligible materials and sources, chance versus quantity, values, stacking, and the ceiling remain open. No damage bonus, XP bonus, or additional progression skill is adopted.

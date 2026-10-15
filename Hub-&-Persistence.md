@@ -18,18 +18,13 @@ The Hub is the between-expedition base for party management, equipment, training
 
 Choose the directly controlled character and change the active party in the Hub between expeditions. Do not swap the directly controlled character mid-fight if they die, are downed, or become mind-controlled. Use pause commands and, once implemented, [[Tactical Directives]] to manage the remaining party.
 
-## Snapshot Recalculation
+## Mission Progression Reference
 
-The existing rule resets snapshot history and immediately recalculates the Lagging Snapshot when an active party member is swapped in the Hub. This is an exception to the unchanged party's two-mission history: the next mission normally uses the mission-before-last snapshot (Mission N-2).
+At mission launch, use the average character level of the active party as the initial progression reference for enemy presets. Apply the chosen Easy/Normal/Hard profile, with progression calibrated around Normal. Retain that baseline for the full mission, including later spawns.
 
-- Include inherent stats, gear bonuses, permanent character passives, and Skill Levels.
-- Exclude temporary buffs, statuses, and runtime modifiers.
-- Average the party rather than summing it.
-- Retain the Gear Damping Weight (provisional default 0.5).
-- Use the updated anchor for the next expedition. Do not change enemies in an ongoing expedition.
-- Exclude player meta progression and Encyclopedia material rewards.
+Party changes affect the next mission's launch calculation. Reserve hires do not affect the active-party average. Gear, passive effects, temporary statuses, player skills, and Encyclopedia material rewards do not directly enter this level-based reference. Historical snapshots, immediate Hub-swap resets, and 0.5 gear/passive damping are retired.
 
-The immediate Hub-swap rule is under review because equipment changes can manipulate the recalculated anchor. Departure-only recalculation, stat-change triggers, and equipment-history safeguards are discussion options, not selected replacements. Snapshot capture timing and history initialization after a reset remain open. Full generation rules live in [[Enemy Generation]]. Encyclopedia enemy records must distinguish persistent authored knowledge from snapshot-dependent mission values.
+See [[Enemy Generation]] for the accepted plan and open tuning work. Encyclopedia records retain general enemy knowledge rather than exact values from an earlier mission.
 
 ## Training Grounds
 
@@ -38,7 +33,7 @@ Assign recruits outside the active expedition party to a chosen weapon or armor 
 ## Prototype Scope
 
 - **V1:** Basic equipment management, shared inventory, selling and buying from a static five-item vendor, and the salvage backend hook. Party combat control is manual.
-- **V2:** Tactical Directives, the party-snapshot generator, crafting bench, crafter NPCs, recipes, factions/contracts, vendor refresh, and salvage UI.
+- **V2:** Tactical Directives, the progression-based enemy generator, crafting bench, crafter NPCs, recipes, factions/contracts, vendor refresh, and salvage UI.
 - **V3:** Advanced reforge and the later signature layer.
 
 See [[Prototypes]] for the authoritative build scope. Listing a planned Hub function here does not automatically add it to V1.

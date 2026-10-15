@@ -8,7 +8,13 @@ This page owns quality tiers, drop assembly, selection rules, pity, shell varian
 
 - Enemy rank and archetype feed the zone loot pool tier weights ([[Loot Overview]]): trash favors T1–T2, elites T2–T3, bosses T3–T4.
 - Skill XP is awarded per qualifying action, rather than generated from defeated enemies at encounter end. Any enemy rank/difficulty modifiers to action XP remain tuning work; do not reuse the old post-combat pool rule. See [[Skills & Proficiencies]].
-- Base Shell Variants and Item Levels must respect the Gear Damping Weight: gear that pulls the party ahead also raises the snapshot partially, so item-level curves and damping must be tuned together ([[Item Levels & Scaling]], parked).
+- Tune authored base-shell variants and item levels against the Normal enemy progression curve and expected equipment at each bracket. Gear does not directly raise the initial party-level scaling reference. Historical snapshots and gear damping are retired; see [[Enemy Generation]] and [[Item Levels & Scaling]].
+
+## Difficulty and Reward Profiles
+
+Balance ordinary progression around Normal. Easy provides lower expected resource yields; Hard provides higher expected rewards for increased challenge. Reward eligibility depends on both the mission's progression bracket and the selected difficulty. A low-progression Hard mission remains within its own equipment bracket; a high-progression Easy mission can still provide progression-appropriate equipment.
+
+Initial reward controls are material quantities, Gold, and equipment-quality odds. Favor improved yields and odds over exclusive build-essential equipment on Hard. Exact profiles, rates, quality gates, and interaction with authored zone/rank pools and pity remain tuning work. Keep authored shell variants and fixed component values. Do not reinstate build-sensitive weighting or alter per-action Skill XP through this decision.
 
 ## Design Principles (Recap)
 
@@ -44,7 +50,7 @@ When an enemy dies or a chest is opened, the engine generates loot using **bound
 ### How a Drop Is Generated
 
 1. **Pick a base shell.** The engine selects from the zone's authored list of base shells (e.g., Iron Sword, Iron Breastplate, Shadowweave Helm). Each zone has a curated list of shells appropriate to its theme and level bracket.
-2. **Determine quality tier.** The engine rolls for tier based on the enemy type, zone difficulty, and any active pity timers (see below). Trash enemies favor T1–T2. Elites favor T2–T3. Bosses favor T3–T4. T5 is reserved for endgame content and special drops.
+2. **Determine quality tier.** The engine rolls for tier within the mission's progression bracket and selected difficulty's reward profile, using authored enemy/rank and zone pools plus any active pity timers (see below). Trash enemies favor T1–T2. Elites favor T2–T3. Bosses favor T3–T4. T5 is reserved for endgame content and special drops. Exact difficulty adjustments remain to be tuned against existing quality gates.
 3. **Assemble blocks.** The engine randomly selects affix blocks from the zone's authored block pool, respecting the tier's point budget and the block's slot restrictions. The engine does not roll random values; it picks whole blocks. A T3 chest gets 3 points, so it might get one Major block (2 pts) and one Minor block (1 pt), or three Minor blocks (3 pts).
 4. **Apply set family tag.** If the base shell belongs to a set family (e.g., Iron), the item inherits that family tag. Set bonuses activate when enough pieces of the same family are worn. (See [[Gear Slots & Silhouette]] → Set Bonuses via Base Families.)
 5. **Deliver.** The item appears in the shared party loot window. (See [[Classless Characters]] → Shared Party Inventory.)

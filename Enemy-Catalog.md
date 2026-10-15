@@ -2,11 +2,11 @@
 
 # Enemy Catalog
 
-The four V1 test enemies use hand-authored flat values and bypass the snapshot generator. These entries preserve the existing test goals and qualitative properties; unspecified stats are not invented.
+The four V1 test enemies use hand-authored flat values and bypass the progression-based generator. These entries preserve the existing test goals and qualitative properties; unspecified stats are not invented.
 
 ## V1 Enemy Sandbox (Hand-Authored)
 
-For V1, the four test dummies below are **hand-authored with fixed flat values**, bypassing the generator. Deterministic numbers make math validation and debugging straightforward. The snapshot generator integrates in V2 alongside real zones.
+For V1, the four test dummies below are **hand-authored with fixed flat values**, bypassing the generator. Deterministic numbers make math validation and debugging straightforward. The shared-stat, progression-based generator integrates in V2 alongside real zones. These fixed derived-value test fixtures remain an explicit V1 testing exception, not the generated-enemy architecture.
 
 ### 1. Ironclad Brute
 - High HP, 40% Armor, 0% MR, low Dodge, slow swings, heavy Blunt damage.

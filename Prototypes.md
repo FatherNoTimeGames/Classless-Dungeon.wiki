@@ -27,7 +27,7 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
 *   **Skills & Abilities:** 9 scoped Character Skills (Sword, Bow, 1-Handed, Shield, Heavy Armor, Light Armor, Fire Magic, Light Magic, Perception). The catalog now has 26 previously specified entries and a Perception Level 1 detection slot pending design. Perception's detection direction and V1 test requirements need review; three slots per skill is a planning structure, not a claim that every ability is authored.
 *   **Resources:** Stamina and Mana pools, regeneration, and cantrip/heavy-hitter cost balancing. (Dodge/Parry/Block cost 0 Stamina).
 *   **Status Effects:** Periodic effects (Burn, Bleed), mitigation modifiers (Fortify, Aura of Warding), and control states (Stun, Slow, Stealthed, Marked).
-*   **V1 Enemy Dummies:** Four hand-authored test enemies (Ironclad Brute, Ember Caster, Skittering Swarm, Pack Alpha) with fixed flat stats for deterministic math validation. The snapshot generator is not used in V1.
+*   **V1 Enemy Dummies:** Four hand-authored test enemies (Ironclad Brute, Ember Caster, Skittering Swarm, Pack Alpha) with fixed flat stats for deterministic math validation. The progression-based generator is not used in V1; these fixed derived-value fixtures are a testing exception to the shared-stat enemy framework.
 *   **Loot Drop Engine:** Bounded procedural generation. Enemies drop T1/T2 items assembled from the 3 V1 seed blocks (Keen Edge, Emberbrand, Warden's Focus) and basic base shells. Pure random rolls from the curated pool.
 *   **Basic Hub Economy:**
     *   **Hub Vendor:** Static list of 5 fully authored items purchasable with Gold.
@@ -52,7 +52,7 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
 
 ### In Scope (Must Build)
 *   **Tactical Directives:** Condition/Action logic slots, threat evaluation, and autonomous ability usage.
-*   **Party Snapshot Enemy Generator:** Unbuffed party averages (inherent + gear + permanent character passives), with two retained mission snapshots and an unchanged-party Mission N-2 anchor frozen for the whole expedition. Apply archetype multipliers, zone tier multipliers, and Gear Damping Weight. Snapshot capture timing, history initialization, and roster-reset/gear safeguards remain open in [[Enemy Generation]]; freezing the mission's generation anchor is separate from when a historical snapshot is captured.
+*   **Progression-Based Enemy Generator:** Shared actor attributes and combat formulas with authored enemy presets. Average active-party character level at mission launch supplies the initial progression reference; Easy/Normal/Hard adjust challenge and rewards around Normal. Freeze the selected baseline for the whole mission, including later spawns. Historical snapshots, roster resets, and gear/passive damping are retired. Curves, traits, difficulty values, and rewards remain tuning work in [[Enemy Generation]].
 *   **Hub Crafting Bench:**
     *   Forge T0 Base Shells using Scraps + basic Materials.
     *   Forge Affix Blocks using Scraps + specific Expedition Materials.

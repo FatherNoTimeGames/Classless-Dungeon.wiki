@@ -8,7 +8,7 @@ This page owns the seven core attributes, inherent/effective stat distinction, a
 
 ## The Core Stat Array
 
-Characters use seven core stats.
+Recruits and generated enemies share seven core stats and derived-stat calculations. Recruits receive constrained random starting attributes; enemy presets supply authored starting profiles. The recruit growth history and hiring rules below remain character-progression rules; [[Enemy Generation]] owns how enemy presets are evaluated at mission progression.
 
 | Stat | Name | Function and related rules |
 | --- | --- | --- |

@@ -2,117 +2,81 @@
 
 # Enemy Generation
 
-> **Review note:** The gear-damping tuning advice appears reversed relative to its formula. Snapshot capture timing and gear-swap safeguards are also open. See [[Open Questions]].
+**Status: ACCEPTED INITIAL PLAN.** Shared actor stats, party-progression scaling, and Easy/Normal/Hard difficulty are the selected architecture. Numeric curves, modifiers, and reward rates still require tuning. The generator enters in V2; V1 retains fixed test enemies.
 
-This page owns party snapshots, gear damping, generated lanes, archetype multipliers, zone tiers, and enemy authoring fields. The generator enters in V2; V1 uses fixed test enemies.
+This page owns enemy presets, the party progression reference, mission generation, difficulty profiles, and enemy authoring fields. The superseded specification is preserved in [[Retired Party Snapshot Scaling]].
 
-## Design Goals
+## Shared Actor Framework
 
-- **Symmetrical feel, not symmetrical formulas.** Enemies live in the same numerical bands as players (same caps, same mitigation lanes, same hit-chance clamps), so combat reads as fair. They do not use the player's seven-stat growth curve; their numbers are generated against the party's actual scale.
-- **Authoring speed.** A designer authors an archetype profile and a handful of overrides. The engine generates the rest from the party snapshot.
-- **Readability.** Every enemy behavior the player can react to is telegraphed, per [[Combat Overview]] → Telegraphs & Readability.
+- Recruits and generated enemies use the same seven core attributes and shared derived-stat and combat calculations. Recruits obtain starting attributes through constrained random generation; enemies obtain them from authored presets.
+- Enemy presets preserve roles such as Brute, Swarm, Caster, Artillery, and Support. Scaling advances their numerical progression without copying the party's attribute distribution or changing an enemy's role.
+- Reusable traits support rank differences, such as additional boss health. Exact trait values and the conversion of prior archetype/rank examples remain to be authored.
+- Shared calculations do not require simulating an enemy's lifetime of skill XP and recruit growth events. The preset-to-progression calculation, skill/proficiency inputs, and any necessary growth-policy differences remain implementation work.
+- Abilities, statuses, mitigation, hit resolution, and applicable caps use the shared systems. Adding an enemy with supported behavior should require no GDScript edits, per [[Coding Principles]].
 
-## The Party Snapshot
+## Party Progression Reference
 
-Enemy generation is anchored to a snapshot of the party, not to an abstract level curve. To preserve the "Upgrade Feel" and prevent treadmill parity, the game uses a **Lagging Snapshot**.
+Use the **average character level of the active party at mission launch** as the initial progression reference. Normal difficulty is calibrated against representative parties at that progression, with expected equipment and skill development.
 
-- **Snapshot history:** Retain the party's unbuffed Effective Stat averages for the last two missions. Average across party members, not by adding their stats. The older Hub running-average description does not yet establish an approved sampling window or capture point.
-- **The Lagging Snapshot (Mission N-2):** For an unchanged party composition and two available historical snapshots, generate the next mission from the older snapshot: mission 3 uses mission 1's snapshot; mission 4 uses mission 2's. This is the mission before last, not the most recent mission or combat encounter. It replaces the ambiguous Expedition N-1 wording. The existing Hub party-swap exception below remains subject to safeguard review.
-- **Whole-mission anchor:** Freeze the selected generation anchor for the entire mission, including later enemy spawns. Do not rescale enemies from live party changes, buffs, debuffs, or Encyclopedia rewards.
-- **The Power Spike Loop:** With the same party composition, the lagging anchor lets newly acquired power outperform the enemy curve before the snapshot catches up. The exact capture point remains open. Whether equipment should retain this delay or use current, damped equipment contribution is under discussion; the latter is not adopted.
-- **What is included:** Inherent stats, gear bonuses, passives, and Skill Levels earned in previous runs.
-- **What is excluded:** Buffs, temporary statuses, and any runtime modifiers.
-- **Averaged, not summed:** Per-enemy quality scales off the *average*, so a bigger party does not inflate individual enemies. Encounter count handles party size.
-- **Character progression only:** Player-owned progression, including [[Salvaging]], [[Cartography]], and the Encyclopedia's material-gain rewards, is excluded from the party snapshot and enemy scaling. Included passives are permanent character passives, not player-level meta rewards.
-- **Existing Hub Party-Swap Exception — under safeguard review:** When an active party member is swapped in the Hub, reset the snapshot history and recalculate the anchor for the updated party. Include inherent stats, gear bonuses, permanent character passives, and Skill Levels; exclude temporary buffs and runtime modifiers. Average rather than sum and retain the Gear Damping Weight. This affects the next mission, never an ongoing mission. Immediate reset on each Hub swap is the existing rule; replacing it with a departure-only recalculation or a stat-change trigger has not been agreed. See [[Hub & Persistence]] and [[Open Questions]].
-- **New Hire Protection:** Adding a low-level recruit to the active party can lower its average. The Hub party-swap recalculation makes that updated composition available to the next expedition; merely hiring a recruit who stays behind does not change the active-party average.
-- **First Expedition:** The very first expedition of a new game simply uses the hire-time snapshot of the starting party.
-- **Bootstrap and reset history:** The second mission's anchor and how a roster reset initializes both historical slots remain open; do not invent two prior missions or assume an unapproved fallback.
+- Equipment, purchased passive effects, temporary buffs/debuffs, player-owned skills, and Encyclopedia rewards are not inputs to this initial level-based reference. They can improve actual performance without directly raising the mission's baseline.
+- Gear and build advantages remain useful. Level-based enemy growth need not exactly cancel character advancement; tune the curves against reference parties.
+- Average across the active party rather than summing levels. Merely hiring a reserve recruit does not change the active party reference.
+- Party size remains an encounter-composition concern separate from average progression. Handling incomplete parties still requires validation.
+- Character changes are reflected when the next mission launches. No historical snapshot reset is required.
+- Test whether character level predicts progression adequately, especially given permanent skill-driven stat growth. Incorporating inherent growth is a possible later refinement only if validation demonstrates a need; no additional rating weights are selected now.
+- Fractional averages, incomplete parties, and large level differences within the party need explicit handling and validation.
 
-### Gear Damping Weight
+## Mission Generation and Persistence
 
-If gear fed the snapshot at full weight, stronger gear would produce proportionally stronger enemies and upgrades would net to zero (a treadmill). To preserve the locked Upgrade Feel principle, the gear-and-passive portion of the snapshot is damped.
+At mission launch:
 
-- **Gear Damping Weight (default 0.5, tunable):** The inherent/level portion of the snapshot feeds generation at full weight. The gear+passive delta feeds at this weight.
-- Plain example: if new gear raises the party's average damage output by 20%, generated enemy numbers rise by roughly 10%. The party nets roughly 10% ahead. Upgrades retain a net advantage while zones remain calibrated.
-- Raise the weight if playtests show gear feeling weak. Lower it if zones feel steamrolled. Lives in `TuningConfig`.
+1. Calculate the active party's progression reference.
+2. Generate enemies from their presets at that progression through the shared stat framework.
+3. Apply the chosen difficulty's authored adjustments and applicable enemy rank traits.
+4. Retain that progression/difficulty baseline for the whole mission, including enemies spawned later.
 
-## Enemy Stat Generation
+Leveling, changing equipment, or gaining temporary effects inside the mission does not recalculate its difficulty baseline. Ordinary combat statuses still affect actors through their normal rules.
 
-Enemies do not have STR/DEX/VIT/AGI/INT/WIS/LCK or growth curves. They have **generated flat derived values**, anchored to the snapshot.
+The prior two-mission lag, effective-stat snapshots, Hub swap resets, and **0.5 gear/passive damping are retired**. They are not additional layers on this plan.
 
-### Generated Lanes
+## Easy, Normal, and Hard
 
-At spawn, the engine produces:
+| Difficulty | Combat target | Reward target |
+| --- | --- | --- |
+| Easy | More room for mistakes, developing recruits, and weaker equipment. | Lower expected resource rewards. |
+| Normal | Baseline progression experience for an ordinarily developed party. | Standard rewards and progression pace. |
+| Hard | Greater pressure on builds, preparation, and execution. | Higher expected rewards for the additional challenge. |
 
-- **Max Health**
-- **Accuracy** (rolls against player Dodge)
-- **Dodge Chance %** (rolls against player Accuracy)
-- **Parry Chance %** (if the archetype parries)
-- **Block Chance % and Block Mitigation %** (if the archetype carries a shield)
-- **Armor %** (physical mitigation)
-- **Magic Resistance %** (blanket elemental mitigation), plus any authored specific elemental resistances
-- **Anti-Crit %** (small, authored or generated)
-- **Damage profile:** base range + damage type split
-- **Auto-Attack Speed**
+Begin with health and damage adjustments. Do not indiscriminately multiply all derived values. Keep enemy identity, ability timings, and telegraphs consistent across difficulty settings. Later authored encounter-composition differences are an option to evaluate, not an initial implementation requirement.
 
-Generation formula (conceptual): `value = snapshot_anchor(lane) × archetype_multiplier × zone_tier × rank_offset`, with the gear portion of the anchor damped by the Gear Damping Weight.
+No exact percentages are selected. Earlier approximately 10% suggestions and the old zone multiplier table are historical tuning ideas, not active Easy/Normal/Hard values. Mission/zone-specific adjustments, if retained, must be reconciled with this model rather than stacked automatically.
 
-### Shared Caps (Band Discipline applies to enemies)
+## Rewards and Equipment Progression
 
-Enemies are clamped to the same bands as players, so no enemy can ever sit outside the math the player understands:
+Rewards depend on both the mission's progression bracket and selected difficulty. A high-progression Easy mission can provide appropriate equipment, while a low-progression Hard mission remains within its own progression bracket.
 
-- Dodge: 75% max
-- Parry: 25% max
-- Block Chance: 30% max; Block Mitigation: 75% hard cap
-- Armor: 75% max
-- Magic Resistance: 40% blanket max; 75% per-element total max
-- Final hit chance on both sides: clamped 5–95%
+- Difficulty can adjust material quantities, Gold, and equipment-quality probabilities. Exact rewards and rates remain open in [[Loot Generation]].
+- Initially favor improved yields and quality odds on Hard rather than exclusive equipment essential to a build. Normal should support the baseline progression path.
+- Continue using authored base-shell variants for equipment brackets; do not dynamically rewrite individual item stats. See [[Item Levels & Scaling]].
+- This does not reinstate build-sensitive smart drop weighting or change per-action Skill XP. Any difficulty XP modifiers remain a separate tuning question.
 
-### Feel Targets as Generation Constraints
+## Generated Combat Values and Shared Caps
 
-Generation must be validated against the provisional numerical pacing targets in [[Tuning & Validation]]:
+The shared framework produces Max Health, Accuracy, Dodge, Parry where applicable, Shield Block Chance and Block Mitigation, Armor, blanket and specific Magic Resistances, Anti-Crit, damage range/type split, and auto-attack behavior. Weapon/natural-attack data and ability authoring still supply appropriate behavior; difficulty does not alter telegraphs.
 
-- Trash time-to-kill ~30 seconds under party focus.
-- Boss fights up to ~3 minutes.
-- A dodge-focused tank is hit 40–60% of the time.
-- Calibration scenarios (trash pack, miniboss, boss vs. level 10/30/50 reference builds) validate the generator, per the Tuning Protocol.
+Retain the existing shared bands and explicit exception review:
 
-### Authored Enemy Fields (the Resource)
+- Dodge: 75% max.
+- Parry: 25% max.
+- Block Chance: 30% max; Block Mitigation: 75% hard cap.
+- Armor: 75% max.
+- Magic Resistance: 40% blanket max; 75% per-element total max.
+- Final hit chance: clamped 5–95% on both sides, subject to the existing guaranteed-hit exception review.
 
-The designer authors:
+## Authoring and Validation
 
-- **Archetype** (see below) and its multiplier profile.
-- **Rank offsets:** trash +0, elite +2-equivalent, boss +5-equivalent (expressed as multipliers).
-- **Ability list** (enemies use the same ability/telegraph framework as players).
-- **Vulnerabilities and specific resistances** (overrides on top of generated values).
-- **CC Thresholds and immunities.**
-- **Leash radius.**
-- **Threat modifiers** (e.g., an enemy ability that generates extra threat on the tank).
-- **Tags** for AI, loot pools, and Encyclopedia/Intel queries.
+Author an enemy's attribute/progression preset, role/rank traits, equipment or natural attacks, proficiencies, ability list, vulnerabilities/specific resistances, CC thresholds/immunities, leash radius, threat modifiers, behavior, and tags for AI, loot, and Encyclopedia/Intel queries. Shared generation supplies the resulting combat numbers.
 
-Everything else is generated. Adding a new enemy should require zero GDScript edits, per [[Coding Principles]].
+Validate Normal first against level 10/30/50 reference builds: dodge tank, INT burst caster, and WIS sustain support. Retain the existing tuning targets of roughly 30-second trash time-to-kill under party focus, bosses up to 3 minutes, and a dodge-focused tank being hit 40–60% of the time. Validate Easy/Hard and expected rewards relative to that baseline.
 
-### Example Archetype Profiles (provisional)
-
-| Archetype | HP | Armor | MR | Dodge | Accuracy | Damage | Speed |
-|---|---|---|---|---|---|---|---|
-| Brute | ×1.6 | ×1.5 | ×0.5 | ×0.5 | ×0.9 | ×1.3 | slower |
-| Swarm | ×0.4 | ×0.5 | ×0.8 | ×1.5 | ×0.9 | ×0.5 | faster |
-| Caster | ×0.6 | ×0.5 | ×1.5 | ×0.8 | ×1.1 | ×1.1 | ranged |
-| Artillery | ×0.7 | ×0.7 | ×1.0 | ×0.6 | ×1.2 | ×1.6 | slow, long range |
-| Support | ×0.6 | ×0.8 | ×1.2 | ×1.0 | ×0.9 | ×0.4 | medium |
-| Elite | ×2.5 | ×1.3 | ×1.3 | ×1.1 | ×1.1 | ×1.6 | varies |
-| Boss | ×8–12 | ×1.4 | ×1.4 | ×1.0 | ×1.2 | ×2.0 | varies |
-
-### Zone Tier Multipliers (provisional)
-
-Zones apply a difficulty multiplier on top of the snapshot so two zones can feel different for the same party: starter ×0.9, standard ×1.0, veteran ×1.2, endgame ×1.4+. Authored per zone.
-
-## Mission Difficulty and Remaining Scaling Decisions
-
-The frozen, unbuffed snapshot establishes normal mission difficulty. Easier and harder missions can apply authored modifiers around that baseline. Approximately 10% was discussed as a target difference; exact values, affected generated lanes, and interaction with zone/rank multipliers remain open. This does not replace the existing provisional zone table.
-
-Temporary combat advantages and the Encyclopedia's small material reward do not feed back into that mission's difficulty. Material rewards support resources rather than modifying combat stats.
-
-Resolve snapshot sampling/capture timing, reset history, gear-swap manipulation, and whether equipment retains the same lag as character progression. A ±5 change in stat averages, departure-only roster resets, historical safeguards, and using current gear with damping are discussion options, not adopted rules. See [[Open Questions]].
+Remaining work includes growth/preset formulas, rank traits, difficulty modifiers, progression brackets and rewards, party-level spread, and whether level alone remains a reliable reference. See [[Tuning & Validation]] and [[Open Questions]].

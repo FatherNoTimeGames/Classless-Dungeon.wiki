@@ -8,7 +8,7 @@
 
 - Use authored base-shell variants rather than hidden dynamic scaling of a shell.
 - Preserve family tags across variants where specified.
-- Tune base armor/damage curves together with the enemy snapshot, gear damping, and upgrade-feel targets.
+- Tune base armor/damage curves against Normal enemy progression and upgrade-feel targets. Mission progression bracket and Easy/Normal/Hard reward profiles govern eligible variants and quality odds; exact values remain open. Equipment does not directly raise the initial level-based difficulty reference.
 - The source places final curve work in V3; exact bracket values remain open.
 
 See [[Loot Generation]], [[Enemy Generation]], [[Tuning & Validation]], and [[Prototypes]].

@@ -9,7 +9,7 @@ Salvaging is the first **player-owned skill**. It converts unwanted equipment in
 - The player owns the skill and its progression. Its level does not belong to a recruit, the directly controlled character, or a Hub crafter NPC.
 - Party changes do not change the player's Salvaging level.
 - Salvaging has no direct battle use or consequence. It grants no character combat benefits or permanent stat-growth bonus.
-- Player-owned skill progression is excluded from party snapshots and enemy scaling.
+- Player-owned skill progression is excluded from the party-level enemy-scaling reference.
 - Salvaging does not interact with the character training system, including Training Grounds, idle training, and paid catch-up training.
 - Inventory management should remain lightweight. Salvaging should provide convenient cleanup rather than frequent mandatory processing.
 

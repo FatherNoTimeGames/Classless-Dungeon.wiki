@@ -58,21 +58,21 @@ Core stats have no hard cap, while upgrade-feel text describes Inherent Stats as
 
 **Source pages:** `Core-Stats-&-Progression.md`, `Stat-math-&-Derived-Values.md`.
 
-### E09 — Gear-damping advice
+### E09 — Gear-damping advice — Superseded
 
-Increasing the gear weight makes enemies respond more to upgrades and reduces the net advantage. The source advises raising it when gear feels weak and lowering it when zones are steamrolled, which appears reversed. Retain default 0.5; review the advice separately.
+The old 0.5 gear/passive damping and its reversed tuning advice belong to the retired effective-stat snapshot approach. They are not active tuning rules under the accepted party-level reference. The prior specification and numerical examples are preserved in [[Retired Party Snapshot Scaling]].
 
-**Source pages:** `Enemy-Design-&-Threat.md`.
+**Original source pages:** `Enemy-Design-&-Threat.md`.
 
-### E10 — Snapshot capture timing and gear safeguards — Partially Resolved
+### E10 — Historical snapshot timing and gear safeguards — Superseded
 
-**Resolved intent:** Keep the last two mission snapshots. An unchanged party's next mission uses the older one: mission 3 uses mission 1, mission 4 uses mission 2. The anchor stays fixed for the whole mission and excludes temporary modifiers and player meta rewards. This replaces the ambiguous Expedition N-1 description. Existing gear/passive damping remains 0.5 by default; it has not been retuned.
+The two-mission history, mission-before-last anchor, roster-swap resets, and proposed stat-change triggers are retired. Capture timing, reset-slot initialization, and defenses against manipulating those historical gear averages no longer need resolution for the current plan. Preserve these ideas as historical reference in [[Retired Party Snapshot Scaling]], not current requirements.
 
-**Remaining decisions:** Specify departure versus completion capture, any averaging window, how the second mission is seeded, and how roster resets initialize history. The existing immediate Hub party-swap reset/recalculation can be manipulated by equipment changes and needs review. A ±5 stat-average trigger is a discussion suggestion, not a rule. Departure-only roster recalculation, historical gear safeguards, and separating current damped gear from lagged character progression are alternatives under discussion, not adopted changes. Determine whether mid-mission equipment changes need safeguards too.
+**Accepted replacement:** Shared actor attributes and derived formulas, authored enemy presets, average active-party character level at launch as the initial progression reference, and Easy/Normal/Hard challenge/reward profiles. Keep the launch baseline for the whole mission, including later spawns. See [[Enemy Generation]].
 
-**Mission difficulty:** Normal difficulty comes from the frozen snapshot. Easier/harder mission modifiers are intended; approximately 10% was discussed without selecting exact values or affected lanes. Reconcile them with existing zone/rank multipliers. Keep the Encyclopedia's small material reward outside combat scaling.
+**Remaining work:** Author preset/progression formulas and rank traits; tune Normal against expected equipment/skills; then tune Easy/Hard health, damage, and rewards. Define progression brackets, fractional averages, incomplete parties, large party level spreads, and handling of mission/zone modifiers. Test whether differing permanent skill-driven growth makes character level an inadequate reference before adding any inherent-stat rating input. No numeric difficulty/reward multipliers are selected.
 
-**Source pages:** `Enemy-Design-&-Threat.md`, `Prototypes.md`, `Hub-&-Persistence.md`.
+**Original source pages:** `Enemy-Design-&-Threat.md`, `Prototypes.md`, `Hub-&-Persistence.md`.
 
 ### E11 — Cap precedence and guaranteed hits
 
@@ -207,7 +207,7 @@ Define player/Hub point sources, income relative to ability availability, purcha
 
 Lore text expands automatically alongside entry knowledge: encounter descriptions first, related blurbs with later fields such as attack types. This is complementary information, not a separate Lore skill or aesthetic/story reward track.
 
-Encyclopedia progress grants a small, bounded material-gain benefit, with most value earned through ordinary exploration and milestone progress rather than mandatory completion. It is excluded from party-snapshot combat scaling. Define milestones, eligible materials/sources, chance versus quantity, values, stacking, and the ceiling. No damage or XP bonus is adopted. See [[Encyclopedia]].
+Encyclopedia progress grants a small, bounded material-gain benefit, with most value earned through ordinary exploration and milestone progress rather than mandatory completion. It is excluded from the party-level enemy-scaling reference. Define milestones, eligible materials/sources, chance versus quantity, values, stacking, and the ceiling. No damage or XP bonus is adopted. See [[Encyclopedia]].
 
 ## Telegraph Invariance — Remaining Interaction Review
 
