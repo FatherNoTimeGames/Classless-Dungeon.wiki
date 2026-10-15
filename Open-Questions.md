@@ -132,11 +132,15 @@ The two-mission history, mission-before-last anchor, roster-swap resets, and pro
 
 **Source pages:** `Skills-&-Proficiencies.md`, `Armor-Data-Model.md`, `Gear-Slots-&-Silhouette.md`, `Glossary.md`.
 
-### E15 — Pity counter semantics
+### E15 — Pity counter semantics — Core Rules Resolved
 
-The prose resets on that tier, while the table says that tier or higher. It also mixes kills/chests and item drops; V1 can drop 1–2 items per enemy. Define reset comparison, counting event, threshold boundary, and progression-gated counters.
+**Resolution:** Count individual eligible equipment drops, not kills/chest openings. Two equipment items from one source count as two sequential events; non-equipment rewards and sources with no equipment do not increment quality counters. A drop of the target tier **or higher** resets that tier's counter. For example, T3 resets T2 and T3, while active higher-tier counters still advance because T3 is below their targets. Keep the existing per-tier/zone model and tier-availability gates; pity cannot unlock a gated tier.
 
-**Source pages:** `Loot,-Drops-&-Economy.md`.
+**Boundary clarified:** After N consecutive eligible below-tier equipment drops, the next eligible item is guaranteed to meet that tier. Thus the provisional T2 threshold of 5 means five T1 items followed by a sixth item at least T2, absent an earlier qualifying drop. Process each generated item before evaluating the next, even within one source's multi-item drop. The 5/10/15/20 thresholds remain tunable; V1 remains without pity.
+
+**Remaining work:** Define counter persistence between expeditions, detailed source/pool eligibility, and arbitration for multiple due counters. These implementation/design details do not reopen individual-item counting, tier-or-higher resets, or availability gates. [[Loot Generation]] owns the rule.
+
+**Source pages:** `Loot-Generation.md`, `Prototypes.md`.
 
 ### E16 — Set membership and jewelry slots
 

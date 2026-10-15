@@ -80,19 +80,23 @@ Pity timers limit long streaks without a qualifying quality-tier drop. They appl
 
 ### How Pity Timers Work
 
-- The engine tracks a per-tier counter for each expedition zone. Every time an item of that tier drops, the counter resets. Every time a kill or chest does *not* drop that tier, the counter increments.
-- When the counter hits the tier's threshold, the next drop from that zone is guaranteed to be at least that tier.
+- The engine tracks a per-tier counter for each expedition zone. Count **individual eligible equipment drops** from the general expedition loot table, not kills or chest openings. Two equipment items from one enemy/chest are two events; Gold, materials, and an event producing no equipment do not advance these quality counters. Vendor purchases, crafting, and salvaging are not expedition drop events.
+- For each active tier counter, a drop of **that tier or higher resets the counter to 0**. A lower-tier equipment drop increments it by 1. For example, a T3 drop resets both T2 and T3 counters; it does not reset an active T4 or T5 counter.
+- When a counter reaches its threshold, the **next eligible equipment drop** from that zone is guaranteed to be at least that tier. Apply the result to the counters before processing another item, including another item from the same enemy/chest. This preserves the existing next-drop timing rather than guaranteeing the item that just completed the below-tier streak.
 
-| Tier | Pity Threshold (kills/chests without a drop of this tier or higher) | Notes |
+| Tier | Pity Threshold (consecutive eligible equipment drops below this tier) | Notes |
 |---|---|---|
 | T2 | 5 drops | Early-game upgrades should occur steadily. |
 | T3 | 10 drops | Mid-game upgrades should remain accessible. |
-| T4 | 15 drops | Long leash. T4 is gated by level/expedition count first, then pity. |
+| T4 | 15 drops | Higher threshold. T4 is gated by level/expedition count first, then pity. |
 | T5 | 20 drops | T5 is endgame-only. |
 
 - **T4 and T5 gates.** Before pity timers even apply, T4 and T5 items are gated behind a general level threshold or expedition-count threshold (e.g., "T4 items begin dropping after Expedition 5"). Exact gates are tuning candidates.
+- **Counting example:** With the provisional T2 threshold of 5, five consecutive eligible T1 equipment drops leave the T2 counter at 5; the sixth eligible equipment drop is at least T2 and resets that counter. The example clarifies the existing boundary, not a new threshold value.
 - **Pity affects quality.** If a pity timer forces a T3 drop, select its shell and legal blocks from the authored pools without adapting to the party's builds.
 - **Transparency.** The pity counter is not shown to the player directly (to avoid UI clutter), but the combat log can report "Pity timer triggered: guaranteed T3 drop" when it fires, consistent with [[Design Principles]] → Transparency Over Mystery.
+
+Tier availability gates remain binding; pity does not unlock an otherwise unavailable tier. Exact counter persistence between expeditions, source/pool eligibility, and arbitration when multiple counters are due still need specification. The recorded 5/10/15/20 thresholds remain provisional tuning values; V1 still has no pity system.
 
 ## Base Shell Variants (Scaling Approach)
 

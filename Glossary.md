@@ -116,7 +116,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Pause Commands|Combat Timing & Actions]]:** Tactical commands issued while game is paused. Each unit can queue max 3 commands.
 
-- **[[Pity Timer|Loot Generation]]:** Later-prototype bad-luck protection guaranteeing at least a specified quality tier after its eligible threshold. V1 uses basic drop rates.
+- **[[Pity Timer|Loot Generation]]:** Per-tier/zone quality protection counting individual eligible equipment drops. A tier-or-higher result resets its counter; lower-tier drops advance it. After the below-tier streak reaches its threshold, the next eligible item meets the minimum tier, subject to availability gates. V1 uses basic drop rates without pity.
 
 - **[[Proficiency|Skills & Proficiencies]]:** Mastery represented by skill level. Armor mastery benefits depend on equipped type coverage; this is separate from earned permanent stat growth and family set bonuses.
 
