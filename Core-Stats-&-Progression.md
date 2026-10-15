@@ -2,7 +2,7 @@
 
 # Core Stats & Progression
 
-> **Working baseline:** Base aptitude and permanent skill-training contributions share the diminishing-return denominator. Retain the former additive-outside formula for comparison testing. Contribution coefficients remain untuned; the older reference table below remains unverified. See [[Open Questions]].
+> **Working baseline:** Base aptitude and permanent skill-training contributions share the diminishing-return denominator. Retain the former additive-outside formula for comparison testing. Contribution coefficients remain untuned. The zero-training table below is verified; the original unverified estimates are preserved separately as history. See [[Open Questions]].
 
 This page owns the seven core attributes, inherent/effective stat distinction, and permanent character growth. Damage resolution and armor proficiency have separate owners.
 
@@ -81,7 +81,24 @@ The original numeric baseline below is retained pending reconciliation with the 
 - **Stat Ceiling:** No `stat_base` can be generated higher than **10**.
 - **Total Pool Minimum:** The sum of all 7 `stat_base` values must be at least **28**.
 
-**Unverified source reference:** The following formula is a continuous approximation, not an exact closed form of the discrete recurrence: `stat(t) = sqrt(2 × stat_base × t + (stat_base + 5)^2) - 5`. The original table below is retained for review; its values do not consistently follow either formula. The meaning of `t`, skill bonuses, and a regenerated table remain open in E07 of [[Open Questions]].
+## Verified Zero-Training Reference
+
+Level 1 starts at the base stats in the headings. Apply the per-level recurrence `level - 1` times to reach the listed character level, with `accumulated_skill_bonus = 0`. Keep fractional values internally and round only the display. Both retained growth formulas coincide for this zero-training case; a played character's result additionally depends on earned skill history and the training coefficient.
+
+| Level | STR(8) | DEX(6) | VIT(7) | AGI(9) | INT(3) | WIS(4) | LCK(5) |
+|---|---|---|---|---|---|---|---|
+| 1 | 8.00 | 6.00 | 7.00 | 9.00 | 3.00 | 4.00 | 5.00 |
+| 10 | 12.76 | 10.20 | 11.50 | 13.99 | 5.91 | 7.42 | 8.84 |
+| 20 | 16.85 | 13.77 | 15.34 | 18.29 | 8.40 | 10.34 | 12.11 |
+| 30 | 20.27 | 16.75 | 18.55 | 21.91 | 10.49 | 12.77 | 14.84 |
+| 40 | 23.27 | 19.37 | 21.37 | 25.08 | 12.33 | 14.91 | 17.23 |
+| 50 | 25.98 | 21.73 | 23.92 | 27.95 | 13.99 | 16.83 | 19.38 |
+
+A base-10 stat reaches approximately **29.84** at level 50 with no training contribution. This is not a stat cap. Numerical growth coefficients remain provisional for balance; the table verifies the current arithmetic rather than proving its pacing.
+
+## Historical Reference — Unverified Estimates
+
+The following source approximation is retained for comparison, not as an exact implementation: `stat(t) = sqrt(2 × stat_base × t + (stat_base + 5)^2) - 5`, with `t = level - 1` for level-ups since creation. It approximates zero-training growth and does not include training history. The original table below does not consistently follow either the approximation or the discrete recurrence; use the verified table above for the current zero-training calculation.
 
 | Level | STR(8) | DEX(6) | VIT(7) | AGI(9) | INT(3) | WIS(4) | LCK(5) |
 |---|---|---|---|---|---|---|---|

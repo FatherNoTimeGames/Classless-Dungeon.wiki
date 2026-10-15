@@ -131,7 +131,7 @@ Periodic effects are status effects that repeat over time, such as Burn, Bleed, 
   - Elemental damage ticks normally use the target's Magic Resistance for that element.
   - If the status has `ignores_magic_resistance = true`, elemental damage ticks skip Magic Resistance.
   - After percentage mitigation, flat absorbs and shields apply last, following step 6 of the Damage Calculation Order.
-- **Critical Strikes:** If the status has `allow_crit = true`, each damage or healing tick can crit. Ticks use the source unit's Critical Strike Chance against the target's Anti-Crit. The critical multiplier is 2.0×.
+- **Critical Strikes:** If the status has `allow_crit = true`, each damage or healing tick can crit. Ticks use the source unit's Critical Strike Chance against the target's Anti-Crit. The baseline critical multiplier is 2.0×; explicit critical-damage modifiers apply to their authored effect/target scope, such as Ignite's 2.5× against Burning targets. Damage-only modifiers do not automatically modify critical healing. See [[Derived Stats]].
 - **Threat:** Damage ticks generate threat normally: 1 damage = 1 threat. Healing ticks generate healing threat only for effective healing. Overhealing generates no threat.
 - **Resource Ticks:** Resource drain and resource gain ticks do not use mitigation or crit by default. They are utility effects, not damage or healing. If a future effect needs to crit or mitigate, it must be explicitly authored as an exception.
 - **Status Application Ticks:** If a periodic tick applies another status, that application is guaranteed subject to immunities and thresholds. There is no secondary proc roll.

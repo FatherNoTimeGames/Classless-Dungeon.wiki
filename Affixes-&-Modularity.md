@@ -83,7 +83,7 @@ Each item’s Quality Tier sets a point budget. The generator composes Minor/Maj
 
 T5’s generator ceiling is 2 Major + 1 Minor. Anything beyond that is a manual signature.
 
-The engine still hard-clamps every cap at resolution regardless of composition. Band Discipline is enforced by the combat engine, not trusted to the authoring tool.
+The engine clamps derived values at resolution after applying any explicit ordinary-cap modifiers, while separately declared absolute caps remain firm. Item composition does not bypass those rules. [[Derived Stats]] owns the accepted cap precedence; Band Discipline is enforced by the combat engine, not trusted to the authoring tool.
 
 ## Effect Library
 

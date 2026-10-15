@@ -8,7 +8,9 @@ This page consolidates existing open work and editorial findings. A finding iden
 
 **Documentation workflow:** Keep active design discussion in the conversation. Reread the relevant current documentation before recommending rules. Consolidate settled decisions when a topic is ready or the user requests a checkpoint; do not repeatedly rewrite active topics with provisional recommendations. Deferred questions may be recorded here.
 
-**Review cadence:** Check changed pages and their direct dependencies on each wiki commit. Perform a full wiki consistency and preservation audit every 10 wiki commits, or sooner after a major reorganization or when requested. Compare against Git history and the previous audit checkpoint; review coverage, lost information, contradictions, and readability. The latest full audit checkpoint is `2f5a890`; count subsequent wiki commits from that checkpoint rather than rewriting a counter on every commit.
+**Review cadence:** Check changed pages and their direct dependencies on each wiki commit. Perform a full wiki consistency and preservation audit every 10 wiki commits, or sooner after a major reorganization or when requested. Compare against Git history and the previous audit checkpoint; review coverage, lost information, contradictions, and readability. Use the most recent commit whose subject starts **"Audit wiki checkpoint"** as the counting baseline for the next 10 commits; the initial checkpoint before that convention was `2f5a890`. This avoids rewriting a counter on every commit or embedding a commit's own hash in its contents.
+
+**Latest full review:** The ten design commits after `2f5a890` through `653addc` were audited on 2026-10-15. The review preserves the previous pages, historical growth estimates/formula, retired scaling archive, and unresolved decisions; it reconciles enemy caps/leashing, ordinary versus staged cooldown wording, critical-multiplier exceptions, the Medium Armor Health dependency, and settled items still listed as future work. The verified zero-training growth table is now published separately from the historical estimates. The following audit-checkpoint commit records these corrections and begins the next review interval. No new balance coefficients, ability thresholds, or XP award values were selected by the audit.
 
 ### E02 — T0 Sources and V1 Salvage — Partially Resolved
 
@@ -38,7 +40,7 @@ This page consolidates existing open work and editorial findings. A finding iden
 
 ### E06 — Armor midpoint arithmetic — Corrected Without Retuning
 
-The listed Heavy midpoints total 64.5 AR; the displayed formula with Heavy skill 20 gives 42.25% mitigation. Light midpoints total 26 AR, giving 13% from gear before other modifiers. The examples in [[Armor Data Model]] now use that arithmetic without changing any authored ranges, coefficients, or caps. Mixed-armor benefit scaling remains open.
+The listed Heavy midpoints total 64.5 AR; the displayed formula with Heavy skill 20 and full Heavy coverage gives 42.25% mitigation. Light midpoints total 26 AR, giving 13% from gear before other modifiers. The examples in [[Armor Data Model]] use that arithmetic without changing authored ranges, coefficients, or caps. Mixed mastery now uses the agreed matching XP/benefit coverage weights; numerical strength and partial-suit handling remain open.
 
 **Retired erroneous estimates:** Heavy ~56 AR → 28% + 10% = 38%; Light ~23 AR → 11.5%. These are preserved as audit history, not current reference results.
 
@@ -52,17 +54,19 @@ The listed Heavy midpoints total 64.5 AR; the displayed formula with Heavy skill
 
 **2-Handed correction:** Remove the former 1.5x `accumulated_skill_bonus` compensation. It was intended to be superseded by Hand Share XP and was mistakenly retained as an active separate rule. It was never part of the share arithmetic: a 30-XP 2H Sword action remains Sword 20 / 2-Handed 10. No replacement equipment-specific growth multiplier is adopted; retain the old value only as retired design history.
 
-**Reference discrepancy retained:** The displayed closed form is a continuous approximation to the zero-skill-bonus per-level recurrence. With base STR 8 and nine level-ups, the recurrence gives approximately 12.7635, the approximation 12.6918, and the old reference table 13.1. With zero training contribution the two candidate growth formulas coincide. The reviewed baseline uses Level 1 at starting stats and `t = level - 1` level-ups, without intermediate rounding. Regenerating the published table and defining training histories/coefficients remain open; do not call the old table or approximation exact.
+**Reference arithmetic resolved; history retained:** [[Core Stats & Progression]] now publishes the verified zero-training table. With base STR 8 and nine level-ups, the recurrence gives approximately 12.7635, the approximation 12.6918, and the historical table 13.1. With zero training contribution the two candidate growth formulas coincide. Level 1 uses starting stats and `t = level - 1` level-ups, without intermediate rounding. The old table and approximation remain explicitly historical/unverified; played-build histories and training coefficients still require specification.
 
 **Skill Point reward draft — requires testing:** [[Abilities & Spells]] owns proportional point credit: completed qualifying skill-level XP cost divided by a shared XP-per-point constant, initially the common Level 1 → 2 cost. Carry fractional credit across the owner's skills and award whole points on skill level-up. The flat one-point-per-level proposal favors cheap levels and is superseded as the working reward draft; testing concerns the replacement's pacing, affordability, and implementation, not preserving the old flaw. Earlier abilities generally cost fewer points and later abilities more. Ability purchases are not required for further skill XP or leveling.
 
 **Remaining work:** Validate specialist/hybrid point timing, fractional carry, allocation/event accounting, ability costs and finite-point affordability. Define point eligibility for starting/free, bought, and idle-trained levels and separate player/Hub progression. Permanent growth uses the agreed XP-cost-weighted scale with bought levels excluded; its numerical coefficient, starting/idle-training treatment, and timing relative to general level-ups remain to be specified/tested. Point-reward eligibility does not automatically change growth eligibility.
 
+**Field-skill eligibility clarification:** Character-owned utility skills can involve field use, while permanent-growth text currently specifies combat-earned levels. Explicitly define growth eligibility for such earned levels, including Perception's environmental detection, rather than silently extending or excluding them. Player-owned skills still grant no character growth.
+
 **Source pages:** `Core-Stats-&-Progression.md`, `Stat-math-&-Derived-Values.md`, `Abilities-&-Spells.md`.
 
 ### E08 — Stat headroom wording — Clarified
 
-[[Core Stats & Progression]] has no hard stat cap. [[Tuning & Validation]] and the glossary now describe the older 25–30 band and +1 to +4/+5 gear examples as provisional reference values, not permanent ceilings. Numerical growth curves, validated reference builds, later variant magnitudes, and cap headroom still need tuning; E07's source table remains unverified.
+[[Core Stats & Progression]] has no hard stat cap. [[Tuning & Validation]] and the glossary describe the older 25–30 band and +1 to +4/+5 gear examples as provisional reference values, not permanent ceilings. Numerical balance, played reference builds, later variant magnitudes, and cap headroom still need tuning. E07's zero-training table is verified arithmetic; it does not validate the historical estimates or select a training-strength coefficient.
 
 **Source pages:** `Core-Stats-&-Progression.md`, `Stat-math-&-Derived-Values.md`.
 
@@ -282,11 +286,11 @@ Multiple routes, entrances, exits, and different mission experiences within fixe
 ## Affix Concepts and Deferred Work
 
 - **Damage conversion details.** Physical-to-magic, magic-to-elemental, and related conversion effects are conceptual only. They are deferred until the ability/equipment balance pass.
-- **Club and Staff damage splits.** Whether Club defaults to Blunt/Magic, whether Staff defaults to Blunt/Magic, and how those splits interact with STR/WIS/INT scaling belong in [[Weapon Data Model]], not this page.
+- **Club and Staff damage splits.** [[Weapon Data Model]] owns the documented Club Blunt/Magic and Staff 100% Magic defaults, stat profiles, and allowed variants. These defaults are not unresolved alternatives here; numerical variant authoring and interactions still require tuning.
 - **LCK damage identity.** LCK is currently treated as a Critical Strike modifier, not a damage classification. True damage is not planned for V1.
 - **DPS meter.** Deferred. However, the engine must preserve damage attribution, source, classification, periodic vs. direct origin, and threat linkage so a future meter or breakdown tool does not require rebuilding the combat core.
 - **Advanced crafting / reforge.** V3 scope. Basic forging/composition, recipes, and crafter progression are V2 scope; see [[Prototypes]].
-- **Ability tagging pass.** After this page is settled, the same tag vocabulary can be applied to [[Ability List]] entries so abilities, affix blocks, and future gear effects speak the same language.
+- **Ability tagging pass.** The current catalog is mapped in [[Ability Tag Assignments]] using [[Ability Tags & Authoring]]. Resource implementation and the recorded incomplete fields/review queue remain open; the documentation mapping itself is complete for existing entries.
 
 ## Crafting and Stat Variant Dependencies — Remaining Work
 

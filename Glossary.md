@@ -72,7 +72,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Guaranteed Hit|Combat Resolution]]:** Executed attack bypasses the hit/Dodge roll, Parry, and Block. Does not bypass normal damage mitigation or status immunity. Internal resolution name: `guaranteed_hit`; tooltips state all bypasses explicitly.
 
-- **[[GCD (Global Cooldown)|Combat Timing & Actions]]:** Per-unit cooldown applied after most activated abilities. Current baseline 1.2 seconds; a rounded 1.0-second replacement is proposed. Personal cooldowns run concurrently with the GCD; do not add the durations. Both timers must allow an action.
+- **[[GCD (Global Cooldown)|Combat Timing & Actions]]:** Per-unit cooldown applied after most activated abilities. Current baseline 1.2 seconds; a rounded 1.0-second replacement is proposed. Ordinary personal cooldowns run concurrently with the GCD; do not add the durations. Pending modifiers explicitly start GCD on readiness and any personal cooldown on consumption, with no second GCD. Required timers must allow the relevant action.
 
 - **[[Gear Damping Weight|Retired Party Snapshot Scaling]]:** Retired 0.5 weight from the historical effective-stat scaling proposal. The current party-level reference does not count equipment or passive effects directly.
 

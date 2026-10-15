@@ -31,7 +31,7 @@ Abilities, once learned, are permanently **known**. There is no equipping of abi
 
 **Progression independence:** Purchasing a newly available ability is not required for a skill to continue earning XP or gaining levels. Revealing a pair offers a purchase decision without requiring an immediate selection. Ability availability requirements still apply when spending points. A proposed purchase requirement would change this rule; none is adopted.
 
-## Skill Points (Mastery)
+## Skill Points
 
 Abilities are acquired through discovery and deliberate purchases. Skill Points are the currency previously called Ability Points; they are not a second currency.
 

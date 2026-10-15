@@ -66,18 +66,18 @@ Rewards depend on both the mission's progression bracket and selected difficulty
 
 The shared framework produces Max Health, Accuracy, Dodge, Parry where applicable, Shield Block Chance and Block Mitigation, Armor, blanket and specific Magic Resistances, Anti-Crit, damage range/type split, and auto-attack behavior. Weapon/natural-attack data and ability authoring still supply appropriate behavior; difficulty does not alter telegraphs.
 
-Retain the existing shared bands and explicit exception review:
+Retain the shared ordinary caps, explicit authored overrides, and firm absolute caps:
 
-- Dodge: 75% max.
-- Parry: 25% max.
+- Dodge: normal cap 75%; an applicable authored +5-percentage-point cap increase raises it to 80%. Early cap-only benefits remain under review.
+- Parry: normal cap 25%; an applicable authored +5-percentage-point cap increase raises it to 30%. These modifiers do not themselves raise the underlying chance.
 - Block Chance: 30% max; Block Mitigation: 75% hard cap.
 - Armor: 75% max.
 - Magic Resistance: 40% blanket max; 75% per-element total max.
-- Final hit chance: clamped 5–95% on both sides, subject to the existing guaranteed-hit exception review.
+- Ordinary rolled hit chance: clamped 5–95% on both sides. `guaranteed_hit` bypasses hit/Dodge, Parry, and Block; `unavoidable` bypasses only hit/Dodge. Follow [[Combat Resolution]] rather than treating the ordinary clamp as universal.
 
 ## Authoring and Validation
 
-Author an enemy's attribute/progression preset, role/rank traits, equipment or natural attacks, proficiencies, ability list, vulnerabilities/specific resistances, CC thresholds/immunities, leash radius, threat modifiers, behavior, and tags for AI, loot, and Encyclopedia/Intel queries. Shared generation supplies the resulting combat numbers.
+Author an enemy's attribute/progression preset, role/rank traits, equipment or natural attacks, proficiencies, ability list, vulnerabilities/specific resistances, CC thresholds/immunities, spawn/pursuit reference, threat modifiers, behavior, and tags for AI, loot, and Encyclopedia/Intel queries. Non-boss enemies share the same leash-distance rule/setting regardless of type; bosses are intended to use arena boundaries. Do not author per-type chase radii. Exact shared distance/reference and arena reset conditions remain open in [[Threat & Targeting]]. Shared generation supplies the resulting combat numbers.
 
 Validate Normal first against level 10/30/50 reference builds: dodge tank, INT burst caster, and WIS sustain support. Retain the existing tuning targets of roughly 30-second trash time-to-kill under party focus, bosses up to 3 minutes, and a dodge-focused tank being hit 40–60% of the time. Validate Easy/Hard and expected rewards relative to that baseline.
 

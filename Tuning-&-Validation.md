@@ -35,4 +35,5 @@ The proportional completed-level reward formula in [[Abilities & Spells]] is a *
 
 - All constants on this page live in an exported, hot-reloadable `TuningConfig` resource per [[Coding Principles]]. No hardcoded values in gameplay scripts.
 - Calibration scenarios: trash pack, miniboss, and boss encounters, run against level 10 / 30 / 50 reference parties/builds (dodge tank, INT burst caster, WIS sustain support). Establish Normal with expected equipment/skill development, then compare Easy/Hard challenge and rewards. Test differing permanent growth, equipment strengths, party level spreads, and newly recruited members.
+- The verified zero-training stat table in [[Core Stats & Progression]] is a mathematical baseline, not an expected played build. Specify earned-skill histories and the training-strength coefficient when constructing real reference parties; do not silently substitute the historical unverified estimates.
 - Any change to this page requires either playtest evidence from those scenarios or explicit co-designer agreement.

@@ -16,8 +16,8 @@ Automatic armor proficiency benefits use the same coverage weights as XP: Chest/
 | --- | --- |
 | Dodge Chance | AGI × 1.5, plus Light Armor proficiency at 0.5% per skill level. Normal cap: 75%; explicit authored cap increases apply as described above. |
 | Critical Strike Chance | LCK × 3. Cap: 75%, reduced by the target's Anti-Crit. |
-| Critical Multiplier | 2.0×, uniform across physical attacks, spells, DoTs, and HoTs. |
-| Maximum Health | 50 + VIT × 10 + Level × 5. |
+| Critical Multiplier | Baseline 2.0× across physical attacks, spells, DoTs, and HoTs. Explicit damage modifiers still apply to their authored scope: Ignite specifies 2.5× critical damage against Burning targets, not a change to every critical heal. |
+| Maximum Health | Baseline 50 + VIT × 10 + Level × 5, plus applicable explicit bonuses. Medium Armor mastery adds a coverage-weighted Health bonus; its reference coefficient remains unauthored in [[Armor Data Model]]. |
 | Maximum Mana | 50 + INT × 10. |
 | Mana Regeneration | 1 + WIS × 0.4 per second. |
 | Magic Resistance | WIS × 1.5. Cap: 40% total for the WIS blanket component. Specific elemental resistances from gear, passives, or statuses are added per element, and each element's total resistance is capped at 75%. |
