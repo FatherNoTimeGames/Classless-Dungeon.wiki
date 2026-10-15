@@ -2,7 +2,7 @@
 
 # Loot Generation
 
-This page owns quality tiers, drop assembly, selection rules, pity, shell variants, and set-family drops. Numeric values are tuning baselines. V1 scope conflicts are retained for review in [[Open Questions]].
+This page owns quality tiers, drop assembly, selection rules, pity, shell variants, and set-family drops. Numeric values are tuning baselines. [[Prototypes]] owns the agreed version scope; [[Open Questions]] tracks remaining mechanical decisions.
 
 ## Loot & Progression Hooks
 

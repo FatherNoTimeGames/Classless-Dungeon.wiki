@@ -4,6 +4,8 @@
 
 This page owns Gold, salvage outputs and their crafting use, materials, recipes, deterministic composition, crafters, vendor stock, and faction direction. [[Salvaging]] owns the player skill, access rules, and recovery progression. Numeric prices, yields, and thresholds are tuning baselines.
 
+**Prototype scope:** V1 tests salvage item destruction/scrap output through a debug operation. V2 introduces player-facing Salvaging, basic recipe discovery, crafting, and crafter progression. Crafter NPC implementation is not required in V1. V3 adds advanced reforge/composition features. Advanced Salvaging recovery milestones remain open. See [[Prototypes]].
+
 ## The Economy
 
 ### Gold

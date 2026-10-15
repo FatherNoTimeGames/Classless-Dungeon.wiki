@@ -70,7 +70,15 @@ batch_salvaging_xp = sum(salvaging_xp_for_source_item(item) for each qualifying 
 - Choose combinations of scraps, retained shells, and extracted blocks; reconcile them with crafting costs and tier-based salvage yields.
 - Define equipped-item handling and a lightweight inventory workflow within the confirmed Hub/between-fights access rule.
 - Define passive pairs, thresholds, costs, and the player's Skill Point income under the shared purchase model.
-- Assign basic salvage and advanced recovery to prototype milestones.
+- Assign advanced shell/block recovery to prototype milestones; basic prototype scope is agreed below.
+
+## Prototype Scope
+
+- **V1:** Debug-only item destruction and scrap output to validate the data operation. No player-facing Salvaging interface or crafter implementation is required.
+- **V2:** Player-facing Salvaging, its player-owned progression, and basic recipe discovery through analysis, connected to basic crafting and crafter progression.
+- **Advanced recovery:** Shell retention, block extraction, combined recovery, and full recipe coverage still need milestone assignments. V3's advanced crafting/reforge scope does not automatically assign every advanced Salvaging feature to V3.
+
+See [[Prototypes]] for the complete roadmap. V1 debug output amounts do not define final tier-based yields.
 
 ## Related Pages
 

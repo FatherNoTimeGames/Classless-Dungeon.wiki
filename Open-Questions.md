@@ -18,15 +18,13 @@ This page consolidates existing open work and editorial findings. A finding iden
 
 **XP and progression:** Per-source-item XP is the provisional baseline: individual and batch processing give equal totals, and multiple recovered outputs or analysis within one item's operation do not multiply its XP. Progression should favor clear recovery capabilities and predictable outcomes, while keeping basic inventory cleanup quick and advanced recovery optional. Item analysis is integrated into Salvaging as the primary crafting-recipe discovery route.
 
-**Remaining decisions:** Define equipped-item handling, XP eligibility/amounts, passive pairs and Skill Point income/costs, recovery and recipe-discovery thresholds/outputs, and prototype milestones. Paired purchases use the player's own point pool; that acquisition direction is no longer open. The roadmap still specifies a V1 backend hook, while the appended scope specifies a player-facing inventory button and +10 Scraps per item. General tier salvage examples use T1=5, T3=30, T5=100. Confirm V1 scope and distinguish prototype yield overrides from the game's tunable recovery model. See [[Salvaging]].
+**Resolved prototype scope:** V1 tests item destruction and scrap output through a debug operation. V2 introduces player-facing Salvaging, basic recipe discovery, crafting, and crafter progression. V3 adds advanced reforge/composition features. Crafter NPC implementation is not required in V1. See [[Prototypes]].
+
+**Remaining decisions:** Define equipped-item handling, XP eligibility/amounts, passive pairs and Skill Point income/costs, recovery and recipe-discovery thresholds/outputs, and advanced recovery milestones. Paired purchases use the player's own point pool. General tier salvage examples remain T1=5, T3=30, T5=100; numerical outputs remain tunable. V1 test output does not establish final yields. See [[Salvaging]].
+
+**Retired scope proposal:** The appended loot scope previously specified a V1 Hub inventory salvage button giving +10 Scraps per item. That player-facing scope and fixed-output example are superseded by the debug-only V1 operation; V2 owns player-facing Salvaging.
 
 **Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
-
-### E03 — Crafting and crafter scope
-
-V2 explicitly includes basic crafting/crafters. Parked sections describe crafting/reforge as a V3 focus, and the loot page mentions static crafters in V1. Distinguish basic V2 composition from V3 reforge without silently deciding whether crafters exist in V1.
-
-**Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`, `Affixes-&-Modularity.md`.
 
 ### E04 — Randomness terminology
 
@@ -160,6 +158,14 @@ Borrowed Axe abilities retain Axe affix identity while training the equipped wea
 
 ## Resolved Editorial Findings
 
+### E03 — Crafting and crafter scope — Resolved
+
+**Resolution:** V1 validates item destruction and scrap output through a debug operation. V2 implements player-facing Salvaging, basic recipe discovery, the crafting bench, and crafter NPC progression. V3 adds advanced reforge/composition features. Crafter NPC implementation is not required in V1; advanced Salvaging recovery milestones remain open.
+
+**Superseded statements:** Static crafter presence in V1 is not a prototype requirement. Older notes deferring all crafting/composition to V3 apply only to the advanced features; they do not defer the V2 basic loop. The duplicate loot-page scope has been consolidated in [[Prototypes]].
+
+**Original source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`, `Affixes-&-Modularity.md`.
+
 ### E01 — Smart Drop Weighting — Removed
 
 **Resolution:** Remove smart drop weighting from the game and every prototype scope. Drops use authored pools and item-generation constraints without adapting to the party's skills, XP activity, equipment, or current builds. See [[Loot Generation]].
@@ -223,7 +229,7 @@ Multiple routes, entrances, exits, and different mission experiences within fixe
 - **Club and Staff damage splits.** Whether Club defaults to Blunt/Magic, whether Staff defaults to Blunt/Magic, and how those splits interact with STR/WIS/INT scaling belong in [[Weapon Data Model]], not this page.
 - **LCK damage identity.** LCK is currently treated as a Critical Strike modifier, not a damage classification. True damage is not planned for V1.
 - **DPS meter.** Deferred. However, the engine must preserve damage attribution, source, classification, periodic vs. direct origin, and threat linkage so a future meter or breakdown tool does not require rebuilding the combat core.
-- **Crafting / reforge.** Deferred. Likely a V3 prototype focus if a hub-side compose/reforge fantasy emerges.
+- **Advanced crafting / reforge.** V3 scope. Basic forging/composition, recipes, and crafter progression are V2 scope; see [[Prototypes]].
 - **Ability tagging pass.** After this page is settled, the same tag vocabulary can be applied to [[Ability List]] entries so abilities, affix blocks, and future gear effects speak the same language.
 
 ## Enemy Open Questions
@@ -248,7 +254,7 @@ Multiple routes, entrances, exits, and different mission experiences within fixe
 
 - **Item Levels & Scaling:** How base shell numbers (armor rating, base damage) scale across level brackets. Gated on [[Enemy Overview]], which defines the enemy curve gear must keep pace with.
 - **DPS Meter / Damage Tracking:** Deferred. The engine must preserve damage attribution (source unit, ability, classification, periodic vs. direct, threat linkage) so a future meter or breakdown tool does not require rebuilding the combat core.
-- **Crafting / Reforge:** The existing structure is documented in [[Hub Economy & Crafting]]. Implementation is a V3 prototype focus.
+- **Crafting / Reforge:** The existing structure is documented in [[Hub Economy & Crafting]]. V2 implements the basic loop; V3 extends it with advanced reforge/composition features. See [[Prototypes]].
 - **Set Balance Tuning:** Set bonus values and the "less than one Major swap" guardrail need playtest validation once armor sets are in the player's hands.
 
 ## Directive Authoring Open Work

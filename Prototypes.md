@@ -2,19 +2,17 @@
 
 # Prototypes
 
-> **Review note:** The appended loot-page scope still conflicts with the main roadmap on salvage and crafter scope. These conflicts are retained and flagged in [[Open Questions]].
-
 This page tracks the scope, goals, and feature sets for each major prototype build of **Classless Dungeon**. Prototypes are designed to validate specific pillars of the game before moving on to content expansion.
 
 Features listed under "Benched" are excluded from that build's Godot scope. Some have only a documented direction; their implementation details remain open.
 
 Smart drop weighting is removed from all prototype scopes. Drop selection does not adapt to the party's current builds. See [[Loot Generation]].
 
-**Provisional T0 availability:** T0 equipment comes from crafting and vendors, with higher-level [[Salvaging]] intended to recover shells from composed gear. Ordinary enemy and chest equipment drops begin at T1. This remains open to tuning. Crafting is deferred from V1; Salvaging's first prototype appearance and advanced recovery milestones remain open.
+**Provisional T0 availability:** T0 equipment comes from crafting and vendors, with higher-level [[Salvaging]] intended to recover shells from composed gear. Ordinary enemy and chest equipment drops begin at T1. This remains open to tuning. V1 can supply T0 through its authored vendor stock; crafting starts in V2.
 
-[[Salvaging]] is a player-owned skill with no direct battle use or consequence. The conflicting V1 salvage scope below remains unresolved; the new progression direction does not assign advanced recovery to a prototype yet.
+**Agreed salvage/crafting split:** V1 tests item destruction and scrap output through a debug operation. V2 introduces player-facing [[Salvaging]], basic recipe discovery, crafting, and crafter progression. V3 adds advanced reforge/composition features. Crafter NPC implementation is not required in V1. Advanced Salvaging recovery milestones remain unassigned.
 
-**New cross-system design:** Salvaging includes item analysis as the primary recipe-discovery route and uses provisional per-source-item XP with equal individual/batch totals. [[Cartography]], [[Encyclopedia]], [[Hub Intel]], and [[Dungeon & Mission Design]] now define exploration/knowledge progression and multiple routes/entrances. Their complete implementation milestones remain open; documenting these systems does not automatically add them to an existing prototype.
+**Cross-system design:** Salvaging includes item analysis as the primary recipe-discovery route and uses provisional per-source-item XP with equal individual/batch totals. Basic discovery belongs to V2; advanced recovery and full recipe coverage remain to be scoped. [[Cartography]], [[Encyclopedia]], [[Hub Intel]], and [[Dungeon & Mission Design]] define exploration/knowledge progression and multiple routes/entrances. Their complete implementation milestones remain open; documenting these systems does not automatically add them to an existing prototype.
 
 ## V1 Prototype: The Math & Mechanics Sandbox
 
@@ -28,18 +26,18 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
 *   **Resources:** Stamina and Mana pools, regeneration, and cantrip/heavy-hitter cost balancing. (Dodge/Parry/Block cost 0 Stamina).
 *   **Status Effects:** Periodic effects (Burn, Bleed), mitigation modifiers (Fortify, Aura of Warding), and control states (Stun, Slow, Stealthed, Marked).
 *   **V1 Enemy Dummies:** Four hand-authored test enemies (Ironclad Brute, Ember Caster, Skittering Swarm, Pack Alpha) with fixed flat stats for deterministic math validation. The progression-based generator is not used in V1; these fixed derived-value fixtures are a testing exception to the shared-stat enemy framework.
-*   **Loot Drop Engine:** Bounded procedural generation. Enemies drop T1/T2 items assembled from the 3 V1 seed blocks (Keen Edge, Emberbrand, Warden's Focus) and basic base shells. Pure random rolls from the curated pool.
+*   **Loot Drop Engine:** Bounded procedural generation. Enemies drop 1–2 T1/T2 items assembled from the 3 V1 seed blocks (Keen Edge, Emberbrand, Warden's Focus) and a small pool of basic base shells. Pure random rolls from the curated pool.
 *   **Basic Hub Economy:**
-    *   **Hub Vendor:** Static list of 5 fully authored items purchasable with Gold.
-    *   **Gold:** Earned by selling items; spent at the vendor.
-    *   **Salvage (Backend Hook Only):** A debug button to destroy an item and increment a global "Scraps" integer. No UI, just testing the data hook for V2.
+    *   **Hub Vendor:** Static list of 5 fully authored items purchasable with Gold. No restock schedule, paid refresh, or recipes. T0 shells may appear in authored stock; they are not craftable in V1.
+    *   **Gold:** Earned by selling items at flat tier-based prices; spent at the vendor. No other Gold sinks in V1.
+    *   **Salvage (Backend Hook Only):** A debug operation destroys an item and increments a global "Scraps" integer to test the data hook for V2. No player-facing salvage interface or per-item breakdown. The test output amount does not establish the final tier-based yields.
 
 ### Benched (Wait for V2/V3)
 *   Tactical Directives (V1 is strictly manual control).
 *   Hub Crafting Bench & Salvage UI.
 *   Factions, Contracts, and Reputation.
 *   Tiered Pity Timers (V1 uses basic drop rates).
-*   Recipe purchasing and Crafter NPC leveling.
+*   Recipe discovery/purchasing, Crafter NPC implementation, and crafter leveling.
 *   Signature blocks and Signature sets.
 *   Base Shell Variants (V1 uses a single level bracket of base shells).
 
@@ -59,11 +57,11 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
     *   Deterministic composition (snapping blocks to shells).
 *   **Crafter NPCs:** Static Blacksmith, Tailor, and Woodworker NPCs with Crafting XP and Tier-gating (Level 1 = T1/T2, Level 5 = T3, etc.).
 *   **Factions & Contracts:** Factions A, B, and C. Expedition contracts that reward specific Expedition Materials and Reputation.
-*   **Recipe System:** Recipe knowledge for NPC crafting. Salvaging analysis is the primary discovery route; how much of that loop ships in V2 remains open. Gold purchases are a secondary source.
+*   **Recipe System:** Basic recipe discovery through Salvaging analysis supplies knowledge for NPC crafting. Gold purchases are a secondary source. Exact V2 recipe coverage and analysis rules remain to be authored.
 *   **Pity Timers:** Bad luck protection on the general loot table (T2 at 5 drops, T3 at 10 drops, etc.).
 *   **Vendor Refresh:** Time-based restocking and Gold-paid "Scout Fee" forced refreshes.
 *   **Base Shell Variants:** Introduction of higher-tier base shells (e.g., Cold-Iron, Shadowweave) for higher-level zones.
-*   **Salvage UI:** Full player-facing interface for breaking down loot into Crafting Scraps.
+*   **Player-Facing Salvaging:** Inventory interface for breaking down loot into Crafting Scraps, player-owned skill progression, and basic recipe discovery through analysis. Follow the confirmed Hub/between-fights access rule and per-source-item XP baseline. Advanced shell/block recovery milestones remain unassigned.
 
 ### Benched (Wait for V3)
 *   Signature blocks and Signature sets.
@@ -92,25 +90,8 @@ At the checkpoint, assess whether idle functionality would provide enough testin
 *   **Art & Audio Pass:** PS1-style aesthetic implementation, telegraph readability, combat log audio cues, and atmospheric sound design.
 *   **Item Levels & Scaling:** Finalizing the mathematical curves that tie base shell stats to the enemy threat curve.
 
-## Loot Page Scope Statements — Conflict Retained
+## Prototype Scope Notes
 
-The V1 prototype tests the core combat loop. Loot and economy are included only in the minimum form needed to validate that items drop, can be equipped, and feed the combat math.
+The V1 loot/economy scope is the minimum needed to validate drops, equipment, and combat math. V2's Hub loop adds the crafting UI, recipe system, material inventory, and crafter implementation together. Factions/contracts require their own interfaces, reputation tracking, and reward tables. Pity and rotating vendor stock should be tuned using playtest data from the basic drop loop.
 
-### In V1
-
-- **Drop engine:** Enemies drop 1–2 items on death using bounded procedural generation. Items are T1–T2, assembled from the V1 seed blocks (Keen Edge, Emberbrand, Warden's Focus) and a small pool of authored base shells.
-- **Salvage:** A simple button in the Hub inventory screen. Destroys the item, adds +10 Crafting Scraps to a global integer. No UI complexity. No per-item breakdown display.
-- **Hub Vendor:** A static list of 5 fully authored items, purchasable with Gold. No restock schedule, no paid refresh, no recipes. Just a fixed shop for the prototype.
-- **Gold:** Earned by selling items to the vendor (flat tier-based price). Spent at the vendor. No other Gold sinks in V1.
-- **T0 base shells:** Available through authored vendor stock under the provisional source baseline; excluded from enemy and chest drops. Not craftable in V1.
-
-### Benched (V2/V3)
-
-- **Hub Crafting Bench:** Forging T0 bases, crafting blocks, and composing items. Requires crafting UI, recipe system, material inventory, and crafter NPC implementation.
-- **Factions and Contracts:** Requires faction UI, contract system, reputation tracking, and faction reward tables.
-- **Tiered Pity Timers:** V1 uses basic drop rates without pity protection. Pity timers are added once playtest data shows how drop feel lands.
-- **Secondary Gold-based Recipe Purchasing:** Waits until the Crafting Bench is built. Primary recipe discovery is now analysis through Salvaging; its prototype milestones remain open.
-- **Crafter Leveling:** Static NPCs in V1. Crafting XP and tier gating are added with the Crafting Bench.
-- **Paid Vendor Refresh:** V1 vendor is static. Time-based and paid refresh are added once the vendor has a meaningful rotating stock.
-- **Signature Blocks and Signature Sets:** Structurally locked, mechanically deferred.
-- **Base Shell Variants:** V1 uses a single bracket of base shells. Variants (Iron → Cold-Iron → True-Iron) are added once multiple level brackets exist.
+The former appended loot scope is consolidated into the version lists above. Its V1 inventory salvage button, fixed +10-scrap example, and V1 crafter-presence statements are superseded; the retired proposals are recorded in [[Open Questions]]. The advanced crafting/reforge scope in V3 does not defer V2's basic crafting loop.
