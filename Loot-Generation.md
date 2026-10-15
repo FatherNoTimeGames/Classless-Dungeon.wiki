@@ -52,14 +52,14 @@ When an enemy dies or a chest is opened, the engine generates loot using **bound
 1. **Pick a base shell.** The engine selects from the zone's authored list of base shells (e.g., Iron Sword, Iron Breastplate, Shadowweave Helm). Each zone has a curated list of shells appropriate to its theme and level bracket.
 2. **Determine quality tier.** The engine rolls for tier within the mission's progression bracket and selected difficulty's reward profile, using authored enemy/rank and zone pools plus any active pity timers (see below). Trash enemies favor T1–T2. Elites favor T2–T3. Bosses favor T3–T4. T5 is reserved for endgame content and special drops. Exact difficulty adjustments remain to be tuned against existing quality gates.
 3. **Assemble blocks.** The engine randomly selects affix blocks from the zone's authored block pool, respecting the tier's point budget and the block's slot restrictions. The engine does not roll random values; it picks whole blocks. A T3 chest gets 3 points, so it might get one Major block (2 pts) and one Minor block (1 pt), or three Minor blocks (3 pts).
-4. **Apply set family tag.** If the base shell belongs to a set family (e.g., Iron), the item inherits that family tag. Set bonuses activate when enough pieces of the same family are worn. (See [[Gear Slots & Silhouette]] → Set Bonuses via Base Families.)
+4. **Inherit the armor family tag.** Every armor shell requires a set family (e.g., Iron), which the item inherits. Normal family bonuses activate at the matching-piece thresholds. Weapons and jewelry do not participate in this family system. (See [[Gear Slots & Silhouette]] → Set Bonuses via Base Families.)
 5. **Deliver.** The item appears in the shared party loot window. (See [[Classless Characters]] → Shared Party Inventory.)
 
 ### What the Designer Authors vs. What the Engine Chooses
 
 | Designer authors | Engine chooses at drop time |
 |---|---|
-| Base shells (name, slot, armor rating / base damage, damage type split, scaling profile, auto-attack speed, set family) | Which shell drops from which enemy |
+| Base shells (name, slot, armor rating / base damage, damage type split, scaling profile, auto-attack speed, required set family for armor) | Which shell drops from which enemy |
 | Affix blocks (name, tier, scope tags, effect type, effect payload, slot restrictions) | Which blocks are assembled onto the shell |
 | Zone loot pools (which shells and blocks are available in each zone) | Quality tier roll (weighted, with pity protection) |
 | Tier point budgets | A legal block composition within the selected tier's budget |
@@ -116,10 +116,10 @@ Recipe progression is separate from drop availability: unlocking the stronger re
 
 ## Set Family Drops
 
-Set families are an armor-only phenomenon (see [[Gear Slots & Silhouette]] → Set Bonuses via Base Families).
+Normal set-family bonuses apply only to armor (see [[Gear Slots & Silhouette]] → Set Bonuses via Base Families).
 
-- Every armor base shell belongs to a set family (Iron, Shadowweave, Ruby, etc.).
+- Every armor base shell belongs to a set family (Iron, Shadowweave, Ruby, etc.), at every quality including T0. T0 family membership does not change the current T0 source restrictions.
 - Set bonuses activate at 2, 3, and 4 pieces worn. A 5th piece of the same family adds no further set bonus.
 - Set bonuses are small (worth less than one Major block swap). They support an archetype; they do not gate a build.
 - Because set bonuses are tied to the family tag on the base shell, the drop engine does not need special set-drop logic. The player naturally accumulates family pieces by playing a zone that drops that family.
-- **Signature sets** (hand-authored multi-item wow effects) are deferred alongside signature blocks.
+- **Signature sets** (hand-authored multi-item effects) are deferred alongside signature blocks. Possible special armor sets, weapon pairs, and jewelry sets are later bespoke-content considerations, not additions to the current drop generator.

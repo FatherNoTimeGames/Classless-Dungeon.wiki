@@ -14,7 +14,7 @@ Every armor item carries the following authored fields:
 - **Slot:** Head, Chest, Legs, Hands, or Boots. Determines the armor XP coverage weight.
 - **Coverage Weight:** Major (Chest, Legs = 2 XP shares) or Minor (Head, Hands, Boots = 1 XP share). A fully equipped character has 7 shares. This divides the per-action armor budget, not the retired encounter-wide Skill XP Pool. See [[Gear Slots & Silhouette]] and [[Skill XP]].
 - **Armor Rating:** Flat physical mitigation value authored per item. Feeds the mitigation formula below.
-- **Set Family Tag (optional):** a thematic family id (iron, steel, shadowweave, …) enabling armor set bonuses when multiple pieces of the same family are worn (2/3/4 pieces). Weapons carry no set family tag; jewelry carries no set bonus (see [[Gear Slots & Silhouette]] → Set Bonuses via Base Families).
+- **Set Family Tag (required):** a thematic family id (iron, steel, shadowweave, …) on every armor shell, including T0 and all higher qualities. Matching pieces enable the family's 2/3/4-piece bonuses. These normal family bonuses apply only to armor; possible special armor sets, weapon pairs, and jewelry sets belong to later bespoke-content design (see [[Gear Slots & Silhouette]] → Set Bonuses via Base Families).
 
 ## Mitigation Formula
 
@@ -48,7 +48,7 @@ Physical Mitigation % = (Total Armor Rating / 2) + (Heavy Armor Skill Level × 0
   ├── Slot: Head / Chest / Legs / Hands / Boots
   ├── Coverage Weight: Major (2) / Minor (1)  [derived from slot]
   ├── Armor Rating: flat value (e.g., 12)
-  └── Set Family Tag: optional (armor only)
+  └── Set Family Tag: required (every armor shell, including T0)
 
 [Affix Blocks] (0–N composed per item, authored, within the item's point budget)
   ├── Stat bonus (e.g., +2 STR)

@@ -160,7 +160,7 @@ Bespoke items and signature sets are the same philosophy at different granularit
 
 - **Bespoke item:** a hand-authored single item that may fall outside normal block composition.
 - **Signature block:** a hand-authored single block outside the generator pool.
-- **Signature set:** a hand-authored multi-item set effect outside normal family set bonuses.
+- **Signature set:** a hand-authored multi-item set effect outside normal armor-family bonuses. Possible special armor sets, weapon pairs, and jewelry sets are later content considerations; their membership rules and effects remain undesigned.
 
 The generator produces composed items and family sets. The manual layer produces signatures, bespoke items, and signature sets.
 
@@ -191,7 +191,7 @@ This layer is locked in structure but deferred in practice. It is reserved for l
 - **V1 seed:** three generator blocks only. Signature layer deferred.
 - **Damage classification:** physical and magical are broad engine categories. Magic damage does not interact with Armor. Generic magic uses blanket Magic Resistance. Elemental magic can also be reduced by specific elemental resistance, subject to the 75% total-element cap.
 - **Tooltip bubbles:** engine tags map to highlighted natural-language terms in tooltips. The word “tag” is not shown in normal tooltips.
-- **Sets:** armor-only, 2/3/4 pieces, no jewelry set bonus, weapons excluded, small-sizing guardrail, signature sets manual and deferred.
+- **Normal family sets:** required family membership on every armor shell, including T0; armor-only bonuses at 2/3/4 pieces; no further bonus for a fifth piece; total bonus worth less than one Major block swap. Weapons and jewelry do not participate in this system. Special armor sets, weapon pairs, and jewelry sets may be considered later within the deferred manual Signature layer.
 
 ## Related Pages
 

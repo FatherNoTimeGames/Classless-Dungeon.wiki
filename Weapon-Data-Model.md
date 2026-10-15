@@ -15,7 +15,7 @@ Every weapon item carries the following authored fields:
 - **Stat Scaling Profile:** A 70/30 split determining which stats drive damage. Defaults to the weapon type's canonical split from [[Skill List]], but individual items may deviate. Every weapon always uses a 70/30 stat scaling profile; only which stats occupy the 70 and 30 slots may vary.
 - **Auto-Attack Speed:** Seconds per swing on the independent auto-attack timer. Does not interact with the GCD. Authored per item; defaults below.
 
-**Set exclusion:** Weapons carry **no Set Family Tag**. Sets are an armor-only phenomenon (see [[Gear Slots & Silhouette]] → Set Bonuses via Base Families); a weapon's full identity lives in its base shell + blocks.
+**Normal family-set exclusion:** Weapons carry no armor Set Family Tag and do not contribute to normal armor-family bonuses. Their current identity comes from the base shell + blocks. Possible hand-authored special weapon pairs are a later bespoke-content consideration; no membership or bonus rules are designed yet (see [[Gear Slots & Silhouette]] → Set Bonuses via Base Families).
 
 ## Damage Type and Scaling Defaults
 

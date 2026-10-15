@@ -142,9 +142,11 @@ The two-mission history, mission-before-last anchor, roster-swap resets, and pro
 
 **Source pages:** `Loot-Generation.md`, `Prototypes.md`.
 
-### E16 — Set membership and jewelry slots
+### E16 — Set membership and jewelry slots — Resolved
 
-Armor family tags are optional in the schema but every armor shell belongs to a family in loot text. Jewelry is listed as Amulet/Ring slots while allowing two of either. Clarify required-versus-optional family membership and generic jewelry-slot representation. Weapons and jewelry remain excluded from armor set bonuses.
+Every armor shell requires family membership at every quality, including T0; this supersedes the schema's former optional field and agrees with the loot rules. Normal family bonuses provide light build direction at 2/3/4 matching pieces, with no additional fifth-piece bonus and total value below one Major block swap. Weapons and jewelry do not participate in normal armor-family bonuses. Possible special armor sets, weapon pairs, and jewelry sets are deferred bespoke-content considerations, with membership rules and effects still undesigned.
+
+The two jewelry slots are generic: each accepts a ring or amulet and draws from the full affix pool. Two rings, two amulets, or one of each remain valid. [[Gear Slots & Silhouette]] owns these rules.
 
 **Source pages:** `Armor-Data-Model.md`, `Gear-Slots-&-Silhouette.md`, `Affixes-&-Modularity.md`, `Loot,-Drops-&-Economy.md`.
 

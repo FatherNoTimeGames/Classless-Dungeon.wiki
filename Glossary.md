@@ -18,7 +18,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## B
 
-- **[[Base Shell|Affixes & Modularity]]:** Foundational item template defining its slot and inherent weapon/armor properties. Armor shells may carry a set-family tag. Stat bonuses are affix-block properties.
+- **[[Base Shell|Affixes & Modularity]]:** Foundational item template defining its slot and inherent weapon/armor properties. Every armor shell requires a set-family tag, including T0. Stat bonuses are affix-block properties.
 
 - **[[Block|Combat Resolution]]:** Defensive roll partially mitigating incoming damage. Governed by equipped Shield.
 
@@ -136,7 +136,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Salvaging|Salvaging]]:** Player-owned Hub/between-fights inventory skill for scraps, component recovery/recycling, and primary recipe discovery through analysis. Qualifying found and crafted items/blocks use the provisional per-item XP budget equally in batches or individually. Recovery is generous but partial, with values/unlocks open. No direct battle use or character-training interaction.
 
-- **[[Set Family|Gear Slots & Silhouette]]:** Thematic family tag on armor base shells. Wearing 2/3/4 pieces activates set bonuses.
+- **[[Set Family|Gear Slots & Silhouette]]:** Required thematic family tag on every armor base shell, including T0. Wearing 2/3/4 matching pieces activates minor family bonuses; a fifth adds no further bonus. Possible later bespoke sets are distinct from this normal armor-only system.
 
 - **[[Signature Block|Affixes & Modularity]]:** Hand-authored affix outside the generator pool. It consumes no budget points and is deferred from V1.
 
