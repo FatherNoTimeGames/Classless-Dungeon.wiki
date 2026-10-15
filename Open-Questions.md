@@ -104,9 +104,15 @@ The two-mission history, mission-before-last anchor, roster-swap resets, and pro
 
 **Source pages:** `Threat-&-Targeting.md`, `Combat-Resolution.md`, `Combat-Feedback.md`.
 
-### E13 — Strong Strike XP exception
+### E13 — Strong Strike XP and pending modifier lifecycle — Resolved
 
-Strong Strike still grants weapon-only XP, while the general provisional hand-share model includes support skills. Decide whether it remains an explicit exception and whether modifying a later auto-attack creates a separate XP event.
+**Resolution:** Strong Strike earns the common GCD-only ability award through normal Hand Share XP when consumed by an executed auto-attack, alongside that attack's normal interval-normalized award. Credit each budget once. The former weapon-only XP exception is retired; readiness alone, unused repetition, or cancellation grants no modifier XP. A special extra Strong Strike multiplier is not required.
+
+**Modifier lifecycle agreed:** One pending modifier per character, with no stacking on one attack and no FIFO for future attacks. Reserve Stamina on successful readiness and trigger the GCD. Stun pauses the pending state/reservation. On the eligible modified attack's execution, spend the reservation, clear the pending slot, and begin any authored personal cooldown; do not trigger a second GCD. Strong Strike itself has no personal cooldown beyond the GCD. Explicit cancellation releases the reservation, grants no XP, and starts no personal cooldown; the already-triggered GCD is not refunded.
+
+[[Combat Timing & Actions]] owns execution/queue rules, [[Resources]] owns reservation accounting, and [[Skill XP]] owns the two distinct XP budgets. This modifier slot does not change the existing pause-command queue limit.
+
+**Deferred authoring details:** Specify second-selection cancel/replace/reject UI, other cancellation events, resource drains/cost/cap changes, save/load, and exact combined armor-XP event handling. Universal affix identity remains E24. These details do not reopen the agreed single-pending lifecycle or Strong Strike's normal hand routing.
 
 **Source pages:** `Ability-List.md`, `Abilities-&-Spells.md`, `Skills-&-Proficiencies.md`.
 
@@ -157,6 +163,8 @@ Warding is represented as magic_damage_taken -5% but explained as additive resis
 ### E20 — GCD and cooldown values
 
 Concurrent GCD/personal cooldowns are agreed. 1.2 seconds remains the recorded GCD baseline; 1.0 is proposed. Reduced-GCD Skirmisher's Cut and existing movement/interrupt/counter exceptions need explicit review. The roughly one-minute guideline is not a hard cap; forced stealth's earlier 3–5 minute estimate remains under review.
+
+**Explicit pending-modifier exception:** GCD begins when the modifier is readied; any personal cooldown begins on the consuming attack's execution, without a second GCD. This is not a rule that adds the GCD duration to every ability's cooldown. Strong Strike has no personal cooldown. See E13 and [[Combat Timing & Actions]].
 
 **Source pages:** `RTwP-Combat-Core.md`, `Prototypes.md`, `Ability-List.md`.
 

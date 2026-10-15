@@ -25,6 +25,7 @@ Recommended entry fields:
 - **Directive Reference:** Matched Directive rule, if the action came from Tactical Directives.
 - **Failure Reason:** Reason an action failed, if applicable.
 - **XP Outcome:** When XP feedback is shown, distinguish completed casts/actions from hit results. Executed attacks that miss through hit/evasion resolution can still earn XP; failed, cancelled, and ineffective actions earn none. See [[Skills & Proficiencies]].
+- **Pending Modifier / Reservation:** Show the one readied modifier and distinguish resource reservation, final spending, and release. Stun pauses the pending modifier; it is not a cancellation/refund event. On consumption, show normal attack XP and modifier ability XP as distinct budgets when XP detail is inspected. See [[Combat Timing & Actions]] and [[Resources]].
 
 ## Resolution Types
 
@@ -74,6 +75,7 @@ Default log-worthy events include:
 - Ability used / Ability failed
 - Auto-Attack enabled / disabled
 - Auto-attack dealt / auto-attack suppressed, when relevant to debugging or player clarity
+- Attack modifier readied, paused, consumed, or explicitly cancelled; reservation created, spent, or released. A cancelled unused modifier has no XP award or personal cooldown; its already-triggered GCD is not refunded.
 - Damage dealt / Healing done
 - Resource insufficient
 - Status applied / removed / resisted / dispelled / broken

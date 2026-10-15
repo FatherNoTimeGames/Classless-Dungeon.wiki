@@ -15,6 +15,26 @@ The GCD prevents ability spam while enabling fluid combos. It is a soft cooldown
 - **Pause Interaction:** Pause commands do not bypass the GCD. If a commanded action is legally usable outside the GCD, it may execute immediately. Otherwise, it waits until the unit can legally perform it.
 - **Personal Cooldowns:** Most, ideally all, activated combat abilities respect the GCD even when they have their own cooldown. Off-GCD exceptions should be rare and explicitly authored.
 - **Concurrent Personal Cooldowns — Confirmed:** The shared GCD and an ability's personal cooldown run concurrently. Do not add their durations. The ability must be clear of both timers before reuse; a different ready ability may be used once the GCD ends. With a 1-second GCD and a 2-second personal cooldown, the original ability is reusable after 2 seconds, not 3. Personal cooldowns remain specific to their abilities; ordinary combat-legality checks still apply.
+- **Queued-modifier exception:** A readied attack modifier starts the GCD when accepted, but its personal cooldown, if any, starts when the modified attack executes. It does not trigger a second GCD on consumption. This explicit two-stage lifecycle is defined below; it does not change ordinary abilities' concurrent-timer rule.
+
+## Pending Attack Modifiers
+
+Each character can have **one pending attack modifier**. It readies an effect for a future eligible attack, not a queue of modifiers for several future attacks. Multiple modifier abilities cannot stack on one attack. An ability must specify what consumes it; Strong Strike modifies the next auto-attack that actually executes.
+
+| Event | Pending state and resource | Timing | Skill XP |
+| --- | --- | --- | --- |
+| Modifier successfully readied | Store one pending modifier; reserve its Stamina cost. | Start its normal GCD. No personal cooldown yet. | No award yet. |
+| Stun prevents attacking | Retain the modifier and reservation; wait until the character can attack again. | No consumption and no personal cooldown start. | No award. |
+| Eligible modified attack executes | Apply the single modifier, spend its reservation, and clear the pending slot. | Start its personal cooldown if authored; no second GCD. | Award the attack's normal XP and the consumed modifier's ability XP once each. |
+| Modifier explicitly cancelled before execution | Clear the slot and release its reservation. | No personal cooldown; do not refund the already-triggered GCD. | No award for the cancelled modifier. |
+
+**Execution boundary:** Spend and consume when the eligible attack actually executes, such as committing a swing or firing a projectile, not when damage later arrives. The attack still must pass its normal execution-legality checks. A later miss, Parry, Block, mitigation, or absorb does not reverse a completed execution; hit guarantees retain their separate resolution rules.
+
+**No stored stacks:** Repeating an activation must not create additional pending modifiers, bank future attack modifiers, or generate repeat XP. A second selection needs a defined reject/cancel/replace interaction; the exact UI behavior is still open. No second pending slot or automatic FIFO is permitted.
+
+**Stuns pause readiness:** Being unable to attack does not by itself cancel the modifier. Explicit cancellation releases the reservation; which other events cancel it, such as death, mission transitions, or incompatible equipment changes, still needs authoring. Resource drains, capacity/cost changes, and save/load handling also need explicit rules; they must preserve the one-pending invariant and consistent reservation accounting.
+
+This pending modifier is separate from the pause-command queue below. The existing pause-command limit is unchanged; commands cannot create extra pending modifiers. [[Resources]] owns reservation accounting, [[Skill XP]] owns the two distinct XP awards, and [[Ability Tags & Authoring]] owns authoring metadata.
 
 ## Cast Bars & Casting States
 

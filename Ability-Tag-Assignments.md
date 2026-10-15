@@ -17,7 +17,7 @@ Skill scope is the ability's authored identity for skill-scoped effects, not an 
 | Ability | Kind | Skill-scope identity | Function/effect metadata |
 | --- | --- | --- | --- |
 | Auto-Attack | Toggle with timed attacks | Unassigned; universal action, not every weapon skill simultaneously | `damage`; damage pockets, classification, types, and scaling come from the equipped weapon. No ordinary status application. |
-| Strong Strike | Activated next-attack modifier | Universal martial baseline; exact affix identity remains E24 | `damage` modifier on the next executed auto-attack; inherit that attack's damage pockets, apply 1.2x damage and `guaranteed_hit`. Not an immediate second damaging attack or a new status. |
+| Strong Strike | Activated next-attack modifier | Universal martial baseline; exact affix identity remains E24 | Single pending `damage` modifier on the next executed auto-attack; reserve 10 Stamina on readiness, spend/clear on execution, apply 1.2x damage and `guaranteed_hit`. Cannot stack or form a future-modifier FIFO. Not an immediate second damaging attack or a new status. |
 
 ### Weapon and Support Abilities
 
@@ -85,7 +85,7 @@ Skill scope is the ability's authored identity for skill-scoped effects, not an 
 Do not derive equipment requirements from the skill-scope column. Armor discovery does not automatically require that armor type, and a borrowed weapon ability keeps its original affix identity while training compatible equipped weapons. Missing requirements must be authored rather than defaulted to a same-skill equipment restriction.
 
 - **Auto-Attack:** Equipped weapon or inherent Unarmed/Fists; independent weapon timer, no GCD, no cost. XP uses effective-interval normalization and the current hand-share baseline.
-- **Strong Strike:** Standard GCD, 10 Stamina, modifies the next executed auto-attack. It does not force an attack while Auto-Attack is disabled. Its older weapon-only XP exception and whether activation versus the later attack grants XP remain E13.
+- **Strong Strike:** Standard GCD on readiness; reserve 10 Stamina and consume it on the next executed auto-attack. No personal cooldown. One pending modifier per character; Stun pauses it, explicit cancellation releases the reservation, and disabled Auto-Attack is not forced on. On consumption, grant its common GCD ability award and normal auto-attack award once each through ordinary hand shares. The former weapon-only exception is retired; see [[Combat Timing & Actions]], [[Resources]], and [[Skill XP]].
 - **Qualifying weapon actions:** Equipped-hand routing is confirmed in [[Skill XP]], but the exact equipment legality and action-event boundaries still need authoring. Do not award a full budget per arrow, cone target, or child counter-attack without a specified rule.
 - **Shield/support, armor-origin, magic, and utility actions:** Record XP routing explicitly. Holding a Sword does not make a heal or Fireball train Sword. Armor's role-neutral XP budget remains separate; an armor discovery identity does not create an extra armor XP bonus.
 - **Timing exceptions:** Skirmisher's Cut specifies reduced 0.8s GCD; Parry Mastery's child counter-attack explicitly bypasses GCD and the auto-attack timer. Tumble's movement exception, Bulwark Slam's interrupt exception, and Riposte's child timing require reconciliation with the newer rare-exception direction. Most remaining cast times and personal cooldowns are not authored. No replacement values are selected here.
@@ -96,7 +96,7 @@ Do not derive equipment requirements from the skill-scope column. Armor discover
 | Finding | Decision / authoring work | Existing owner |
 | --- | --- | --- |
 | A01 — Cap progression and stacking | Ordinary-cap overrides are +5 percentage points; separately declared absolute caps stay firm. Cap-only benefits belong later, while direct stat-plus-cap abilities may fit earlier. Review the two current Level 2 cap components; exact placement, possible direct chance bonuses, and multiple-cap stacking remain open. | E11 in [[Open Questions]], [[Abilities & Spells]] |
-| A02 — Universal Strong Strike | Set its affix identity, weapon-only XP exception, and activation/modified-attack event boundary. | E13 / E24 |
+| A02 — Universal Strong Strike | XP routing/budgets and the pending modifier lifecycle are resolved in E13. Exact universal affix identity remains open in E24; cancellation/replacement and resource-change edge cases still need authoring. | E13 / E24 |
 | A03 — Equipment and XP | Author compatible equipment and skill XP routing for each action; complete magic/support/utility rules. | [[Ability Tags & Authoring]], [[Skill XP]] |
 | A04 — Timing | Review the named GCD exceptions, triggered attacks, missing cast/cooldown data, and mission cooldown pacing. | E20 |
 | A05 — Projectiles and triggers | Set Piercing Volley's per-arrow policy, multi-hit XP boundaries, and Riposte's trigger count, child attack profile, and protection behavior. | [[Ability List]], [[Skill XP]] |

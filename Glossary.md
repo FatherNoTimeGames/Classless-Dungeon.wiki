@@ -106,6 +106,8 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## P
 
+- **[[Pending Attack Modifier|Combat Timing & Actions]]:** One readied modifier per character, consumed by a future eligible attack; no stacking or future-modifier FIFO. Reserve Stamina on readiness, retain it through Stun, spend on execution, and release on explicit cancellation. GCD starts on readiness; any personal cooldown starts on consumption.
+
 - **[[Perception|Skills & Proficiencies]]:** Character-owned detection of traps, false walls, and similar environmental features. Detailed abilities remain open; instant enemy-stat inspection is removed.
 
 - **[[Parry|Combat Resolution]]:** Secondary avoidance roll. Governed by equipped Weapon Skill Level. Fully mitigates damage.
@@ -123,6 +125,8 @@ A quick reference for design terminology. Linked system pages contain the full r
 - **[[Quality Tier|Loot Generation]]:** Item rarity classification (T0-T5). Determines point budget for affix blocks.
 
 ## R
+
+- **[[Resource Reservation|Resources]]:** Stamina held for a pending modifier remains part of current Stamina but is unavailable for other spending. Spend it once on attack execution or release it on cancellation; release is not a refund. Regeneration only restores actual missing Stamina.
 
 - **[[Relative Delta Rule|Tuning & Validation]]:** Tune gear bonuses relative to expected character stats so upgrades feel impactful. +1 to +5 is a provisional reference range, not a permanent stat or progression ceiling.
 

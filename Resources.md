@@ -11,8 +11,27 @@ The resource framework is extensible. Stamina and Mana are the initial types; ad
 ### Resource Checks
 
 - Abilities declare each required resource type and cost.
-- Insufficient resources block the action.
+- Insufficient spendable resources block the action; Stamina reserved by a pending modifier is unavailable to other abilities.
 - Communicate insufficiency through UI, audio, and the combat log.
+
+### Pending Modifier Reservations
+
+Ready an attack modifier by **reserving Stamina**, then spend the reserved amount when the eligible modified attack executes. Each character has only one pending modifier under [[Combat Timing & Actions]]. Readying it does not immediately reduce total Stamina, but does reduce the amount available for other spending.
+
+```text
+available_stamina = current_stamina - reserved_stamina
+```
+
+- **Ready:** Check available Stamina and reserve the required cost once. Strong Strike reserves 10 Stamina.
+- **Execute:** Deduct the reservation from current Stamina and clear the reservation as the modifier is consumed. Do not charge the ability a second time.
+- **Explicit cancellation before execution:** Release the reservation. No refund is added to current Stamina because nothing was spent.
+- **Stun:** Keep the modifier and reservation while attacking is prevented; release nothing solely because the character is Stunned.
+- **Regeneration:** Restore actual missing Stamina up to capacity. Reservation is not missing Stamina and does not create extra regeneration room or become spendable while held.
+- **UI/log:** Show current, reserved, and available Stamina clearly. Identify reservation, consumption, and release separately from spending/refunds.
+
+**Example:** At 100 Stamina, readying Strong Strike leaves 100 current, 10 reserved, and 90 available. Executing the modified attack leaves 90 current, 0 reserved, and 90 available. Cancelling before execution instead leaves 100 current, 0 reserved, and 100 available, assuming no other spending/regeneration occurred.
+
+Cost/cap changes or external drains while a reservation exists require further rules; do not silently allow overspending or negative availability. This section does not change ordinary ability costs or define new Mana reservation behavior.
 
 ## Stamina Authoring Rules
 

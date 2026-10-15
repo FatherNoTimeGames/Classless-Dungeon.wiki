@@ -2,7 +2,7 @@
 
 # Skill XP
 
-> **Review note:** Strong Strike still has an older weapon-only XP exception. Armor XP uses the role-neutral, weighted-coverage rule below; numerical awards and remaining action boundaries are open. Magic/utility routing also remains open. See [[Open Questions]].
+> **Review note:** Strong Strike uses the normal hand shares and awards its common GCD ability XP on modifier consumption, alongside normal auto-attack XP. Armor XP uses the role-neutral, weighted-coverage rule below; numerical awards and remaining action boundaries are open. Magic/utility routing also remains open. See [[Open Questions]].
 
 This page owns action eligibility, XP routing, auto-attack normalization, ability awards, Hand Share XP, and armor XP allocation. The entire Hand Share XP model remains a provisional baseline, open to discussion and tuning.
 
@@ -36,7 +36,7 @@ The skill that reveals an ability and the equipment on which the ability works a
 
 Unlock skill, equipment requirements, and XP category/routing are separate authored concerns. An item boosting Axe abilities still boosts an Axe ability performed with a Sword; its authored Axe affix identity remains, while the action trains the equipped weapons. Do not interpret a single Axe tag as all these roles. Spell and utility XP rules need their own routing; holding a Sword does not turn every spell into a weapon-training action. See [[Abilities & Spells]].
 
-The existing Strong Strike entry explicitly grants XP only to the equipped weapon's weapon skill. Decide whether it retains that exception or joins the unified hand-share allocation when finalizing the ability-tagging rules. See [[Abilities & Spells]] and [[Ability List]].
+Strong Strike now uses normal equipped-hand routing; its former weapon-only exception is retired. Its ability award and the consuming auto-attack award are separate budgets, described below. See [[Abilities & Spells]] and [[Ability List]].
 
 ### Hand Share XP
 
@@ -98,6 +98,21 @@ The bonus is 1 for an ordinary GCD-only ability. Abilities with their own cooldo
 **Rotation consideration:** A character can rotate several personally cooled abilities while respecting the common GCD. A bounded bonus limits the extra training reward from that rotation; it does not mathematically equalize every rotation's total XP rate. Whether that additional reward is desirable is a balance question, not evidence that each skill needs a different XP curve.
 
 Bonus shape/cap, base-versus-effective personal cooldown selection, cast/channel duration, charges/resets, one-award-per-activation boundaries, and interaction with auto-attack XP remain open. Waiting longer than an ability's configured recovery does not increase its award. The confirmed action eligibility rules above apply regardless of the final formula.
+
+### Consumed Attack Modifier XP — Strong Strike Resolution
+
+Readying a pending modifier does not yet grant XP. Once an eligible modified attack executes, credit **two distinct, conserved budgets once each**:
+
+- The attack's normal award, such as effective-interval-normalized auto-attack XP.
+- The consumed modifier's activated-ability award. Strong Strike has only the GCD, so this is the common `gcd_only_xp` award with no personal-cooldown bonus. A future modifier with an authored personal cooldown uses the bounded-cooldown rule when its award is defined.
+
+Both qualifying weapon budgets use the normal hand shares for the executed action's equipment. There is no special Strong Strike XP multiplier and no weapon-only routing exception. Awarding a separate activated action is not duplicating the auto-attack award; never award either budget twice or pay an extra activation award when readiness occurred.
+
+**Illustration only:** If an auto-attack awards 6 XP and the common GCD award is 9 XP, a Strong Strike consumed by a 2H Sword auto-attack awards 15 in total: Sword 10 and 2-Handed 5. The attack contributes Sword 4 / 2-Handed 2; the modifier contributes Sword 6 / 2-Handed 3. These are examples, not selected tuning values.
+
+Unused, overwritten/repeated without consumption, or explicitly cancelled modifiers earn no modifier XP. Stun pauses the pending state and does not itself consume it or grant XP. Execution is the swing/projectile release boundary, not later damage arrival; an executed attack remains eligible under the existing miss/mitigation rules. If execution is blocked by target/range/resource legality, neither an unexecuted attack nor its unconsumed modifier earns XP. [[Combat Timing & Actions]] owns the one-pending, reservation, and delayed personal-cooldown lifecycle.
+
+This resolves Strong Strike's budgets; multi-hit/periodic/triggered actions and the exact normalized armor award for a combined attack/modifier consumption still need explicit boundaries. Do not infer duplicate full armor awards from the two weapon budgets.
 
 ## Armor Skill XP
 
