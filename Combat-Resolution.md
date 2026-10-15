@@ -2,7 +2,7 @@
 
 # Combat Resolution
 
-> **Review note:** Guaranteed-hit/Unavoidable meanings and ordinary-cap overrides are defined below. Immunity wording, early cap-ability placement, and stacking beyond the named exceptions still require review. See [[Open Questions]].
+> **Review note:** Guaranteed-hit/Unavoidable meanings, ordinary-cap overrides, and the leashing immunity exception are defined below. Early cap-ability placement and stacking beyond the named exceptions still require review. See [[Open Questions]].
 
 This page owns damage classification, hit resolution, avoidance, damage calculation, and periodic-effect resolution. Numeric tuning remains provisional.
 
@@ -45,7 +45,7 @@ Damage and mitigation are split into **Physical** and **Elemental** categories.
 
 - **Physical Types:** Slash, Pierce, Blunt.
 - **Elemental Types:** Fire, Frost, Lightning, Holy, Nature, Dark.
-- **No Damage Immunities:** Enemies may have high Resistances or Vulnerabilities to specific damage types, but they are **never 100% immune** to damage. (Only Crowd Control and Status Effects may possess 100% Immunity or Thresholds).
+- **No Damage-Type Immunities During Combat:** Enemies of every rank may have high Resistances or Vulnerabilities, but do not have 100% immunity to a damage type while fighting. CC/status immunity and thresholds remain allowed. **Explicit reset exception:** When an enemy is pulled beyond its allowed pursuit area, leashing makes it temporarily Untargetable and immune to damage while it clears threat, heals, and returns to spawn. This is disengagement/reset protection, not combat damage-type immunity; see [[Threat & Targeting]].
 - **Hybrid Weapons & Split Calculation:** Many weapons deal hybrid damage (e.g., a Sword might deal 70% Slash / 30% Pierce). To prevent hybrid weapons from trivializing the damage type system, the combat engine uses **Split Calculation**. The base damage is divided into separate "pockets" based on the weapon's percentages, and enemy resistances/vulnerabilities are applied to each pocket individually. This makes hybrid weapons reliable "generalist" tools, while 100% pure-damage weapons (like a 100% Blunt Hammer) serve as specialized "boss-killers" against vulnerable enemies.
 - **Mitigation:** Physical damage is mitigated by **Armor** (gained from gear and Heavy Armor proficiency). Elemental damage is mitigated by **Magic Resistance** (governed by the WIS stat).
 
@@ -140,6 +140,6 @@ Periodic effects are status effects that repeat over time, such as Burn, Bleed, 
 ## Vulnerabilities & Resistances
 
 - Enemies use the same Physical/Elemental split as players ([[Core Stats & Progression]]): Slash/Pierce/Blunt vs. Armor; Fire/Frost/Lightning/Holy/Nature/Dark vs. Magic Resistance.
-- **No damage immunities.** Enemies may resist heavily or be vulnerable, but never take 0% of a damage type. Only CC and statuses may be fully immune.
+- **No combat damage-type immunities, regardless of rank.** Enemies may resist heavily or be vulnerable; CC and statuses may be fully immune. Temporary leashing/reset protection is a separate explicit exception, not an elemental resistance or a combat-phase mechanic. See [[Threat & Targeting]] for its trigger and return-to-spawn behavior.
 - **The boss-killer fantasy:** Archetype mitigation biases make pure-damage weapons meaningful. A Brute with high Armor and low MR is punished by magic; a Caster with high MR and high Dodge is punished by accurate physical bursts.
 - Vulnerabilities and specific resistances are authored overrides on generated values, disclosed through [[Cartography]]/[[Hub Intel]] progression and the [[Encyclopedia]]. Live combat resolution feedback remains readable under [[Combat Feedback]].

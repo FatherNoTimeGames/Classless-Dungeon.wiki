@@ -45,11 +45,19 @@ The **1–2 second healer threat grace period** delays enemy target switches cau
 
 ### Leashing
 
-If an enemy is pulled beyond its authored leash radius:
+**Trigger:** When a party character draws an enemy outside its authored leash radius (the area in which it is allowed to pursue targets), that enemy disengages and resets. This is a pursuit-boundary check, not simply a fixed distance between the character and the enemy. No numerical leash distance is selected here; the boundary/radius is authored per enemy or encounter.
 
-- It becomes Untargetable and immune to damage.
-- Its Threat table clears.
-- Its Health regenerates to full rapidly.
-- It returns to its spawn point and resumes idle behavior.
+During the reset:
+
+1. The enemy stops fighting and becomes **Untargetable and temporarily immune to damage**.
+2. Its Threat table clears.
+3. Its Health regenerates to full rapidly while it returns to its spawn point.
+4. Once the reset is complete, the temporary protection ends and the enemy resumes idle behavior.
+
+**Example:** A party character lures an enemy beyond its allowed pursuit area. The enemy stops chasing, becomes protected from damage, clears its threat, heals, and returns to spawn. This is leashing/reset protection, not resistance or immunity to a particular damage type. Moving away while remaining inside the allowed pursuit area does not by itself satisfy this boundary trigger.
+
+**Damage-immunity exception:** Enemies of every rank follow the no-damage-type-immunity rule while fighting. Temporary immunity during leashing protects a disengaged enemy while it resets; it is not a combat resistance, a boss-phase mechanic, or a permanently immune enemy type. The protection covers incoming damage while the reset is active, including already-running damage ticks. This does not define status removal or other reset cleanup; those details remain to be authored.
+
+Show the enemy as **Resetting**, rather than presenting this protection as "Immune: Fire" or another damage-type immunity. Attack guarantees do not override the reset's target legality or damage protection. See [[Combat Feedback]] and [[Combat Resolution]].
 
 Leashing prevents exploit-pulling and keeps zone pacing intact.

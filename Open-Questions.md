@@ -94,11 +94,13 @@ The two-mission history, mission-before-last anchor, roster-swap resets, and pro
 
 **Source pages:** `RTwP-Combat-Core.md`, `Ability-List.md`, `Affixes-&-Modularity.md`.
 
-### E12 — Damage immunity and leashing
+### E12 — Damage immunity and leashing — Resolved
 
-The ordinary damage-type rule forbids 100% immunity; leashing explicitly grants temporary damage immunity. Preserve both and describe the leash reset as an explicit noncombat exception if agreed.
+**Resolution:** Enemies of every rank follow the no-damage-type-immunity rule while fighting. When an enemy is drawn beyond its authored leash radius/allowed pursuit area, it disengages, becomes temporarily Untargetable and damage-immune, clears threat, rapidly heals to full, and returns to spawn. Protection ends once the reset completes and it resumes idle behavior. This is an explicit reset-state exception, not combat resistance, a boss-phase immunity, or a special enemy rank. The trigger is crossing the authored pursuit boundary, not simply a character moving a fixed distance away from the enemy.
 
-**Source pages:** `RTwP-Combat-Core.md`, `Core-Stats-&-Progression.md`, `Enemy-Design-&-Threat.md`.
+[[Threat & Targeting]] owns the full trigger/sequence. [[Combat Feedback]] displays "Resetting" rather than implying an immunity such as "Immune: Fire." Numerical leash distances, boundary authoring, status cleanup, and other reset details remain implementation/content work; this resolution does not invent them.
+
+**Source pages:** `Threat-&-Targeting.md`, `Combat-Resolution.md`, `Combat-Feedback.md`.
 
 ### E13 — Strong Strike XP exception
 
