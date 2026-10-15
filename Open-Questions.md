@@ -98,7 +98,9 @@ The two-mission history, mission-before-last anchor, roster-swap resets, and pro
 
 **Resolution:** Enemies of every rank follow the no-damage-type-immunity rule while fighting. When an enemy is drawn beyond its authored leash radius/allowed pursuit area, it disengages, becomes temporarily Untargetable and damage-immune, clears threat, rapidly heals to full, and returns to spawn. Protection ends once the reset completes and it resumes idle behavior. This is an explicit reset-state exception, not combat resistance, a boss-phase immunity, or a special enemy rank. The trigger is crossing the authored pursuit boundary, not simply a character moving a fixed distance away from the enemy.
 
-[[Threat & Targeting]] owns the full trigger/sequence. [[Combat Feedback]] displays "Resetting" rather than implying an immunity such as "Immune: Fire." Numerical leash distances, boundary authoring, status cleanup, and other reset details remain implementation/content work; this resolution does not invent them.
+**Leash consistency:** Non-boss enemies, including elites, share the same leash-distance rule and setting regardless of enemy type. The shared numerical distance and its measurement/reference-boundary details remain open. Boss boundaries are intended to follow their arenas; exact arena-exit/reset conditions remain to be specified.
+
+[[Threat & Targeting]] owns the full trigger/sequence. [[Combat Feedback]] displays "Resetting" rather than implying an immunity such as "Immune: Fire." Boundary authoring, status cleanup, and other reset details remain implementation/content work; this resolution does not invent them.
 
 **Source pages:** `Threat-&-Targeting.md`, `Combat-Resolution.md`, `Combat-Feedback.md`.
 

@@ -96,7 +96,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Lagging Snapshot|Retired Party Snapshot Scaling]]:** Retired mission-before-last difficulty anchor, superseded by average active-party character level at launch and Easy/Normal/Hard profiles.
 
-- **[[Leashing|Threat & Targeting]]:** An enemy drawn beyond its allowed pursuit area disengages, becomes temporarily Untargetable/damage-immune, clears threat, heals, and returns to spawn. Protection ends on reset completion. This is reset protection, not combat damage-type immunity or merely a character-to-enemy distance check.
+- **[[Leashing|Threat & Targeting]]:** An enemy drawn beyond its allowed pursuit area disengages, becomes temporarily Untargetable/damage-immune, clears threat, heals, and returns to spawn. Non-boss enemies share one leash-distance rule/setting regardless of type; bosses are intended to use arena boundaries. Protection ends on reset completion. This is reset protection, not combat damage-type immunity or merely a character-to-enemy distance check.
 
 ## M
 

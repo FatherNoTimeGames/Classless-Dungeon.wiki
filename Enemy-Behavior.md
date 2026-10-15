@@ -16,6 +16,8 @@ This page owns archetype behavior, elite/boss crowd control, phases, telegraphs,
 
 ## Bosses & Elites
 
+Non-boss enemies, including elites, share the same leash-distance rule and setting regardless of type. Boss leash boundaries are intended to follow their arenas; exact arena reset triggers remain open. Reset protection and the return sequence are owned by [[Threat & Targeting]].
+
 ### CC Threshold & Stagger
 
 Trash mobs are CC-susceptible unless authored otherwise. Elites and Bosses use a threshold system so CC is rewarding but never a stun-lock.

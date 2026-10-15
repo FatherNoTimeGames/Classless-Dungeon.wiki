@@ -45,7 +45,11 @@ The **1–2 second healer threat grace period** delays enemy target switches cau
 
 ### Leashing
 
-**Trigger:** When a party character draws an enemy outside its authored leash radius (the area in which it is allowed to pursue targets), that enemy disengages and resets. This is a pursuit-boundary check, not simply a fixed distance between the character and the enemy. No numerical leash distance is selected here; the boundary/radius is authored per enemy or encounter.
+**Trigger:** When a party character draws an enemy outside its allowed pursuit area, that enemy disengages and resets. This is a pursuit-boundary check, not simply a fixed distance between the character and the enemy.
+
+**Shared non-boss rule:** Non-boss enemies use the same leash-distance rule and shared distance setting regardless of enemy type, including elites. Do not author different chase radii by archetype or enemy type. The numerical shared distance and exact distance/reference-boundary implementation remain open.
+
+**Boss direction:** Boss leashing is intended to use the boss arena's boundary instead of a different distance chosen by enemy type. Exact arena-exit/reset conditions remain to be specified; this direction does not select when one party member versus the whole party leaving should reset a boss.
 
 During the reset:
 
