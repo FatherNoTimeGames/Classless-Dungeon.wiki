@@ -48,6 +48,23 @@ Stat growth is directly influenced by a character's active skill investments. Eq
 
 **Formula comparison:** The earlier rule was `stat_growth = (stat_base × 1.0 ÷ (stat_current + 5)) + accumulated_skill_bonus`. It remains available for prototype comparison rather than being discarded. Under that rule, only base-driven growth diminishes; the skill term remains a fixed addition per character level-up. Under the working baseline, both contributions diminish as the inherent stat increases. Do not carry the old numerical skill coefficients into the new formula without retuning. With zero skill contribution, both formulas give the same result.
 
+### Permanent Training Contribution — Agreed Rule
+
+An eligible combat-earned skill level grants permanent growth potential **proportional to its incremental XP cost**, distributed through the skill's canonical Growth Split:
+
+```text
+training_contribution = growth_scale × completed_level_xp_cost / reference_xp_cost
+contribution_to_stat = training_contribution × skill_growth_split_for_stat
+accumulated_skill_bonus_for_stat += contribution_to_stat
+```
+
+- `completed_level_xp_cost` is the XP requirement of the transition just completed, not cumulative lifetime XP or general character level. Use qualifying skill progression after the action's XP has been allocated; count each eligible completed transition once.
+- `reference_xp_cost` is a shared normalization value, initially the common Skill Level 1 → 2 XP cost. `growth_scale` is the shared training contribution for that reference investment. Its numerical value requires tuning; it is separate from the spendable Skill Point conversion rate.
+- Use the skill's canonical stat fractions, such as Sword 0.70 STR / 0.30 DEX. Retain fractional training contributions directly; do not derive them from rounded Skill Points or require an ability purchase.
+- Contributions persist after changing equipment or skills and enter future general-level growth calculations. They do not immediately add the same amount to current attributes or retroactively recalculate earlier general level-ups.
+- **No 2-Handed growth multiplier.** The former 1.5x bonus is removed. All eligible character skills use the shared growth scale; hand shares already determine how weapon/support XP is distributed. Do not multiply earned training contributions by equipment shares or armor mastery coverage a second time.
+- Equal XP represented by eligible completed levels produces equal total training contribution, with different skill spreads determining its distribution. Unfinished-level timing and the timing of general level-ups can still affect when growth is realized; test these alongside specialists and hybrids. Hub-bought levels remain excluded; idle-training growth treatment remains a separate open decision.
+
 ### Skill Permanence & The Veteran Advantage
 Skill levels earned in combat are permanent. The `accumulated_skill_bonus` granted by an earned skill is permanently added to the character's growth pool, **even if they unequip the weapon or switch to a different skill** (including Unarmed/Fists).
 - **Weighted Split:** Sword's training contribution is split 70 STR / 30 DEX; other skills use their canonical splits. Its numerical strength remains open. **Earlier-formula reference only:** Sword Level 10 formerly granted a permanent +0.035 STR and +0.015 DEX per character level-up under the additive-outside formula. Those are not calibrated numerator contributions for the working baseline.

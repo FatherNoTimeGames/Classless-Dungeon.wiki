@@ -131,7 +131,7 @@ Exact useful-effect tests for support/utility actions and the combined rate from
 ## Progression and Feedback
 
 - **Capped skills:** The existing rule that capped skills drop out and redistribute their share is retained in principle. Its exact interaction with weighted shares and all-capped configurations needs definition under the per-action model.
-- **Permanent growth:** Hand-share XP is separate from permanent `accumulated_skill_bonus`. The existing 1.5x 2-Handed growth bonus is not automatically removed or doubled. Review the combined balance explicitly. See [[Skill List]] and [[Derived Stats]].
+- **Permanent growth:** Qualifying earned skill levels grant XP-cost-weighted training contributions through their canonical Growth Splits; see [[Core Stats & Progression]]. The former 1.5x 2-Handed growth bonus is removed. It was not included in the share calculations above: a 30-XP 2H Sword action remains Sword 20 / 2-Handed 10. Do not apply shares again to permanent growth after allocating skill XP.
 - **No manual XP exclusion toggle:** Manual XP-exclusion controls are not supported. Eligibility and equipment determine the recipients; capped-skill exceptions are explicit.
 - **Transparency:** Each awarded action should be inspectable by total XP and recipient allocation. An encounter summary can aggregate those awards; it does not create a second XP budget.
 - **Retired encounter gate:** The old encounter-wide 15% output / three-use contribution threshold and end-of-encounter forfeiture rules are superseded by the per-action model. Any future anti-farming or meaningful-action restrictions need explicit authoring rather than silently restoring that encounter gate.

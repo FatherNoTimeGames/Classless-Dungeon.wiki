@@ -36,7 +36,7 @@ Ranged weapon skills govern projectiles and caster wands.
 
 ## Support Skills
 
-Support skills govern *how* a weapon is wielded. They level up concurrently with the equipped Weapon Skill. Because 1-Handed users can equip a secondary support skill (like Shield or Fencer), the 2-Handed skill grants **1.5x the normal `accumulated_skill_bonus`** per level to balance the stat growth economy.
+Support skills govern *how* a weapon is wielded. Their XP is allocated alongside the equipped Weapon Skill through Hand Share XP. Permanent training contributions follow the shared XP-cost-weighted rule in [[Core Stats & Progression]]; 2-Handed has no separate stat-growth multiplier.
 
 | Skill | Growth split | Description and requirements | Notes |
 | --- | --- | --- | --- |
@@ -44,11 +44,11 @@ Support skills govern *how* a weapon is wielded. They level up concurrently with
 | Shield | 70 VIT / 30 STR | Levels when wielding a Shield in the off-hand. Increases Block Mitigation by +1% per Shield skill level, max +20% at skill level 20, and unlocks Shield-specific abilities. |  |
 | Fencer | 70 AGI / 30 DEX | Levels when wielding a 1H weapon (or Unarmed) with an **empty** off-hand. Grants baseline Dodge and Crit bonuses, and unlocks mobility/parry abilities. |  |
 | Dual Wield | 70 DEX / 30 AGI | Levels when wielding two 1H weapons. Grants guaranteed off-hand strikes but applies a scaling damage penalty per hit. |  |
-| 2-Handed | 70 STR / 30 VIT | Levels when wielding a 2H weapon. Grants a 10–15% damage bonus on top of normalized base damage, increases AoE weapon ability radius, and generates extra Threat. Grants 1.5x normal skill growth. |  |
+| 2-Handed | 70 STR / 30 VIT | Levels when wielding a 2H weapon. Grants a 10–15% damage bonus on top of normalized base damage, increases AoE weapon ability radius, and generates extra Threat. | Uses the shared permanent-growth rule; no extra growth multiplier. |
 
 ### Hand Share XP Reference
 
-See [[Skill XP]] for the provisional hand-share allocations, effective-interval auto-attack awards, action eligibility, and equipped-weapon routing. The entire hand-share model remains open to discussion and tuning. The existing 1.5x permanent 2-Handed growth bonus is separate and is not automatically changed by XP allocation.
+See [[Skill XP]] for the provisional hand-share allocations, effective-interval auto-attack awards, action eligibility, and equipped-weapon routing. The entire hand-share model remains open to discussion and tuning. The former 2-Handed growth compensation is removed; the listed share calculations never included it.
 
 For XP, the current provisional baseline assigns fist-weapon/empty-hand Fencer shares and two empty hands Dual Wield shares. The generic support descriptions above do not override those allocations or settle which support effects activate in bare-hand configurations; E23 in [[Open Questions]] retains that reconciliation.
 

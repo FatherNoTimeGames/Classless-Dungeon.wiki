@@ -74,7 +74,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Gear Damping Weight|Retired Party Snapshot Scaling]]:** Retired 0.5 weight from the historical effective-stat scaling proposal. The current party-level reference does not count equipment or passive effects directly.
 
-- **[[Growth Split|Skill List]]:** 70/30 primary/secondary stat split defining how skill feeds accumulated_skill_bonus.
+- **[[Growth Split|Skill List]]:** Canonical 70/30 primary/secondary stat split distributing each earned skill level's XP-cost-weighted permanent training contribution. A shared strength coefficient applies; 2-Handed has no extra growth multiplier.
 
 ## H
 
