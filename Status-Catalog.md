@@ -35,12 +35,12 @@ These are the buff statuses used for the V1 prototype. Values are provisional tu
 | --- | --- |
 | `id` | `buff_aura_of_warding` |
 | `display_name` | Aura of Warding |
-| `description` | Reduces magic damage taken. |
+| `description` | Increases Magic Resistance by 5 percentage points. |
 | `category` | Buff |
 | `tags` | `defense`, `magic`, `aura` |
 | `duration_type` | Until Removed |
 | `stack_mode` | Refresh |
-| `modifiers` | `magic_damage_taken`: -5% |
+| `modifiers` | `magic_resistance`: `add`, +5 percentage points |
 | `dispellable` | true |
 | `visibility` | Visible |
 | `source_ability` | Light Magic / Aura of Warding |
@@ -49,7 +49,7 @@ These are the buff statuses used for the V1 prototype. Values are provisional tu
 
 - Design target is self and nearby allies.
 - V1 may implement self-only if party aura support is not ready.
-- This adds resistance to all elemental damage types. For each element, it counts toward that element's 75% total resistance cap.
+- Adds to the same blanket Magic Resistance pool as WIS, protecting against generic and elemental magic. The WIS contribution alone caps at 40%; Warding can raise the pool beyond that. Generic magic resistance and each element's combined blanket + specific resistance cap at 75%. See [[Derived Stats]].
 
 ### `buff_stealthed`
 

@@ -72,7 +72,7 @@ Retain the shared ordinary caps, explicit authored overrides, and firm absolute 
 - Parry: normal cap 25%; an applicable authored +5-percentage-point cap increase raises it to 30%. These modifiers do not themselves raise the underlying chance.
 - Block Chance: 30% max; Block Mitigation: 75% hard cap.
 - Armor: 75% max.
-- Magic Resistance: 40% blanket max; 75% per-element total max.
+- Magic Resistance: WIS contributes up to 40 percentage points; blanket bonuses add to the same pool. Generic magic resistance and each element's combined blanket + specific resistance cap at 75%, using the same rules as players in [[Derived Stats]].
 - Ordinary rolled hit chance: clamped 5–95% on both sides. `guaranteed_hit` bypasses hit/Dodge, Parry, and Block; `unavoidable` bypasses only hit/Dodge. Follow [[Combat Resolution]] rather than treating the ordinary clamp as universal.
 
 ## Authoring and Validation

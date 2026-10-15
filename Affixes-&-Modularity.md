@@ -22,7 +22,7 @@ The following constraints apply to affix authoring.
   - Magical damage includes Fire, Frost, Lightning, Holy, Nature, Dark, and generic magic, and is normally mitigated by Magic Resistance.
   - Magic damage does not interact with Armor unless an effect explicitly changes the damage classification or authors a rare exception.
   - A damage source may have both physical and magical pockets through Split Calculation or authored hybrid damage.
-  - Generic magic damage with no specific element is mitigated by blanket Magic Resistance only.
+  - Generic magic damage with no specific element is mitigated by blanket Magic Resistance only, capped at 75%. WIS contributes up to 40 percentage points; bonuses such as Warding add to the same blanket pool.
   - Elemental magic damage is mitigated by blanket Magic Resistance plus any specific resistance to that element, subject to the 75% total-element cap.
 - **Luck is not currently a damage classification.** LCK affects Critical Strike Chance. A weapon or ability that scales with LCK still deals its authored physical or magical damage unless a future design explicitly changes that.
 - **Block effects are structured data, not opaque Callables.** This follows the same rule as [[Status Effects Schema]]: use enumerated types, registered behaviors, explicit conditions, and structured payloads.
@@ -189,7 +189,7 @@ This layer is locked in structure but deferred in practice. It is reserved for l
 - **Attack speed:** Signature-only.
 - **Cooldown modifiers:** specific ability cooldowns only. No GCD modifiers.
 - **V1 seed:** three generator blocks only. Signature layer deferred.
-- **Damage classification:** physical and magical are broad engine categories. Magic damage does not interact with Armor. Generic magic uses blanket Magic Resistance. Elemental magic can also be reduced by specific elemental resistance, subject to the 75% total-element cap.
+- **Damage classification:** physical and magical are broad engine categories. Magic damage does not interact with Armor. Generic magic uses blanket Magic Resistance, capped at 75%; WIS contributes up to 40 percentage points, with blanket bonuses added to the same pool. Elemental magic adds its specific elemental resistance to that pool before applying the 75% total-element cap.
 - **Tooltip bubbles:** engine tags map to highlighted natural-language terms in tooltips. The word “tag” is not shown in normal tooltips.
 - **Normal family sets:** required family membership on every armor shell, including T0; armor-only bonuses at 2/3/4 pieces; no further bonus for a fifth piece; total bonus worth less than one Major block swap. Weapons and jewelry do not participate in this system. Special armor sets, weapon pairs, and jewelry sets may be considered later within the deferred manual Signature layer.
 

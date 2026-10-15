@@ -100,7 +100,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## M
 
-- **[[Magic Resistance|Derived Stats]]:** Blanket mitigation from WIS, capped at 40%, plus specific elemental resistance from gear, passives, or statuses; total resistance to each element is capped at 75%.
+- **[[Magic Resistance|Derived Stats]]:** Blanket mitigation from WIS (its contribution caps at 40%) plus additive blanket bonuses such as Warding. Generic magic resistance caps at 75%. Each element adds its specific resistance to the blanket pool before applying the same 75% total cap.
 
 - **[[Mana|Resources]]:** Resource consumed by spells, magical buffs/debuffs, healing magic. Maximum scales with INT, regeneration scales with WIS.
 

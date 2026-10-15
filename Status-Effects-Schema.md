@@ -38,8 +38,9 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
 - `max_instances` (Int): Maximum number of simultaneous independent instances. *(Shows if `stack_mode == Independent`)*
 
 - `modifiers` (Array[StatModifier Resource]): Array of stat or system modifiers applied while the status is active. Each modifier defines a target stat or system value, an operation (`add`, `multiply`, `set`), and a value.
-  - Stat examples: `armor_rating`, `maximum_health`, `movement_speed`, `dodge_chance`, `critical_strike_chance`.
+  - Stat examples: `armor_rating`, `maximum_health`, `movement_speed`, `dodge_chance`, `critical_strike_chance`, `magic_resistance`.
   - System examples: `damage_taken_from_source`, `magic_damage_taken`, `physical_damage_taken`.
+  - Warding uses `magic_resistance`, operation `add`, value +5 percentage points. It adds to the WIS-based blanket pool; it does not use a `magic_damage_taken` multiplier. The WIS contribution caps at 40%, while generic magic resistance and each element's combined resistance cap at 75% (see [[Derived Stats]]).
   - Source-specific modifiers may reference the runtime `source_unit` to create effects like "takes +10% damage from the caster."
 
 - `targeting_state` (Enum: Normal, Stealthed, Untargetable, Forced Target): Defines how the combat simulator and player UI handle targeting this unit.

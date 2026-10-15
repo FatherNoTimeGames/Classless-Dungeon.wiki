@@ -20,7 +20,7 @@ Automatic armor proficiency benefits use the same coverage weights as XP: Chest/
 | Maximum Health | Baseline 50 + VIT × 10 + Level × 5, plus applicable explicit bonuses. Medium Armor mastery adds a coverage-weighted Health bonus; its reference coefficient remains unauthored in [[Armor Data Model]]. |
 | Maximum Mana | 50 + INT × 10. |
 | Mana Regeneration | 1 + WIS × 0.4 per second. |
-| Magic Resistance | WIS × 1.5. Cap: 40% total for the WIS blanket component. Specific elemental resistances from gear, passives, or statuses are added per element, and each element's total resistance is capped at 75%. |
+| Magic Resistance | WIS × 1.5 percentage points, with the WIS contribution capped at 40%. Add blanket Magic Resistance bonuses, such as Warding's +5 percentage points, to the same pool. Generic magic uses this pool, capped at 75%. For elemental magic, add the matching specific elemental resistance before applying the 75% total cap. |
 | Accuracy | Equal to the relevant Skill Level, plus flat modifiers from gear/statuses. Trades 1:1 against Dodge. Ordinary rolled hit chance is clamped 5–95%; explicit hit-roll bypasses follow [[Combat Resolution]]. |
 | Anti-Crit | 0.25% per armor skill level (all armor types), plus explicit gear and passives. |
 | Block Chance | Base Block Chance from the equipped Shield, plus modifiers from abilities, gear, or passives. Cap: 30% total. |

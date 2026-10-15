@@ -101,9 +101,9 @@ When an incoming attack successfully bypasses a target's Dodge (Avoidance), it i
   - *Full five-slot formula:* `(Total Armor Rating / 2) + (Heavy Armor Skill Level × 0.5 × Heavy coverage shares / 7)`. Cap: 75%. Mastery and XP use matching weights: Chest/Legs 2 each, Head/Hands/Boots 1 each. Apply the same coverage principle to Light Armor Dodge and each type's armor Anti-Crit term. Numerical coefficients remain provisional; partial-suit handling is deferred. See [[Armor Data Model]].
   - *Effect:* Reduces incoming Physical damage (Slash, Pierce, Blunt) by the calculated percentage.
 - **Magic Resistance (Magical Mitigation):** Applied against magical damage, including elemental types (Fire, Frost, Lightning, Holy, Nature, Dark) and generic magic effects with no specific element.
-  - *Blanket Mitigation:* Governed by **WIS** (`WIS × 1.5`, Cap 40%). Applies to all elemental damage types.
+  - *Blanket Mitigation:* **WIS** contributes `WIS × 1.5` percentage points, capped at 40% from WIS. Blanket bonuses such as Warding's +5 percentage points add to this same Magic Resistance pool. It protects against all elemental types and generic magic.
   - *Specific Mitigation:* Specific elemental resistances (e.g., +20% Fire Resist) are not derived from stats. They are granted exclusively by specific gear affixes, passives, or status effects.
-  - *Total Element Cap:* The sum of Blanket and Specific resistance for any single element is capped at **75%**.
+  - *Total Resistance Caps:* Generic magic uses blanket Magic Resistance, capped at **75%**. Each element uses the sum of blanket Magic Resistance and its specific elemental resistance, capped at **75%**. Add the applicable contributions before applying the final cap and reducing damage once; Warding is an additive resistance bonus, not a separate damage multiplier.
 - **Critical Strikes:** Critical strike chance is governed by the attacker's **LCK** and applies universally. A defender's **Anti-Crit** (granted by armor proficiency) reduces incoming critical strike chance before the damage calculation occurs.
 
 ## Damage Calculation Order

@@ -156,9 +156,9 @@ The catalog now points to [[Weapon Data Model]]'s melee-delivered 100% Magic Sta
 
 **Source pages:** `Skill-List.md`, `Weapon-Data-Model.md`, `Skills-&-Proficiencies.md`, `Abilities-&-Spells.md`.
 
-### E18 — Warding mitigation operation
+### E18 — Warding mitigation operation — Resolved
 
-Warding is represented as magic_damage_taken -5% but explained as additive resistance counting toward each element's 75% cap. Specify the operation and generic-magic behavior so it cannot become an accidental extra multiplicative layer.
+Warding increases Magic Resistance by 5 percentage points, adding to the same blanket pool as WIS. The former `magic_damage_taken -5%` representation is superseded by an additive `magic_resistance` modifier. WIS contributes up to 40 percentage points; additional blanket bonuses can raise the pool beyond that. Generic magic uses blanket resistance capped at 75%. Each element adds its specific resistance to the blanket pool before applying its 75% total cap. [[Derived Stats]] and [[Combat Resolution]] own the calculation; [[Status Catalog]] owns Warding's definition.
 
 **Source pages:** `Buffs-List.md`, `Ability-List.md`, `Status-Effects-Schema.md`.
 

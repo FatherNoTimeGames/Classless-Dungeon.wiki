@@ -54,7 +54,7 @@ Skill scope is the ability's authored identity for skill-scoped effects, not an 
 | Ignite | Passive | `fire_magic` | Conditional `buff` to critical damage against targets with Burn. Documented resulting critical multiplier is 2.5x, versus baseline 2.0x. No restriction to Fire damage is authored; discovery identity is not an effect filter. |
 | Mending Light | Active cantrip | `light_magic` | Single-target `heal`; 1.5x healing `threat` split across engaged enemies. A heal is not `magical` damage. |
 | Radiant Rebuke | Active cantrip | `light_magic` | Projectile `damage`, `magical`, `holy`. The old phrase "Light damage" means the existing Holy type here, not an additional damage type. |
-| Aura of Warding | Passive aura | `light_magic` | `buff`; applies `buff_aura_of_warding` to self/nearby allies. Its -5% modifier versus additive elemental-resistance explanation remains E18; generic-magic handling is unresolved. No damage classification on the aura itself. |
+| Aura of Warding | Passive aura | `light_magic` | `buff`; applies `buff_aura_of_warding` to self/nearby allies. Adds 5 percentage points to the same blanket Magic Resistance pool as WIS, protecting against generic and elemental magic. Generic and per-element total resistance cap at 75%; WIS alone contributes up to 40%. E18 is resolved. No damage classification on the aura itself. |
 
 ### Perception Entries Requiring Design Review
 
@@ -102,7 +102,7 @@ Do not derive equipment requirements from the skill-scope column. Armor discover
 | A05 — Projectiles and triggers | Set Piercing Volley's per-arrow policy, multi-hit XP boundaries, and Riposte's trigger count, child attack profile, and protection behavior. | [[Ability List]], [[Skill XP]] |
 | A06 — Missing effect data | Author damage amounts/profiles, ranges, durations, and target limits where absent. Magma Fissure's name/discovery skill does not establish Fire damage or periodic behavior. | [[Ability List]] |
 | A07 — Modifier operations | Specify Hawk Eye's +10% Accuracy/Crit operations and effect filter; specify Weak Point Analysis's Accuracy/Penetration operations. Ignite's existing 2.5x outcome is preserved explicitly. | [[Ability List]], [[Derived Stats]] |
-| A08 — Warding | Resolve additive resistance versus magic-damage-taken operation and generic-magic behavior. | E18 |
+| A08 — Warding — Resolved | Add +5 percentage points of blanket Magic Resistance to the WIS pool; generic magic and each element's combined resistance cap at 75%. The WIS contribution alone caps at 40%. | E18 |
 | A09 — Perception | Author the missing starting detection ability, reconsider Mark Target / Weak Point Analysis placement, and define or remove the unregistered Analyzed condition by decision. | [[Skills & Proficiencies]], [[Ability List]] |
 | A10 — Status gating | Define whether a parried attack applies its on-hit status and how pure hostile status/interrupt effects resolve. Review guaranteed-utility wording per effect: an interrupt that can fail its delivery check must not promise a guaranteed interrupt. No secondary random status-proc roll is introduced; existing immunity/threshold rules remain. | [[Combat Resolution]], [[Status Effects Schema]] |
 | A11 — Status ownership | Resolve multi-source Refresh attribution and periodic snapshot/dynamic scaling. Damage-classification spelling normalization does not solve ownership. | E19 |

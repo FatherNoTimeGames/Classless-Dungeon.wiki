@@ -102,7 +102,7 @@ The following abilities are specified for the V1 Prototype to test the core comb
 | --- | --- |
 | Level 1 - Mending Light (Active / Cantrip) | (15 Mana) Single-target small heal. Generates **1.5x Threat**, split evenly across engaged enemies. Slightly less spammable than damage cantrips to manage healing threat. *(Note: The large heal, Sanctified Light, is tabled for a later threshold).* |
 | Level 2 Choice A - Radiant Rebuke (Active) | (4 Mana) Ranged Holy projectile. Deals Holy damage. Standard spammable damage filler. |
-| Level 2 Choice B - Aura of Warding (Passive) | Grants `buff_aura_of_warding`, reducing magic damage taken by self and nearby allies by 5%. This counts toward the 75% total-element cap for each element. |
+| Level 2 Choice B - Aura of Warding (Passive) | Grants `buff_aura_of_warding`, increasing Magic Resistance for self and nearby allies by 5 percentage points. Adds to the same blanket pool as WIS, protecting against generic and elemental magic. Total resistance to generic magic or any individual element caps at 75%. |
 
 ### 9. Perception (Utility)
 
