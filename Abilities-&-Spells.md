@@ -71,6 +71,10 @@ Character leveling and spending Skill Points can be done at any time, including 
 
 Passive abilities are acquired the same way as active abilities, through discovery and Skill Points. There is no artificial limit to how many passives a character can have; spending their own Skill Points limits acquisition.
 
+## Stack-Consuming Abilities
+
+When authored, these abilities normally consume matching DoT stacks from any source to support cross-compatible builds. Damage depends on the consumed count and the user's applicable stats, not the DoT's damage or its original source's stats. Each ability must specify the affected DoT/category, all-versus-limited consumption, and any source restriction; limited consumption also needs a selection rule across source groups. No specific consumer or damage coefficient is authored yet. See [[Status Stacking & Control]].
+
 ## Related Pages
 
-[[Ability List]], [[Ability Tags & Authoring]], [[Skill XP]]
+[[Ability List]], [[Ability Tags & Authoring]], [[Skill XP]], [[Status Stacking & Control]]

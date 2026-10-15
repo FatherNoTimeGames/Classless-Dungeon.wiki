@@ -166,7 +166,11 @@ Warding increases Magic Resistance by 5 percentage points, adding to the same bl
 
 **Vocabulary resolution:** Damage-classification metadata uses canonical `physical` / `magical`. Burn's legacy damage-classification `magic` spelling is normalized in [[Status Catalog]] and periodic schema examples; ids and effects do not change. Status/dispel-category uses of magic are a separate role, not a grant of magic-damage classification to a heal or aura. [[Ability Tags & Authoring]] now defines resolution vocabulary and [[Ability Tag Assignments]] maps existing abilities; exact Resource field names and runtime migration remain implementation work.
 
-**Remaining ownership decisions:** Define multi-source Refresh ownership, periodic snapshot-versus-dynamic scaling, and Marked source-specific attribution. The vocabulary correction does not resolve these behaviors.
+**Resolved DoT direction:** Each source owns a separate stack group of each DoT on a target. Reapplication adds stacks and refreshes that group's duration without restarting its tick timer. Each DoT has a cap, normally sharing one baseline value; specific cap-increasing passives may be authored later. Stack-consuming abilities normally consume matching stacks from any source and scale from consumed count and the user's applicable stats, not the DoT's damage. Exact affected types and all-versus-limited consumption must be explicit.
+
+**Resolved control direction:** Each control type has one target-wide instance. An incoming Stun only replaces the current Stun if its effective duration exceeds the remaining duration; equal/shorter Stuns do nothing. Fear refresh changes whom the target flees from. Charm uses autonomous weapon-range auto-attacks rather than direct orders. Cross-type overrides must be authored and intuitive; Stun is intended to override other control behavior, with Frozen's relationship still open. [[Status Stacking & Control]] owns these rules.
+
+**Remaining decisions:** Periodic snapshot-versus-dynamic scaling; the shared cap value, exact per-stack damage behavior and cap-increase rules; at-cap reapplication; limited-consumption ordering across sources; Charm targeting/break conditions; the override matrix and lifecycle of overridden controls; and Marked source-specific attribution. The earlier refresh-only DoT direction is superseded; no exact cap or new damage coefficient is selected.
 
 **Source pages:** `Abilities-&-Spells.md`, `Affixes-&-Modularity.md`, `Status-Effects-Schema.md`, `Debuffs-List.md`.
 

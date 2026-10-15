@@ -20,6 +20,8 @@ Non-boss enemies, including elites, share the same leash-distance rule and setti
 
 ### CC Threshold & Stagger
 
+[[Status Stacking & Control]] defines target-wide control instances, longer-duration Stun replacement, Fear source changes, autonomous Charm, and authored override relationships. These rules remain subject to the enemy's CC susceptibility and threshold/recovery rules below.
+
 Trash mobs are CC-susceptible unless authored otherwise. Elites and Bosses use a threshold system so CC is rewarding but never a stun-lock.
 
 - **CC Meter:** Fills when CC effects land, by authored CC Weight (provisional examples: 2s Stun = 20 points, 5s Slow = 10 points, Knockback = 15 points).

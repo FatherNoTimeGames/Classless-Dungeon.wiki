@@ -28,6 +28,7 @@
 - [[Threat & Targeting]]
 - [[Stealth]]
 - [[Status Effects Schema]]
+- [[Status Stacking & Control]]
 - [[Status Catalog]]
 - [[Combat Feedback]]
 - [[Tactical Directives]]

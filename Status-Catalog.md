@@ -96,7 +96,10 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 | `tags` | `dot`, `physical`, `bleed` |
 | `duration_type` | Timed |
 | `duration` | 6.0 |
-| `stack_mode` | Refresh |
+| `instance_scope` | Source |
+| `stack_mode` | Stack |
+| `max_stacks` | Shared DoT baseline; value pending |
+| `refresh_duration_on_stack` | true |
 | `features` | Periodic |
 | `periodic_interval` | 1.0 |
 | `periodic_action` | Damage |
@@ -114,7 +117,7 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 
 - Bleed represents an internal wound. It bypasses Armor, but it can still be reduced by flat absorbs or shields.
 - Bleed damage ticks generate threat normally: 1 damage = 1 threat.
-- Stacking Bleed is deferred; V1 uses Refresh for simplicity.
+- Uses source-owned stacks and duration refresh without restarting ticks, following [[Status Stacking & Control]]. This supersedes the former V1 refresh-only/stacking-deferred simplification. The common stack cap and exact damage-per-stack behavior still need authoring; the existing duration, interval, and scaling coefficient above are retained.
 
 ### `debuff_burn`
 
@@ -127,7 +130,10 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 | `tags` | `dot`, `magical`, `fire`, `burn` |
 | `duration_type` | Timed |
 | `duration` | 4.0 |
-| `stack_mode` | Refresh |
+| `instance_scope` | Source |
+| `stack_mode` | Stack |
+| `max_stacks` | Shared DoT baseline; value pending |
+| `refresh_duration_on_stack` | true |
 | `features` | Periodic |
 | `periodic_interval` | 1.0 |
 | `periodic_action` | Damage |
@@ -146,6 +152,7 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 
 - Burn is mitigated by Fire Resistance and the target's blanket Magic Resistance, subject to the total element cap.
 - Burn damage ticks generate threat normally: 1 damage = 1 threat.
+- Uses source-owned stacks and duration refresh without restarting ticks, following [[Status Stacking & Control]]. This supersedes the former refresh-only behavior. The common stack cap and exact damage-per-stack behavior still need authoring; existing duration, interval, and scaling coefficient are retained.
 - Damage-classification metadata uses canonical `magical`; the former `magic` spelling is normalized without changing the status id or its behavior. Magic-themed status/dispel categories are a separate tag role; they do not classify a beneficial aura as damage.
 
 ### `debuff_slow`
@@ -176,7 +183,8 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 | `tags` | `control`, `stun` |
 | `duration_type` | Timed |
 | `duration` | 2.0 |
-| `stack_mode` | None |
+| `instance_scope` | Target |
+| `stack_mode` | Replace If Longer |
 | `behavior_override` | Stun |
 | `on_remove_behavior` | Resume Directives |
 | `dispellable` | true |
@@ -186,6 +194,7 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 **Notes**
 
 - Stun is subject to CC thresholds and immunities where authored by enemies or bosses.
+- An incoming Stun replaces the current Stun only if its effective duration exceeds the current remaining duration; otherwise it has no effect. A replacement starts its own full effective duration rather than adding durations. This supersedes the former ignore-all-reapplications setting. Cross-type overrides follow [[Status Stacking & Control]].
 
 ## Neutral Status Placeholders
 

@@ -1,0 +1,41 @@
+[[Home]] > [[Combat Overview]] > [[Status Stacking & Control]]
+
+# Status Stacking & Control
+
+These rules separate source ownership, stack count, duration refresh, and control behavior. [[Status Effects Schema]] defines authoring fields; [[Status Catalog]] defines individual effects.
+
+## Damage-over-Time Stacks
+
+- **Per source:** Each source unit owns a separate stack group of each DoT on a target. Its damage scales from that source and its damage/threat attribution remains with that source. Multiple abilities applying the same DoT contribute to their source's group unless an authored effect defines a distinct status.
+- **Add and refresh:** Reapplication adds stacks up to the group's cap and refreshes that group's duration. Other sources' groups are unchanged. The group shares one expiration; stacks do not acquire separate expiration timers.
+- **Common baseline cap:** Each DoT has a stack cap, normally using the same baseline across DoTs. The number is not selected. Authored passives may raise a specific DoT's cap for their owner; exact bonuses and stacking rules remain open.
+- **Independent tick timer:** Refreshing duration does not restart the group's tick timer. Repeated applications must not postpone its scheduled ticks.
+- **Default scope:** This is the direction for DoTs such as Burn, Bleed, and Poison. Poison still needs its own authored definition. HoTs and non-damage periodic effects do not automatically inherit DoT stacking rules.
+
+For example, if A has 3 Burn stacks and B has 2 on one enemy, another application by A adds to A's group and refreshes its duration. B's count, duration, scaling source, and tick schedule are unchanged. The example assumes A is below the cap; application quantities remain ability data.
+
+## Stack-Consuming Abilities
+
+Default to consuming matching DoT stacks **from any source**, supporting cross-compatible builds and team combinations. Each ability must name the affected DoT or category and specify whether it consumes all matching stacks or a limited count. A limited-count ability also needs a selection rule across source groups.
+
+Damage scales from the **number of stacks consumed and the user's applicable stats**. It does not inherit the DoT's damage, scaling stats, or damage remaining. Exact coefficients and damage profiles are authored per ability. No stack-consuming ability is fully authored yet.
+
+Tooltips can read "Consume all Burn stacks on the target" or "Consume up to X Poison stacks from any source." Source-restricted consumption is an explicitly authored exception.
+
+## Crowd-Control Reapplication
+
+Control effects use one active instance of a given control type on a target, rather than separate source-owned copies.
+
+- **Stun:** Compare the incoming effective duration with the current stun's **remaining** duration. If it is equal or shorter, the new stun has no effect. If longer, it replaces the old stun and starts its own full effective duration. Do not add the durations. Existing immunity, duration-reduction, and CC-threshold rules still apply.
+- **Fear:** A successful reapplication refreshes the effect and changes its source; the target now flees from the new source.
+- **Charm:** Reapplication refreshes the single Charm effect. The target acts autonomously using default auto-attacks and its weapon's normal range. A wand user stays at wand range; a staff user moves into melee, even if otherwise a caster. Charm does not provide direct orders from the player or applying character. Movement can make it a positioning tool. Target selection and break conditions remain undesigned; increased melee exposure may make it easier to break, but no melee-specific break rule is selected.
+
+## Interactions Between Control Types
+
+Override relationships must be explicitly authored and intuitive. Stun is intended to override other control behavior; whether Frozen is an exception remains open. Frozen itself has no complete status definition yet. Do not infer a full universal priority order from these examples.
+
+Whether an overridden control is removed, continues to expire while suppressed, or resumes afterward still needs a rule. Reapplication and overrides do not bypass enemy immunities, CC meters, stagger, or recovery protection. See [[Enemy Behavior]].
+
+## Remaining Decisions
+
+Choose the shared stack-cap value, exact per-stack damage behavior, cap-increase rules, periodic snapshot versus dynamic scaling, at-cap reapplication behavior, and limited stack-consumption ordering. Complete Charm targeting/break conditions, cross-type control overrides, and any simultaneous-event ordering. Marked's source-specific handling remains separate work in [[Open Questions]].

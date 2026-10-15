@@ -48,6 +48,8 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Debuff|Status Catalog]]:** Harmful status effect applied to enemies.
 
+- **[[DoT (Damage over Time)|Status Stacking & Control]]:** Periodic damage with separate source-owned stack groups. Reapplication adds stacks and refreshes that group's duration without restarting ticks. Stack consumers normally use matching stacks from any source and scale from the user's stats and consumed count.
+
 - **[[Directive|Tactical Directives]]:** Single rule in character's Tactical Directives. 10 directive slots per character.
 
 - **[[Dodge|Combat Resolution]]:** Primary avoidance roll. Governed by AGI and Light Armor proficiency.

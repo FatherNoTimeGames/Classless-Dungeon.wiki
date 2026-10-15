@@ -28,13 +28,16 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
 
 - `duration` (Float): Base duration in seconds. *(Shows if `duration_type == Timed`)*
 
-- `stack_mode` (Enum: None, Refresh, Stack, Independent): Defines how multiple applications of the same status interact.
+- `instance_scope` (Enum: Target, Source): Defines whether matching effects share one target-wide instance or are grouped separately by source unit. DoTs use Source; control types use Target. Source-owned groups can each contain stacks. See [[Status Stacking & Control]].
+- `stack_mode` (Enum: None, Refresh, Stack, Independent, Replace If Longer): Defines how multiple applications interact within the selected scope.
   - *None*: New applications are ignored while the status is active.
   - *Refresh*: New applications reset the duration to full.
   - *Stack*: New applications add stacks up to a maximum.
   - *Independent*: Multiple separate instances exist simultaneously.
+  - *Replace If Longer*: Replace the existing instance only if the incoming effective duration exceeds its remaining duration. Used by Stun; equal/shorter applications have no effect.
 
-- `max_stacks` (Int): Maximum number of stacks. *(Shows if `stack_mode == Stack`)*
+- `max_stacks` (Int): Maximum number of stacks per group. DoTs normally share a common baseline cap, with its value still unselected; authored passives may increase a specific DoT's cap for their owner. *(Shows if `stack_mode == Stack`)*
+- `refresh_duration_on_stack` (Bool): Whether a stacking reapplication refreshes the group's shared duration. Enabled for the standard DoT model; periodic tick timing is independent of this refresh. *(Shows if `stack_mode == Stack`)*
 - `max_instances` (Int): Maximum number of simultaneous independent instances. *(Shows if `stack_mode == Independent`)*
 
 - `modifiers` (Array[StatModifier Resource]): Array of stat or system modifiers applied while the status is active. Each modifier defines a target stat or system value, an operation (`add`, `multiply`, `set`), and a value.
@@ -71,6 +74,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
 *(Shows if `features` includes `Periodic`)*
 
 - `periodic_interval` (Float): Time in seconds between each periodic tick.
+  - Duration refresh does not restart the tick timer. DoT groups retain their own source, stack count, expiration, and tick schedule. Whether scaling snapshots or updates dynamically remains open.
 - `periodic_action` (Enum: Damage, Heal, Resource Drain, Resource Gain, Apply Status): What happens each tick.
   - *Resource Drain* and *Resource Gain* ticks do not use mitigation or crit by default. They are utility effects, not damage or healing.
 - `periodic_amount` (Float): Base amount used by the periodic action. *(Shows if action == Damage, Heal, Resource Drain, or Resource Gain)*
@@ -144,6 +148,8 @@ Behavior overrides use registered behavior handlers rather than raw function ref
 
 Current examples: `None`, `Flee`, `Attack Source`, `Stun`, `Silence`, `Charm`, `Resume Directives`.
 
+[[Status Stacking & Control]] owns Stun replacement, Fear source changes, autonomous Charm behavior, and authored control overrides. Stun's exact relationship to Frozen and the lifecycle of overridden effects remain open; the handler list is not an implicit priority order.
+
 Authored status data should avoid opaque Callables. Use structured data fields, registered behavior types, documented behavior components, and explicit conditions/actions. Advanced modding may eventually support custom behavior scripts, but those scripts should implement a known interface rather than relying on arbitrary hidden function pointers.
 
 ## Enemy Statuses
@@ -154,4 +160,4 @@ Authored status data should avoid opaque Callables. Use structured data fields, 
 
 ## Related Pages
 
-[[Status Catalog]], [[Combat Resolution]], [[Stealth]]
+[[Status Catalog]], [[Status Stacking & Control]], [[Combat Resolution]], [[Stealth]]

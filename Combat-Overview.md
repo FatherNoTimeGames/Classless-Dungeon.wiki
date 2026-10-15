@@ -6,4 +6,4 @@ Combat uses real time with pause. All units and environmental effects follow the
 
 ## Related Pages
 
-[[Combat Timing & Actions]], [[Combat Resolution]], [[Threat & Targeting]], [[Stealth]], [[Resources]], [[Status Effects Schema]], [[Status Catalog]], [[Combat Feedback]]
+[[Combat Timing & Actions]], [[Combat Resolution]], [[Threat & Targeting]], [[Stealth]], [[Resources]], [[Status Effects Schema]], [[Status Stacking & Control]], [[Status Catalog]], [[Combat Feedback]]

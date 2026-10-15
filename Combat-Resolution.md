@@ -124,6 +124,8 @@ _Note on order:_ Steps 2–5 are purely multiplicative, so their sequence does n
 
 Periodic effects are status effects that repeat over time, such as Burn, Bleed, healing-over-time effects, resource drains, resource gains, and shields. They are not attacks.
 
+**DoT ownership and stacks:** Each source owns its own stack group on the target. Reapplication adds stacks up to the cap and refreshes that group's duration without restarting its tick timer. DoTs normally share one baseline cap, with its number unselected. Stack-consuming abilities normally use matching stacks from any source and scale from the consumed count and the user's applicable stats, independently of the DoT's damage. See [[Status Stacking & Control]] for full rules and remaining decisions.
+
 - **No Hit Roll:** Periodic ticks do not roll to hit. They cannot be dodged, parried, or blocked. The original application already happened.
 - **Damage Tick Mitigation:**
   - Physical damage ticks normally use the target's Armor mitigation.
