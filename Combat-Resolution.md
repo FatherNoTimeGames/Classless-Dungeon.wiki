@@ -2,7 +2,7 @@
 
 # Combat Resolution
 
-> **Review note:** Guaranteed-hit exceptions, immunity wording, and absolute cap statements require reconciliation. See [[Open Questions]].
+> **Review note:** Guaranteed-hit and Unavoidable meanings are defined below. Immunity wording and cap overrides still require review. See [[Open Questions]].
 
 This page owns damage classification, hit resolution, avoidance, damage calculation, and periodic-effect resolution. Numeric tuning remains provisional.
 
@@ -62,11 +62,11 @@ Hit chance should be important, but it should not become the primary gate for al
 
 - **Accuracy (Attacker):** Derived directly from the attacker's active Skill Level (e.g., Level 15 *Sword* = 15 Accuracy when swinging a sword; Level 15 *Fire Magic* = 15 Accuracy when casting direct Fire spells). See [[Skills & Proficiencies]].
 - **Accuracy Modifiers:** Gear, statuses, or abilities may grant flat Accuracy bonuses that add to the Skill Level-derived value.
-- **Avoidance (Defender):** The target's Dodge Chance, derived from **AGI** and **Light Armor proficiency**. Protects against both physical attacks and projectile magic. AoE/ground-targeted effects cannot be dodged.
+- **Avoidance (Defender):** The target's Dodge Chance, derived from **AGI** and **Light Armor proficiency**. Protects against both physical attacks and projectile magic. Area/ground effects use the existing no-Dodge baseline, explicitly recorded as `unavoidable` unless they have a stronger authored resolution policy. A projectile spread needs its per-projectile policy defined rather than inferred from its cone-shaped spread; see [[Ability Tag Assignments]].
 - **Resolution Formula:** Final Hit Chance = 100% + Attacker Accuracy − Defender Dodge Chance.
-- **Clamping:** Final hit chance is always clamped between **5% and 95%**. No attack is ever guaranteed to hit, and no attack is ever guaranteed to miss.
+- **Ordinary clamping:** Attacks using the normal hit roll are clamped between **5% and 95%**. Explicit `guaranteed_hit` and `unavoidable` resolution policies bypass that roll and its clamp as described below. Ordinary attacks have no automatic guarantee.
 - **No Double-RNG:** If an ability explicitly states it applies a status "On Hit", the status is guaranteed to apply as long as the initial hit roll succeeds. There is no secondary proc roll.
-- **Magic vs Physical:** Projectile magic uses the same Accuracy-vs-Dodge roll, with Accuracy derived from the magic school skill. AoE magic always hits and is instead mitigated by Magic Resistance (**WIS**). See [[Core Stats & Progression]].
+- **Magic vs Physical:** Ordinary projectile magic uses the same Accuracy-vs-Dodge roll, with Accuracy derived from the magic school skill. Area magic bypasses that roll under the no-Dodge baseline, but `unavoidable` alone does not bypass Parry or Block. Magic Resistance still applies. Additional bypasses must be explicit rather than inferred from being a spell or an area. See [[Core Stats & Progression]] and [[Ability Tags & Authoring]].
 
 Example:
 
@@ -91,9 +91,12 @@ When an incoming attack successfully bypasses a target's Dodge (Avoidance), it i
   - *Permanent Soft Cap:* 60% Block Mitigation from permanent sources such as Shield skill, gear affixes, and passives.
   - *Absolute Hard Cap:* 75% Block Mitigation. Temporary long-cooldown abilities may exceed the 60% soft cap, but never the 75% hard cap.
   - *Effect:* If Block triggers, it mitigates incoming damage by the unit's current Block Mitigation value. Block does **not** prevent "On Hit" status application: the weapon still made contact, so On-Hit statuses apply at full strength and duration.
-- **Attack Tags:** Attacks and abilities may carry defensive bypass tags that override the rolls above. Tags must be communicated via telegraphs per the readability rules.
-  - `Unblockable`: ignores Block (typically telegraphed boss heavy attacks).
-  - `Unavoidable`: ignores Dodge, Parry, and Block; resolves directly against mitigation. Ground-targeted AoE effects are inherently Unavoidable.
+- **Attack resolution tags:** These internal tags select explicit defensive bypasses. Every affected ability's tooltip must state the actual bypasses in natural language; enemy attacks also communicate them through consistent authored telegraphs. No progression mechanic modifies telegraphs.
+  - `guaranteed_hit`: bypasses the Accuracy/Dodge hit roll, Parry, and Block. Tooltip: **"Guaranteed hit. Cannot miss, be dodged, parried, or blocked."** Strong Strike applies this to the next auto-attack that actually executes.
+  - `unavoidable` (formerly written `Unavoidable`): bypasses only the Accuracy/Dodge hit roll, including the ordinary 5–95% clamp. Parry and Block remain possible. Tooltip: **"Cannot miss or be dodged. Can still be parried or blocked."** The previous all-three bypass meaning is retired.
+  - `unblockable` (formerly written `Unblockable`): bypasses Block only. Tooltip: **"Cannot be blocked."** It does not independently bypass the hit/Dodge or Parry checks.
+  - A guarantee concerns attack resolution after valid execution. It does not bypass resource/range/target legality, force an auto-attack to occur, guarantee a critical strike, ignore Armor/Resistance/absorbs, or override status immunities/CC thresholds. Those require their own authored effects and wording.
+  - Periodic ticks retain their separate no-attack-roll rule below; do not copy attack tags onto every tick or reinterpret a hit guarantee as guaranteed status success.
 - **Armor (Physical Mitigation):** Applied after avoidance rolls. Governed by equipped Armor pieces and **Heavy Armor proficiency**.
   - *Full five-slot formula:* `(Total Armor Rating / 2) + (Heavy Armor Skill Level × 0.5 × Heavy coverage shares / 7)`. Cap: 75%. Mastery and XP use matching weights: Chest/Legs 2 each, Head/Hands/Boots 1 each. Apply the same coverage principle to Light Armor Dodge and each type's armor Anti-Crit term. Numerical coefficients remain provisional; partial-suit handling is deferred. See [[Armor Data Model]].
   - *Effect:* Reduces incoming Physical damage (Slash, Pierce, Blunt) by the calculated percentage.
@@ -105,7 +108,7 @@ When an incoming attack successfully bypasses a target's Dodge (Avoidance), it i
 
 ## Damage Calculation Order
 
-When an attack lands (bypasses Dodge), the engine resolves damage in this strict order:
+After ordinary hit resolution or an explicit hit-roll bypass, the engine resolves damage in this strict order. Skip Parry and/or Block only when the attack's authored resolution policy bypasses those checks:
 
 1. **Raw Damage:** Base weapon or spell damage + stat scaling + ability multipliers. Hybrid damage types use Split Calculation here (see [[Core Stats & Progression]]).
 2. **Critical Strike Check:** Attacker's LCK-derived crit chance vs defender's Anti-Crit. On crit, damage is multiplied by the critical multiplier (2.0×).

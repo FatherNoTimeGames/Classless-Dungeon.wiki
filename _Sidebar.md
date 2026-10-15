@@ -19,6 +19,7 @@
 - [[Cartography]]
 - [[Abilities & Spells]]
 - [[Ability List]]
+- [[Ability Tag Assignments]]
 
 **Combat**
 - [[Combat Overview]]

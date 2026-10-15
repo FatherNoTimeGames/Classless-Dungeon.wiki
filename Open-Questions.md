@@ -82,9 +82,13 @@ The two-mission history, mission-before-last anchor, roster-swap resets, and pro
 
 **Original source pages:** `Enemy-Design-&-Threat.md`, `Prototypes.md`, `Hub-&-Persistence.md`.
 
-### E11 — Cap precedence and guaranteed hits
+### E11 — Cap precedence and guaranteed hits — Partially Resolved
 
-Universal cap statements coexist with Parry Mastery and Evasion Mastery cap increases. The hit text says no attack guarantees a hit, while Strong Strike and unavoidable AoE do. Define ordinary caps/clamps and explicitly authored exceptions, including whether a guaranteed hit bypasses only Dodge or additional layers.
+**Resolved hit semantics:** `guaranteed_hit` bypasses the ordinary hit/Dodge roll, Parry, and Block. `unavoidable` now bypasses only hit/Dodge; its tooltip must explicitly say it can still be parried or blocked. The 5–95% clamp applies to ordinary rolled attacks, not these hit-roll bypasses. `unblockable` bypasses Block only. Guarantees do not override execution legality, damage mitigation/absorbs, or status immunity/CC thresholds.
+
+**Existing-content migration:** Strong Strike is a true guaranteed hit. Magma Fissure retains its explicitly authored three-layer bypass by changing from the old `Unavoidable` label to `guaranteed_hit`; Severing Arc follows the existing area no-Dodge baseline with explicit wording. Piercing Volley's cone-shaped projectile spread still needs a per-arrow policy. [[Ability Tag Assignments]] maps all current catalog entries and records the full ability-review queue.
+
+**Remaining cap decision:** Universal cap statements coexist with Parry Mastery and Evasion Mastery cap increases. Define ordinary versus absolute caps and precedence for these authored increases. No cap values or override policy are selected by the hit-semantics resolution.
 
 **Source pages:** `RTwP-Combat-Core.md`, `Ability-List.md`, `Affixes-&-Modularity.md`.
 
@@ -136,9 +140,11 @@ Warding is represented as magic_damage_taken -5% but explained as additive resis
 
 **Source pages:** `Buffs-List.md`, `Ability-List.md`, `Status-Effects-Schema.md`.
 
-### E19 — Tag vocabulary and status ownership
+### E19 — Tag vocabulary and status ownership — Partially Resolved
 
-Some status examples use magic while the classification vocabulary uses magical. Preserve existing identifiers until a registry/migration decision. Define multi-source Refresh ownership, periodic snapshot-versus-dynamic scaling, and Marked source-specific attribution.
+**Vocabulary resolution:** Damage-classification metadata uses canonical `physical` / `magical`. Burn's legacy damage-classification `magic` spelling is normalized in [[Status Catalog]] and periodic schema examples; ids and effects do not change. Status/dispel-category uses of magic are a separate role, not a grant of magic-damage classification to a heal or aura. [[Ability Tags & Authoring]] now defines resolution vocabulary and [[Ability Tag Assignments]] maps existing abilities; exact Resource field names and runtime migration remain implementation work.
+
+**Remaining ownership decisions:** Define multi-source Refresh ownership, periodic snapshot-versus-dynamic scaling, and Marked source-specific attribution. The vocabulary correction does not resolve these behaviors.
 
 **Source pages:** `Abilities-&-Spells.md`, `Affixes-&-Modularity.md`, `Status-Effects-Schema.md`, `Debuffs-List.md`.
 
@@ -157,6 +163,8 @@ Some pages describe content as implemented or fully designed even though the gam
 ### E22 — V1 ability count
 
 The original estimate was 27 skill catalog entries. Removing Scrutiny leaves 26 previously specified entries and one unfilled Perception Level 1 detection slot; older Perception Level 2 entries also need review. Strong Strike still appears under both Sword and Bow. Distinguish authored entries, planning slots, and unique implementations when estimating work.
+
+**Inventory clarification:** Deduplicating Strong Strike gives 25 named skill-table abilities; adding universal Auto-Attack gives 26 distinct named catalog abilities. [[Ability Tag Assignments]] covers all 26 plus the unfilled Perception starting slot. Named later concepts are tracked separately and do not count as complete abilities.
 
 **Source pages:** `Prototypes.md`, `Ability-List.md`.
 

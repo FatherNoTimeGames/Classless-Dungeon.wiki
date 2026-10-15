@@ -89,7 +89,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
 - `periodic_element` (StringName): Which elemental type the tick deals. *(Shows if `periodic_mitigation_class == Elemental`)*
   Valid values: `fire`, `frost`, `lightning`, `holy`, `nature`, `dark`.
 
-- `periodic_damage_tags` (Array[StringName]): Optional tags used for affix matching, vulnerabilities, and filtering. Examples: `bleed`, `poison`, `physical`, `magic`, `curse`. This does not replace mitigation class; it adds detail.
+- `periodic_damage_tags` (Array[StringName]): Optional tags used for affix matching, vulnerabilities, and filtering. Examples: `bleed`, `poison`, `physical`, `magical`, `curse`. This does not replace mitigation class; it adds detail. Damage classification uses canonical `physical` / `magical`; normalize legacy `magic` in that role. Status/dispel categories and player-facing wording remain separate roles under [[Ability Tags & Authoring]].
 
 - `ignores_armor` (Bool): If true, physical damage ticks skip the target's Armor mitigation. *(Shows if `periodic_mitigation_class == Physical`)*
   This is used for effects like Bleed, where the damage is internal and not stopped by plate armor.

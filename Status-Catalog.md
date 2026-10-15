@@ -124,7 +124,7 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 | `display_name` | Burn |
 | `description` | Fire damage over time. |
 | `category` | Debuff |
-| `tags` | `dot`, `magic`, `fire`, `burn` |
+| `tags` | `dot`, `magical`, `fire`, `burn` |
 | `duration_type` | Timed |
 | `duration` | 4.0 |
 | `stack_mode` | Refresh |
@@ -135,7 +135,7 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 | `periodic_scaling` | INT |
 | `periodic_mitigation_class` | Elemental |
 | `periodic_element` | fire |
-| `periodic_damage_tags` | `burn`, `fire`, `magic` |
+| `periodic_damage_tags` | `burn`, `fire`, `magical` |
 | `ignores_magic_resistance` | false |
 | `allow_crit` | true |
 | `dispellable` | true |
@@ -146,6 +146,7 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 
 - Burn is mitigated by Fire Resistance and the target's blanket Magic Resistance, subject to the total element cap.
 - Burn damage ticks generate threat normally: 1 damage = 1 threat.
+- Damage-classification metadata uses canonical `magical`; the former `magic` spelling is normalized without changing the status id or its behavior. Magic-themed status/dispel categories are a separate tag role; they do not classify a beneficial aura as damage.
 
 ### `debuff_slow`
 

@@ -19,10 +19,46 @@ These are separate authored properties. An ability's discovery skill determines 
 | XP category / routing | Weapon / equipped hands | Which skills the qualifying action trains. |
 | Effect categories | Physical, Slash, Damage | Mitigation, effect queries, and matching. |
 | Ability skill-scope identity | Axe | Which skill-scoped ability affixes match. |
+| Resolution policy | Guaranteed hit / Unavoidable / Unblockable | Which defensive checks the executed attack bypasses. |
+| Action kind, delivery, and target shape | Passive; next-attack modifier; projectile; ground area | How the ability operates; these are separate from skill identity and damage classification. |
+| Timing and trigger rules | GCD policy, personal cooldown, on-Parry trigger | When the action or child effect executes; no timing exception follows from its skill tag alone. |
 
 **Agreed borrowed-ability affix rule:** An item that boosts Axe abilities affects an Axe ability performed with a Sword. The ability retains its authored Axe identity for that affix match, while the weapon action trains the equipped Sword configuration. Merely wielding a Sword does not rewrite the ability's skill-scope tags. Discovery, legality, affix matching, and XP routing must remain independently interpretable.
 
-Exact Resource-field names, the tag registry, requirement-combination syntax, and validation messages remain implementation work. Do not use one origin-skill tag to silently impose a weapon restriction or redirect XP. Magic and utility XP routing remain separate design work.
+Exact Resource-field names, completion of the tag registry, requirement-combination syntax, and validation messages remain implementation work. The resolution vocabulary below is defined for documentation and future authoring. Do not use one origin-skill tag to silently impose a weapon restriction or redirect XP. Magic and utility XP routing remain separate design work.
+
+## Attack Resolution Vocabulary
+
+These are engine-facing resolution tags/policies, separate from affix scope tags. Their meanings are defined by [[Combat Resolution]]; capitalization in older notes does not create a second tag.
+
+| Internal name | Bypassed checks | Required player wording |
+| --- | --- | --- |
+| `guaranteed_hit` | Accuracy/Dodge hit roll, Parry, Block | "Guaranteed hit. Cannot miss, be dodged, parried, or blocked." |
+| `unavoidable` | Accuracy/Dodge hit roll only | "Cannot miss or be dodged. Can still be parried or blocked." |
+| `unblockable` | Block only | "Cannot be blocked." |
+
+The ordinary 5–95% hit clamp applies only when the ordinary hit roll is used. A generic tooltip label such as "Unavoidable" is insufficient: each ability must spell out its defensive bypasses. No hit guarantee implies guaranteed damage amount, critical outcome, status application, or freedom from execution requirements. Damage mitigation and status immunities remain separate rules.
+
+**Existing-content migration:** Strong Strike uses `guaranteed_hit`. Magma Fissure was explicitly authored to bypass Dodge/Parry/Block; its metadata changes from the old `Unavoidable` label to `guaranteed_hit` to preserve that behavior. Its tooltip states all three bypasses. Do not silently weaken it when narrowing the meaning of `unavoidable`.
+
+## Existing Ability Coverage and Authoring Checks
+
+[[Ability Tag Assignments]] maps every current catalog entry, its documented effect categories, resolution policy, and unresolved fields. The map is documentation, not a claim that Resource assets or runtime code exist. Unknown fields remain explicitly unassigned rather than guessed from names or discovery skills.
+
+For an authored ability, review these separately:
+
+1. Discovery threshold, purchase cost, and skill-scoped affix identity.
+2. Equipment legality, target/range requirements, action kind, delivery, and area shape.
+3. Resource costs, GCD/personal cooldown rules, cast/channel duration, and trigger conditions.
+4. Each direct or child effect's function, damage classification/type, applied/required statuses, and defensive resolution policy.
+5. XP category, recipient routing, and the action boundary for multi-hit, next-attack, periodic, and triggered effects.
+6. Tooltip wording, with every bypass stated explicitly and no unsupported promise of guaranteed damage or status success.
+
+Effect-level metadata matters: Severing Arc's direct Slash/Pierce damage is separate from Bleed's Armor-ignoring periodic damage. A passive's counter-attack needs its own effect/resolution/timing/XP definition. An applied Burn tag does not turn every part of the parent ability into periodic damage. A beneficial aura with magic-themed status tags is not itself magic damage.
+
+The canonical **damage classification** values are `physical` and `magical`. In damage-classification fields, the legacy `magic` spelling must normalize to `magical`; the player-facing word remains "magic." Status/dispel category tags are a separate role and do not acquire damage semantics merely by using that word.
+
+Planned authoring validation should reject unknown classification or resolution names, contradictory bypass wording, invalid status references, and missing required damage metadata. It should flag unresolved equipment/XP/timing requirements and unreviewed GCD exceptions before an ability is considered ready. It must not invent missing values or treat a catalog placeholder as complete content.
 
 ## Tooltip Bubbles and Engine Tags
 
@@ -58,7 +94,7 @@ The “Axes Touched” column below is scope only. What a block changes is its e
 | **damage classification** | physical, magical | “`[Physical]` damage you deal…” / “`[Magic]` damage you deal…” — broad category covering all sources of that classification, including auto-attacks and periodic damage unless explicitly excluded. Conversion effects may change a source’s classification. |
 | **damage type** | slash, pierce, blunt, fire, frost, lightning, holy, nature, dark | “`[Slash]` damage you deal…” / “`[Fire]` damage you deal…” — specific damage type. Includes auto-attacks of that type. This axis deliberately crosses the auto-attack boundary for damage bonuses, but never grants status application to auto-attacks unless a signature override exists. |
 | **status** | ids/categories from [[Status Effects Schema]], for example burn, bleed, poison, stun, marked | As a condition: “Against targets with `[Burn]`…” As an object of apply/consume: “Consumes `[Bleed]` stacks…” / “Your abilities apply `[Poison]` on hit.” Tooltips use natural status names, not raw ids. |
-| **function** | damage, heal, buff, debuff, cc, dot, hot, shield, mobility, summon, info, threat, resource | “Your heal abilities…” / “Your mobility abilities…” — scoped by what an ability does, across skill lines. |
+| **function** | damage, heal, buff, debuff, cc, dot, hot, shield, mobility, summon, info, threat, resource, interrupt | “Your heal abilities…” / “Your mobility abilities…” — scoped by what an ability does, across skill lines. Interrupt identifies cast interruption separately from damage or a Stun. Passive stat improvements may use buff function metadata without creating a runtime status. |
 | **resource** | stamina, mana, health | “Spells that cost Mana…” / “Abilities that spend Health…” — used as a filter or as the resource being modified. |
 | **— global** | no scope tag | Plain statement applying to the character everywhere, such as flat stats, global mitigation, or trigger blocks. Slot restrictions are separate and do not appear here. |
 

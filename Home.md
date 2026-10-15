@@ -35,6 +35,7 @@ Superseded specifications are explicitly marked as historical, including [[Retir
 - [[Cartography]]
 - [[Abilities & Spells]]
 - [[Ability List]]
+- [[Ability Tag Assignments]]
 
 ## Combat
 

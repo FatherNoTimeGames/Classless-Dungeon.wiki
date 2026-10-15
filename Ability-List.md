@@ -4,6 +4,8 @@
 
 This page catalogs the executable Abilities and Spells available to characters. Skill thresholds reveal abilities for purchase with the character's general-use Skill Points, except for granted starting abilities. Choice A/B entries describe learning order, not permanent exclusion; both remain learnable. [[Abilities & Spells]] owns the acquisition rules.
 
+[[Ability Tag Assignments]] maps existing abilities to role-separated metadata and records remaining authoring/review work. [[Ability Tags & Authoring]] owns the vocabulary. A discovery skill does not automatically set equipment requirements or XP routing. "Guaranteed hit" bypasses hit/Dodge, Parry, and Block; the narrower `unavoidable` policy bypasses only hit/Dodge and requires explicit tooltip wording.
+
 ## Universal Abilities
 
 ### Auto-Attack
@@ -22,7 +24,8 @@ This page catalogs the executable Abilities and Spells available to characters. 
 - **Type:** Universal martial baseline.
 - **Cost:** 10 Stamina.
 - **GCD:** Triggers the standard GCD.
-- **Behavior:** Modifies the unit's next auto-attack to guarantee a hit and deal 1.2× damage.
+- **Behavior:** Modifies the unit's next auto-attack to guarantee a hit and deal 1.2× damage. Uses `guaranteed_hit`: bypasses the hit/Dodge roll, Parry, and Block; normal damage mitigation still applies.
+- **Tooltip:** "Your next auto-attack deals 1.2× damage and is guaranteed to hit. It cannot miss, be dodged, parried, or blocked."
 - **Auto-Attack Interaction:** Strong Strike does not force an attack if Auto-Attack is disabled. It applies to the next auto-attack that actually occurs.
 - **Skill XP:** Older weapon-only XP exception; its reconciliation with Hand Share XP and the modified auto-attack's XP event remain open in [[Skill XP]] / E13 in [[Open Questions]].
 - **Status:** The V1 specification represents Strong Strike as a temporary attack modifier flag rather than a Buffs List status; this is planned behavior, not an implementation-status claim.
@@ -40,15 +43,15 @@ The following abilities are specified for the V1 Prototype to test the core comb
 
 | Unlock / choice and ability | Cost and behavior |
 | --- | --- |
-| Level 1 - Strong Strike (Universal) | (10 Stamina) Modifies next auto-attack. Guaranteed hit, 1.2x damage. |
-| Level 2 Choice A - Severing Arc (Active) | (25 Stamina) AoE cone in front. Deals Slash/Pierce split damage and applies `debuff_bleed` (Physical DoT; ignores Armor). |
+| Level 1 - Strong Strike (Universal) | (10 Stamina) Modifies next auto-attack. Guaranteed hit: cannot miss, be dodged, parried, or blocked. Deals 1.2x damage; normal damage mitigation applies. |
+| Level 2 Choice A - Severing Arc (Active) | (25 Stamina) AoE cone in front. Deals Slash/Pierce split damage and applies `debuff_bleed` (Physical DoT; ignores Armor). Direct cone attack cannot miss or be dodged; it can still be parried or blocked. |
 | Level 2 Choice B - Parry Mastery (Passive) | Increases Parry Chance cap by 5% and grants a free instant counter-attack on successful Parry (bypasses GCD and auto-attack timer). |
 
 ### 2. Bow (Weapon)
 
 | Unlock / choice and ability | Cost and behavior |
 | --- | --- |
-| Level 1 - Strong Strike (Universal) | (10 Stamina) Modifies next auto-attack. Guaranteed hit, 1.2x damage. |
+| Level 1 - Strong Strike (Universal) | (10 Stamina) Modifies next auto-attack. Guaranteed hit: cannot miss, be dodged, parried, or blocked. Deals 1.2x damage; normal damage mitigation applies. |
 | Level 2 Choice A - Piercing Volley (Active) | (25 Stamina) Fires 3 arrows in a cone. Each arrow deals Pierce damage. |
 | Level 2 Choice B - Hawk Eye (Passive) | Increases Accuracy and Critical Strike Chance with Bows by 10%. |
 
@@ -89,15 +92,15 @@ The following abilities are specified for the V1 Prototype to test the core comb
 | Unlock / choice and ability | Cost and behavior |
 | --- | --- |
 | Level 1 - Fireball (Active / Cantrip) | (4 Mana) Ranged projectile. Deals Fire damage and applies `debuff_burn` (Fire DoT; mitigated by Magic Resistance). Designed as a highly spammable filler (~5% of L1 pool). |
-| Level 2 Choice A - Magma Fissure (Active) | (35 Mana) AoE ground-targeted circle. Tagged **`Unavoidable`** (bypasses Dodge/Parry/Block). Heavy resource sink for massive payoff. |
-| Level 2 Choice B - Ignite (Passive) | Critical Strikes against Burning targets deal an additional 50% damage (2.5x total multiplier). |
+| Level 2 Choice A - Magma Fissure (Active) | (35 Mana) AoE ground-targeted circle. Cannot miss, be dodged, parried, or blocked; normal damage mitigation applies. Uses `guaranteed_hit` to preserve the existing all-three bypass formerly labeled `Unavoidable`. Heavy resource sink for massive payoff; damage profile and amounts still need authoring. |
+| Level 2 Choice B - Ignite (Passive) | Critical Strikes against Burning targets use a 2.5x total multiplier: +0.5 to the baseline 2.0x. This states the existing numeric outcome explicitly; it is not a further 50% multiplication of critical damage. |
 
 ### 8. Light Magic (Magic)
 
 | Unlock / choice and ability | Cost and behavior |
 | --- | --- |
 | Level 1 - Mending Light (Active / Cantrip) | (15 Mana) Single-target small heal. Generates **1.5x Threat**, split evenly across engaged enemies. Slightly less spammable than damage cantrips to manage healing threat. *(Note: The large heal, Sanctified Light, is tabled for a later threshold).* |
-| Level 2 Choice A - Radiant Rebuke (Active) | (4 Mana) Ranged Holy projectile. Deals Light damage. Standard spammable damage filler. |
+| Level 2 Choice A - Radiant Rebuke (Active) | (4 Mana) Ranged Holy projectile. Deals Holy damage. Standard spammable damage filler. |
 | Level 2 Choice B - Aura of Warding (Passive) | Grants `buff_aura_of_warding`, reducing magic damage taken by self and nearby allies by 5%. This counts toward the 75% total-element cap for each element. |
 
 ### 9. Perception (Utility)

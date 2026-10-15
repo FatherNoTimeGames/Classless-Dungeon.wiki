@@ -31,6 +31,7 @@ Recommended entry fields:
 Every combat log entry should use one or more clear resolution types. This helps players distinguish guaranteed effects from rolled avoidance, mitigation, and critical strike outcomes.
 
 - **Guaranteed Utility:** The event does not use a hit roll. Examples: Guaranteed Interrupt, Guaranteed Heal, Forced Taunt, Status Application from a guaranteed effect.
+- **Guaranteed Hit:** An executed attack bypassed hit/Dodge, Parry, and Block through `guaranteed_hit`. Report normal crit/mitigation/absorb results separately; a guaranteed hit is not guaranteed unmitigated damage. An `unavoidable` attack bypasses only hit/Dodge and may still log Parried or Blocked. Resolution labels must match the explicit wording in [[Ability Tags & Authoring]].
 - **Rolled Avoidance:** The event used hit chance, dodge, parry, block, or crit rolls. Examples: Hit, Missed, Dodged, Parried, Blocked, Critted.
 - **Mitigated:** Damage was reduced after landing. Examples: Blocked, Resisted, Vulnerable, Armor Reduced, Magic Resistance Reduced, Ignored Armor.
 - **Periodic Tick:** A DoT, HoT, resource drain, or resource gain tick occurred.

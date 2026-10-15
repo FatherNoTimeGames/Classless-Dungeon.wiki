@@ -70,6 +70,8 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## G
 
+- **[[Guaranteed Hit|Combat Resolution]]:** Executed attack bypasses the hit/Dodge roll, Parry, and Block. Does not bypass normal damage mitigation or status immunity. Internal resolution name: `guaranteed_hit`; tooltips state all bypasses explicitly.
+
 - **[[GCD (Global Cooldown)|Combat Timing & Actions]]:** Per-unit cooldown applied after most activated abilities. Current baseline 1.2 seconds; a rounded 1.0-second replacement is proposed. Personal cooldowns run concurrently with the GCD; do not add the durations. Both timers must allow an action.
 
 - **[[Gear Damping Weight|Retired Party Snapshot Scaling]]:** Retired 0.5 weight from the historical effective-stat scaling proposal. The current party-level reference does not count equipment or passive effects directly.
@@ -161,6 +163,12 @@ A quick reference for design terminology. Linked system pages contain the full r
 - **[[Threat|Threat & Targeting]]:** Value determining enemy targeting. 1 damage = 1 threat, 1 effective healing = 1.5 threat.
 
 - **[[Training Grounds|Hub & Persistence]]:** Hub feature where recruits left behind can passively gain Skill XP in chosen weapon/armor.
+
+## U
+
+- **[[Unavoidable|Combat Resolution]]:** Attack bypasses only the hit/Dodge roll; it can still be parried or blocked. Internal name: `unavoidable`. Tooltips must explicitly state this behavior rather than relying on the label alone.
+
+- **[[Unblockable|Combat Resolution]]:** Attack bypasses Block only. Dodge and Parry still apply unless separately bypassed.
 
 ## V
 
