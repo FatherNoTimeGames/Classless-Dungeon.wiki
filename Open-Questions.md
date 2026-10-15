@@ -44,11 +44,15 @@ The listed Heavy midpoints total 64.5 AR; the displayed formula with Heavy skill
 
 **Source pages:** `Armor-Data-Model.md`.
 
-### E07 — Growth reference mathematics
+### E07 — Growth formula and reference mathematics — Baseline Selected, Tuning Open
 
-The displayed closed form is a continuous approximation to the discrete per-level recurrence and omits skill bonuses. With base STR 8 and nine level-ups, the recurrence gives approximately 12.7635, the displayed closed form 12.6918, and the reference table 13.1. Specify the meaning of t and regenerate an approved table; do not call all three exact.
+**Working baseline:** `stat_growth = (stat_base + accumulated_skill_bonus) ÷ (stat_current + 5)`. The skill contribution is permanent, stat-specific growth potential split by canonical skill spreads, not spendable Skill Points. Both natural and trained growth pass through the diminishing-return denominator. Retain the former additive-outside formula for comparison testing. Recalibrate contribution coefficients rather than reusing the former +0.035 STR / +0.015 DEX Sword 10 per-level awards as numerator values.
 
-**Source pages:** `Stat-math-&-Derived-Values.md`.
+**Reference discrepancy retained:** The displayed closed form is a continuous approximation to the zero-skill-bonus per-level recurrence. With base STR 8 and nine level-ups, the recurrence gives approximately 12.7635, the approximation 12.6918, and the old reference table 13.1. With zero training contribution the two candidate growth formulas coincide. The reviewed baseline uses Level 1 at starting stats and `t = level - 1` level-ups, without intermediate rounding. Regenerating the published table and defining training histories/coefficients remain open; do not call the old table or approximation exact.
+
+**Related progression discussion, not settled:** One spendable Skill Point per skill level-up is proposed; costs, income treatment for starting/bought levels, and its effect on specialization versus broad training remain open. Distinguish automatic growth credit from spendable points. New ability purchases are not required for further skill XP or leveling under the current rule; a purchase gate has been raised for discussion but not adopted.
+
+**Source pages:** `Core-Stats-&-Progression.md`, `Stat-math-&-Derived-Values.md`, `Abilities-&-Spells.md`.
 
 ### E08 — Stat headroom wording — Clarified
 

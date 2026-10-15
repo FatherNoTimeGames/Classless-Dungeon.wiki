@@ -146,7 +146,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Stamina|Resources]]:** Resource consumed by physical/martial abilities. Baseline maximum: 100. Regenerates quickly.
 
-- **[[Stat Growth|Core Stats & Progression]]:** Formula: (stat_base × 1.0 ÷ (stat_current + 5)) + accumulated_skill_bonus.
+- **[[Stat Growth|Core Stats & Progression]]:** Working formula: (stat_base + accumulated_skill_bonus) ÷ (stat_current + 5). The skill term is permanent training potential, separate from spendable Skill Points. Contribution values require tuning; the earlier additive-outside formula is retained for comparison in the owner page.
 
 - **[[Stealth]]:** A targeting state that retains threat and suppresses auto-attacks. Existing source-attributed DoT ticks do not break the source's stealth; taking damage and new hostile actions can.
 

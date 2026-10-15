@@ -27,6 +27,8 @@ Abilities, once learned, are permanently **known**. There is no equipping of abi
 - Choices determine learning order, not permanent exclusion. **Every ability must remain learnable**, subject to its availability requirements and Skill Point cost. Buying one member of a pair does not lock the other.
 - At Skill Level 2 specifically, **Strong Strike upgrades are excluded** from the choice pool.
 
+**Progression independence:** Purchasing a newly available ability is not required for a skill to continue earning XP or gaining levels. Revealing a pair offers a purchase decision without requiring an immediate selection. Ability availability requirements still apply when spending points. A proposed purchase requirement would change this rule; none is adopted.
+
 ## Skill Points (Mastery)
 
 Abilities are acquired through discovery and deliberate purchases. Skill Points are the currency previously called Ability Points; they are not a second currency.

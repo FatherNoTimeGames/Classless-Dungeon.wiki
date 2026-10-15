@@ -2,7 +2,7 @@
 
 # Core Stats & Progression
 
-> **Review note:** The source reference table and claimed exact closed form do not agree with the discrete growth recurrence. See [[Open Questions]]. Preserve the reference values as unverified until a mathematical baseline is selected.
+> **Working baseline:** Base aptitude and permanent skill-training contributions share the diminishing-return denominator. Retain the former additive-outside formula for comparison testing. Contribution coefficients remain untuned; the older reference table below remains unverified. See [[Open Questions]].
 
 This page owns the seven core attributes, inherent/effective stat distinction, and permanent character growth. Damage resolution and armor proficiency have separate owners.
 
@@ -40,15 +40,17 @@ Stat growth is directly influenced by a character's active skill investments. Eq
 
 ## Growth Formula
 
-- `stat_growth = (stat_base × 1.0 ÷ (stat_current + 5)) + accumulated_skill_bonus`
+- `stat_growth = (stat_base + accumulated_skill_bonus) ÷ (stat_current + 5)`
 - **`stat_base`:** The innate foundation of the character in that stat, established at hire/creation. This never changes. (Min: 3, Max: 10).
 - **`stat_current`:** The character's **Inherent Stat** value right now, before the level-up. (Gear bonuses are strictly excluded).
 - **`stat_growth`:** The exact amount added to `stat_current` upon leveling up.
-- **`accumulated_skill_bonus`:** The permanent, non-decaying sum of all historical **combat-earned** skill investments linked to this stat, split by the **skill's canonical Growth Split** (not the item's damage profile). See [[Skill List]] for each skill's split.
+- **`accumulated_skill_bonus`:** The permanent, non-decaying training contribution from historical **combat-earned** skill investments linked to this stat, split by the **skill's canonical Growth Split** (not the item's damage profile). It increases growth potential inside the numerator, not a fixed amount of stat gain outside the division. It is not spendable Skill Points. Contribution coefficients require recalibration for this formula. See [[Skill List]] for each skill's split.
+
+**Formula comparison:** The earlier rule was `stat_growth = (stat_base × 1.0 ÷ (stat_current + 5)) + accumulated_skill_bonus`. It remains available for prototype comparison rather than being discarded. Under that rule, only base-driven growth diminishes; the skill term remains a fixed addition per character level-up. Under the working baseline, both contributions diminish as the inherent stat increases. Do not carry the old numerical skill coefficients into the new formula without retuning. With zero skill contribution, both formulas give the same result.
 
 ### Skill Permanence & The Veteran Advantage
 Skill levels earned in combat are permanent. The `accumulated_skill_bonus` granted by an earned skill is permanently added to the character's growth pool, **even if they unequip the weapon or switch to a different skill** (including Unarmed/Fists).
-- **Weighted Split:** The bonus is split by the skill's Growth Split. If Sword scales 70 STR / 30 DEX, earning Sword Level 10 grants a permanent +0.035 STR and +0.015 DEX per level-up.
+- **Weighted Split:** Sword's training contribution is split 70 STR / 30 DEX; other skills use their canonical splits. Its numerical strength remains open. **Earlier-formula reference only:** Sword Level 10 formerly granted a permanent +0.035 STR and +0.015 DEX per character level-up under the additive-outside formula. Those are not calibrated numerator contributions for the working baseline.
 - **Earned vs. Bought:** To prevent meta-gaming (e.g., buying throwaway skills just to boost growth rates), **Hub Catch-Up Training does NOT grant the permanent `accumulated_skill_bonus`.** Bought levels grant proficiency benefits and reveal threshold abilities; ability purchases still use Skill Points unless explicitly granted. They do not alter the character's innate, long-term biological growth curve. Permanent growth bonuses come from combat-earned skill levels.
 - **Deferred:** A reset or respec mechanic interacting with earned vs. bought skill levels may be explored in a future design pass.
 
