@@ -136,7 +136,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Skill|Skills & Proficiencies]]:** Progression owned by a character or the player. Character skills train weapon types, support stances, armor types, magic schools, or utility disciplines. Player-owned Salvaging and Cartography have separate progression rules and meta progression passives.
 
-- **[[Skill Points|Abilities & Spells]]:** General-use ability-purchase currency within each owner's pool, previously called Ability Points. Characters, the player, and Hub crafting owners do not share points. Threshold choices determine learning order rather than permanently excluding abilities; income rates and costs remain open.
+- **[[Skill Points|Abilities & Spells]]:** General-use ability-purchase currency within each owner's pool, previously called Ability Points. Character reward draft: completed qualifying skill-level XP cost / shared XP-per-point constant, with fractional credit carried per owner and whole points awarded on level-up. Requires testing; eligibility exceptions, player/Hub income, and final costs remain open. Owners do not share points, and purchases do not gate further skill XP.
 
 - **[[Skill XP Per Action|Skill XP]]:** Each qualifying action produces an XP budget distributed to eligible skills. Weapon/support XP uses equipped-hand shares and conserves the total budget. This replaces the old end-of-encounter Skill XP Pool.
 

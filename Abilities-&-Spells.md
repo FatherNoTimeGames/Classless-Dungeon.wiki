@@ -35,9 +35,31 @@ Abilities are acquired through discovery and deliberate purchases. Skill Points 
 
 - Skill Points are **general-use per owner**: an owner can spend their pool across their own skills rather than maintaining a currency for each skill.
 - Each character has a separate pool. One character cannot spend another character's points. Player-owned skills use the player's pool; Hub crafting skill purchases use the relevant NPC owner's pool. Points are not shared across these owners.
-- Characters earn Skill Points on leveling up. Point sources for player and Hub progression, earning rates, and purchase costs remain open.
+- Character Skill Point rewards use the draft skill-level-up scale below. Eligibility for starting, bought, and idle-trained levels remains open; player and Hub point sources need their own specification. No additional general-character-level point award is selected here.
 - Learning an available ability or purchasing an upgrade costs Skill Points, except for explicitly granted starting abilities. Purchases encourage reading tooltips and weighing options.
 - The rate of point income relative to ability availability is **not determined**. Universal learnability does not yet specify how quickly an owner can afford all available abilities.
+
+### Draft Skill Point Reward Scale — Requires Testing
+
+**Status: DRAFT FOR TESTING.** Scale the point credit for a qualifying skill level-up in proportion to that level's XP cost. A flat one-point-per-level reward favors cheaper early levels for equal completed-level XP investment; it is retained as design history, not a competing baseline that must be vindicated or retested before changing it.
+
+```text
+point_credit = completed_level_xp_cost / xp_per_skill_point
+available_credit = owner_point_remainder + point_credit
+skill_points_awarded = floor(available_credit)
+owner_point_remainder = available_credit - skill_points_awarded
+```
+
+- `completed_level_xp_cost` is the incremental XP requirement for the transition just completed, not cumulative lifetime XP and not the character's general level. Use the skill XP actually allocated after hand/armor sharing; do not credit every recipient with the original unsplit action budget. If one award crosses multiple levels, account for each completed transition once and retain overflow XP in the skill.
+- `xp_per_skill_point` is a shared tuning constant for character skills, initially equal to the common XP cost of Skill Level 1 → 2. This makes that first qualifying transition worth **1 point**. Do not use a separate divisor per skill or introduce separate weapon XP-cost curves.
+- `owner_point_remainder` starts at 0 and retains fractional credit in the same owner's general-use pool across their skills. Only whole points are spendable. Never round each level independently, discard fractions when switching skills, or share credit between characters/player/Hub owners.
+- Point rewards occur on qualifying **skill level-ups**, not every XP-bearing action. Partial progress toward unfinished levels has not yet awarded points. Starting/free levels do not automatically qualify under this draft; eligibility for those, bought levels, and idle training remains explicitly unresolved.
+- Earlier abilities generally cost fewer points and later abilities generally cost more. The initial purchase test uses **1 point per Level 2 ability** so the first point offers either member of its pair. Later prices and total affordability remain tuning work. Availability thresholds still apply; buying an ability is not required for further skill XP or levels.
+- This draft scales **spendable Skill Points only**. Permanent skill-driven stat-growth contributions remain an agreed separate mechanic; their coefficients and level-reward scale are not automatically set by this formula.
+
+**Illustration only:** If the first transition costs 100 XP, use 100 XP per point. Four completed transitions costing 100 XP each award 4 points in total; one completed transition costing 400 XP awards 4 points. A 150-XP transition grants 1.5 point credit; carrying the fraction across two such transitions awards 3 whole points in total, not 2. These are demonstration values, not an authored XP curve.
+
+**Mathematical scope:** Starting from zero credit, total points equal `floor(sum(completed qualifying level costs) / xp_per_skill_point)`. This removes the flat-reward advantage for equal XP represented by completed levels. It does not guarantee equal point availability at every moment for equal total action XP: a specialist may have more XP tied up in an unfinished expensive level. It also does not balance unresolved melee/magic XP generation or ability prices by itself. See [[Tuning & Validation]] for planned checks.
 
 ## Mid-Run Leveling
 

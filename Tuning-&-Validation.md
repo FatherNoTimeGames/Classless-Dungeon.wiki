@@ -20,6 +20,18 @@ This page owns reference builds, pacing targets, upgrade feel, headroom audits, 
 
 ## Tuning Protocol
 
+### Skill Point Reward Draft — Planned Validation
+
+The proportional completed-level reward formula in [[Abilities & Spells]] is a **draft requiring testing**, not a validated progression curve. A flat reward per level structurally favors cheap levels; no test is needed to establish that arithmetic. Validate the replacement against these goals:
+
+- **Equal completed-level XP:** Specialist and hybrid distributions with equal qualifying XP represented by completed levels should award equal total point credit. Fractional carry must preserve this across skill switches, level boundaries, save/load, and multi-level XP awards; retain overflow XP without duplicating level rewards.
+- **Reward timing:** Also compare equal total allocated XP including unfinished levels. Measure how much point access is delayed by expensive specialist levels, and whether mission pacing leaves acceptable gaps between purchases. The formula guarantees completed-cost proportionality, not identical availability at every moment.
+- **Meaningful purchases:** Test the first Level 2 pair at 1 point per ability, increasing later prices, specialists reaching advanced thresholds, and hybrids revealing broader options. Check point income against total ability costs and the requirement that all abilities remain learnable. Do not gate further skill XP behind purchases.
+- **XP sources and eligibility:** Compare normalized auto-attack/activated-action rates and hand/armor allocations; magic routing still needs definition. Verify there is no duplicated original action budget. Starting, bought, and idle-trained levels need explicit point eligibility before their rewards can be tested. Player and Hub owners require separate progression calibration.
+- **Growth separation:** Assess permanent stat-growth contributions separately. They are automatic and persistent, but their numerical strength and dependence on level cost remain open; proportional spendable points alone do not resolve specialist/hybrid stat-growth balance.
+
+### General Tuning Protocol
+
 - All constants on this page live in an exported, hot-reloadable `TuningConfig` resource per [[Coding Principles]]. No hardcoded values in gameplay scripts.
 - Calibration scenarios: trash pack, miniboss, and boss encounters, run against level 10 / 30 / 50 reference parties/builds (dodge tank, INT burst caster, WIS sustain support). Establish Normal with expected equipment/skill development, then compare Easy/Hard challenge and rewards. Test differing permanent growth, equipment strengths, party level spreads, and newly recruited members.
 - Any change to this page requires either playtest evidence from those scenarios or explicit co-designer agreement.
