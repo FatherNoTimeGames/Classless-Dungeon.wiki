@@ -126,7 +126,7 @@ With all five slots equipped, there are **7 shares**. Add the shares belonging t
 - **No type-specific XP bonuses.** Casting, dealing damage, dodging, taking hits, or holding threat do not favor one armor type's training rate.
 - **No additional defensive-practice award.** Receiving a hit, dodging an incoming attack, or holding highest threat does not independently award extra armor XP.
 
-Exact useful-effect tests for support/utility actions and the combined rate from auto-attacks plus activated abilities remain authoring/tuning work. Coverage-based armor mastery benefits are a separate matter from XP allocation; see [[Armor Data Model]].
+Exact useful-effect tests for support/utility actions and the combined rate from auto-attacks plus activated abilities remain authoring/tuning work. Armor mastery benefits use the same coverage weights but remain distinct from XP awards; see [[Armor Data Model]].
 
 ## Progression and Feedback
 
@@ -138,7 +138,7 @@ Exact useful-effect tests for support/utility actions and the combined rate from
 
 ## Remaining Allocation Work
 
-- Tune the small armor budget and define empty-slot handling, useful-effect tests, combined action rates, and capped-skill behavior. The role-neutral rule, 2/2/1/1/1 XP weights, and exclusion of type-specific/defensive bonuses are agreed. Exact coverage-based mastery formulas remain separate work; see E05/E14 in [[Open Questions]].
+- Tune the small armor budget and define empty-slot handling, useful-effect tests, combined action rates, and capped-skill behavior. The role-neutral rule, 2/2/1/1/1 XP weights, and exclusion of type-specific/defensive bonuses are agreed. Mastery uses matching coverage weights; numerical strength and partial-suit handling remain separate work; see E05/E14 in [[Open Questions]].
 - Implement the agreed role-separated tag/Inspector authoring approach; exact schema names, requirements syntax, and validation remain to be specified.
 - Specify Shield/Focus and other hand configurations not covered by the confirmed examples.
 - Define XP events and allocation for Magic and Utility skills, including their relationship to other action budgets.

@@ -95,7 +95,7 @@ When an incoming attack successfully bypasses a target's Dodge (Avoidance), it i
   - `Unblockable`: ignores Block (typically telegraphed boss heavy attacks).
   - `Unavoidable`: ignores Dodge, Parry, and Block; resolves directly against mitigation. Ground-targeted AoE effects are inherently Unavoidable.
 - **Armor (Physical Mitigation):** Applied after avoidance rolls. Governed by equipped Armor pieces and **Heavy Armor proficiency**.
-  - *Reference formula:* `(Total Armor Rating / 2) + (Heavy Armor Skill Level × 0.5)`. Cap: 75%. Automatic armor mastery benefits will depend on equipped coverage; this formula awaits that definition in [[Armor Data Model]]. The Light Armor Dodge and armor Anti-Crit terms likewise require that coverage rule.
+  - *Full five-slot formula:* `(Total Armor Rating / 2) + (Heavy Armor Skill Level × 0.5 × Heavy coverage shares / 7)`. Cap: 75%. Mastery and XP use matching weights: Chest/Legs 2 each, Head/Hands/Boots 1 each. Apply the same coverage principle to Light Armor Dodge and each type's armor Anti-Crit term. Numerical coefficients remain provisional; partial-suit handling is deferred. See [[Armor Data Model]].
   - *Effect:* Reduces incoming Physical damage (Slash, Pierce, Blunt) by the calculated percentage.
 - **Magic Resistance (Magical Mitigation):** Applied against magical damage, including elemental types (Fire, Frost, Lightning, Holy, Nature, Dark) and generic magic effects with no specific element.
   - *Blanket Mitigation:* Governed by **WIS** (`WIS × 1.5`, Cap 40%). Applies to all elemental damage types.

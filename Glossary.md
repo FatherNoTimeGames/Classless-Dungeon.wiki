@@ -10,7 +10,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Affix Block|Affixes & Modularity]]:** Reusable, authored component attached to item shells. Provides stat bonuses, damage modifiers, status effects.
 
-- **[[Anti-Crit|Derived Stats]]:** Defensive stat reducing incoming critical strike chance. Granted by armor mastery skills (0.25% per level reference); exact equipped-coverage application remains open.
+- **[[Anti-Crit|Derived Stats]]:** Defensive stat reducing incoming critical strike chance. Granted by armor mastery skills (0.25% per level reference); equipped coverage uses the same weights as armor XP, with numerical strength and partial-suit handling still open.
 
 - **[[Armor Rating|Armor Data Model]]:** Flat value from equipped armor contributing to physical damage mitigation.
 
@@ -32,7 +32,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[CC Threshold|Enemy Behavior]]:** Meter filling when CC effects land on elites/bosses. At 100 points, enemy Staggers.
 
-- **[[Coverage Weight|Gear Slots & Silhouette]]:** Armor XP allocation weight: Chest/Legs 2 shares each; Head/Hands/Boots 1 each. Qualifying combat actions generate a small role-neutral budget, with no type-specific or additional defensive award. Mastery benefits also depend on coverage, but their exact formula is separate and remains open.
+- **[[Coverage Weight|Gear Slots & Silhouette]]:** Armor XP allocation weight: Chest/Legs 2 shares each; Head/Hands/Boots 1 each. Qualifying combat actions generate a small role-neutral budget, with no type-specific or additional defensive award. Mastery benefits use the same weights; for a full five-slot loadout, each type grants its coverage shares / 7 of its reference skill-level benefit. Numerical strength and partial-suit handling remain open.
 
 - **[[Crafting Scraps|Hub Economy & Crafting]]:** Generic crafting currency obtained by salvaging unwanted items.
 

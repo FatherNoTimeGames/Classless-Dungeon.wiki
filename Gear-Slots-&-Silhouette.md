@@ -2,7 +2,7 @@
 
 # Gear Slots & Silhouette
 
-> **Design status:** Armor XP uses a small, role-neutral budget from qualifying combat actions and the coverage weights below. Armor mastery benefits will also depend on equipped coverage; their exact formula and values remain open. See [[Skill XP]] and [[Open Questions]].
+> **Design status:** Armor XP uses a small, role-neutral budget from qualifying combat actions and the coverage weights below. Armor mastery benefits use the same coverage weights as XP; numerical strength and partial-suit handling remain open. See [[Skill XP]] and [[Open Questions]].
 
 Characters equip items across **9 slots**: 5 Armor, 2 Weapon, and 2 Jewelry. The silhouette is intentionally lean to preserve the Relative Delta Rule (see [[Tuning & Validation]]) and to keep the controller-first character sheet navigable.
 
@@ -16,7 +16,7 @@ Characters equip items across **9 slots**: 5 Armor, 2 Weapon, and 2 Jewelry. The
 | Hands | Minor (1 XP share) | |
 | Boots | Minor (1 XP share) | |
 
-These weights divide the armor XP budget: Chest and Legs contribute 2 shares each; Head, Hands, and Boots contribute 1 each. With all five slots equipped, 4 Heavy pieces plus a Light helmet give 6 Heavy shares and 1 Light share: **6/7 Heavy and 1/7 Light**. The same role-neutral rule applies to qualifying combat actions without type-specific or additional defensive-practice awards. Smaller shares slow cross-training. Armor mastery benefits also depend on equipped coverage, but their exact formula is not determined by the XP fractions. See [[Skill XP]] and [[Open Questions]].
+These weights divide the armor XP budget: Chest and Legs contribute 2 shares each; Head, Hands, and Boots contribute 1 each. With all five slots equipped, 4 Heavy pieces plus a Light helmet give 6 Heavy shares and 1 Light share: **6/7 Heavy and 1/7 Light**. The same role-neutral rule applies to qualifying combat actions without type-specific or additional defensive-practice awards. Smaller shares slow cross-training. Armor mastery uses the same coverage weights: with all five slots equipped, each type grants its coverage shares / 7 of its reference skill-level benefit. See [[Skill XP]] and [[Open Questions]].
 
 ## Weapon Slots (2)
 
@@ -53,4 +53,4 @@ Every item is authored from a base — a thematic family such as Iron, Steel, Sh
 Balance risks:
 
 - Families reintroduce a mild collection vector. This is acceptable because families are common and their bonuses supplement rather than determine builds. Watch for chase-feel in playtest.
-- Set bonuses can compound with armor mastery benefits. Keep the small-sizing guardrail so hybrids remain viable. Armor-type mastery (Heavy/Medium/Light) and family set bonuses are distinct: mastery benefits depend on equipped type coverage, while set thresholds count matching family pieces. The mastery formula remains open; XP training is role-neutral.
+- Set bonuses can compound with armor mastery benefits. Keep the small-sizing guardrail so hybrids remain viable. Armor-type mastery (Heavy/Medium/Light) and family set bonuses are distinct: mastery benefits depend on equipped type coverage, while set thresholds count matching family pieces. Mastery and XP use matching coverage weights; numerical strength remains tunable and XP training is role-neutral.

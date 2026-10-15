@@ -4,7 +4,7 @@
 
 This page defines character proficiencies and distinguishes them from player-owned skills. A character skill represents foundational training in a weapon type, support stance, armor type, magic school, or utility discipline (full catalog: [[Skill List]]). Character skills level through use, grant combat benefits, and feed permanent stat growth via `accumulated_skill_bonus` (see [[Core Stats & Progression]]).
 
-**Terminology:** Proficiency means mastery through skill level, not another progression resource or a requirement to equip acquired gear. Automatic armor mastery benefits depend on equipped armor-type coverage; the exact counting rule and values remain open in [[Armor Data Model]]. This is separate from permanent stat growth already earned through skills. Armor XP uses the role-neutral, weighted per-action rule in [[Skill XP]].
+**Terminology:** Proficiency means mastery through skill level, not another progression resource or a requirement to equip acquired gear. Automatic armor mastery benefits use the same equipped-coverage weights as armor XP; numerical strength and partial-suit handling remain open in [[Armor Data Model]]. This is separate from permanent stat growth already earned through skills. Armor XP uses the role-neutral, weighted per-action rule in [[Skill XP]].
 
 ## Skill Ownership
 

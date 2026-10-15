@@ -8,6 +8,8 @@ This page consolidates existing open work and editorial findings. A finding iden
 
 **Documentation workflow:** Keep active design discussion in the conversation. Reread the relevant current documentation before recommending rules. Consolidate settled decisions when a topic is ready or the user requests a checkpoint; do not repeatedly rewrite active topics with provisional recommendations. Deferred questions may be recorded here.
 
+**Review cadence:** Check changed pages and their direct dependencies on each wiki commit. Perform a full wiki consistency and preservation audit every 10 wiki commits, or sooner after a major reorganization or when requested. Compare against Git history and the previous audit checkpoint; review coverage, lost information, contradictions, and readability. The latest full audit checkpoint is `2f5a890`; count subsequent wiki commits from that checkpoint rather than rewriting a counter on every commit.
+
 ### E02 — T0 Sources and V1 Salvage — Partially Resolved
 
 **Resolved portion — provisional baseline:** T0 equipment comes from crafting and vendors; higher-level [[Salvaging]] is also intended to recover T0 shells from composed gear. Ordinary enemy and chest equipment drops begin at T1. Source restrictions and recovery thresholds remain open to tuning. See [[Loot Generation]] and [[Hub Economy & Crafting]].
@@ -30,7 +32,7 @@ This page consolidates existing open work and editorial findings. A finding iden
 
 **Resolution:** Chest and Legs contribute 2 armor XP shares each; Head, Hands, and Boots contribute 1 each. A fully equipped character has 7 shares (1+2+2+1+1). A Light helmet with the other four pieces Heavy receives 1/7 Light and 6/7 Heavy of the qualifying action's small, role-neutral armor XP budget. The former 8/9 and 1/9 were arithmetic errors, not a separate nine-share design.
 
-**Alternative not selected:** Equal one-share-per-piece allocation would give 4/5 Heavy and 1/5 Light in that example. The weighted option is now selected. Coverage expresses armor commitment and supports mixed training. Empty-slot handling and the exact coverage-based mastery benefit formula remain open under E14; XP fractions do not settle those decisions.
+**Alternative not selected:** Equal one-share-per-piece allocation would give 4/5 Heavy and 1/5 Light in that example. The weighted option is now selected for both XP allocation and armor mastery benefits. Coverage expresses armor commitment and supports mixed training. Empty-slot handling and numerical mastery strength remain open under E14.
 
 **Source pages:** `Gear-Slots-&-Silhouette.md`, `Armor-Data-Model.md`.
 
@@ -96,7 +98,7 @@ Strong Strike still grants weapon-only XP, while the general provisional hand-sh
 
 **Retired brainstorm:** Heavy/Medium XP bonuses for taking hits (more for Heavy), Light bonuses for dodges/spells, Medium bonuses for attacks, and all worn types for highest threat were considered. These bonuses are not part of the adopted role-neutral system; armor types are not assigned to combat roles by XP triggers.
 
-**Mastery direction agreed; exact formula open:** Proficiency means skill mastery. Automatic armor skill bonuses depend on equipped armor-type coverage and should describe that condition explicitly, such as "Increase X for every Y [armor type] equipped." Decide whether benefits count each piece equally or reuse XP coverage weights, then define per-coverage values and partial-suit behavior. Keep existing per-skill numeric formulas as references until this is specified. The Heavy proficiency formula adds mitigation percentage points, despite older Armor Rating wording; do not implement both as separate bonuses. Earned permanent stat growth is separate and remains permanent; coverage requirements for purchased abilities need explicit authoring. Family set bonuses already use 2/3/4 matching-family pieces, cap at four, and remain worth less than one Major block swap. They are distinct from Heavy/Medium/Light mastery benefits. Magic and utility XP routing also remain open.
+**Mastery baseline agreed, open to tuning:** Proficiency means skill mastery. Automatic armor skill bonuses use the same 2/2/1/1/1 coverage weights as XP. For a full five-slot loadout, multiply each type's reference mastery benefit at its own skill level by that type's coverage shares / 7. Four Heavy pieces plus a Light helmet therefore grant 6/7 of the Heavy benefit and 1/7 of the Light benefit. Tooltips must state the coverage condition and that Chest/Legs count twice. Numerical benefit strength and partial-suit behavior remain tuning/implementation work. The Heavy proficiency term adds mitigation percentage points, despite older Armor Rating wording; do not implement both as separate bonuses. Earned permanent stat growth is separate and remains permanent; coverage requirements for purchased abilities need explicit authoring. Family set bonuses already use 2/3/4 matching-family pieces, cap at four, and remain worth less than one Major block swap. They are distinct from Heavy/Medium/Light mastery benefits. Magic and utility XP routing also remain open.
 
 **Source pages:** `Skills-&-Proficiencies.md`, `Armor-Data-Model.md`, `Gear-Slots-&-Silhouette.md`, `Glossary.md`.
 

@@ -6,7 +6,7 @@
 
 Derived combat and resource values use Effective Stats and relevant proficiencies. Numeric conversions and caps are provisional tuning baselines; exceptions and conflicts remain explicit.
 
-Automatic armor proficiency benefits will depend on equipped armor-type coverage. The exact counting rule and per-coverage values are not yet defined. The Light Dodge and armor Anti-Crit entries below preserve numeric per-skill reference baselines pending that formula; they are not complete mixed-armor calculations or grants of full benefit from one piece. See [[Armor Data Model]] and [[Open Questions]].
+Automatic armor proficiency benefits use the same coverage weights as XP: Chest/Legs 2 each, Head/Hands/Boots 1 each. With all five slots equipped, multiply each type's reference skill-level benefit by its coverage shares / 7. The Light Dodge and armor Anti-Crit entries below are those reference baselines, not full bonuses from one piece. Sum the coverage-scaled Anti-Crit contributions of the equipped types. Numerical coefficients and partial-suit handling remain open to tuning/definition. See [[Armor Data Model]] and [[Open Questions]].
 
 ## Derived Stat Conversions
 

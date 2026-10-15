@@ -2,7 +2,7 @@
 
 # Armor Data Model
 
-> **Design status:** Armor XP uses a small, role-neutral budget from qualifying combat actions, split by the agreed 2/2/1/1/1 slot weights. Automatic armor mastery benefits will depend on equipped coverage. Their exact coverage formula and numerical values remain open; existing per-skill formulas below are reference baselines awaiting that definition. See [[Skill XP]] and [[Open Questions]].
+> **Design status:** Armor XP and automatic armor mastery benefits use matching 2/2/1/1/1 slot coverage weights as the current baseline, open to tuning. XP comes from a small, role-neutral budget for qualifying combat actions. Numerical awards/benefit strength and empty-slot handling remain open. See [[Skill XP]] and [[Open Questions]].
 
 This page defines the authored properties of every armor item. Armor is the primary source of physical mitigation and the vehicle for Armor Skill proficiency growth. All values below are **provisional starting points** for prototype tuning and live in `TuningConfig` per [[Derived Stats]].
 
@@ -18,17 +18,19 @@ Every armor item carries the following authored fields:
 
 ## Mitigation Formula
 
-The existing formula is retained as a numerical reference. Applying the agreed coverage-based mastery direction requires a further formula decision; do not treat it as a complete mixed-armor calculation.
+The existing unweighted formula is retained as a numerical reference:
 
 ```
 Physical Mitigation % = (Total Armor Rating / 2) + (Heavy Armor Skill Level × 0.5)
 ```
 
+**Coverage application:** For a full five-slot loadout, each type's automatic mastery benefit equals its reference benefit at that skill level multiplied by its equipped coverage shares / 7. Chest and Legs count 2 each; Head, Hands, and Boots count 1 each. Thus the Heavy term above becomes `Heavy Armor Skill Level × 0.5 × Heavy coverage shares / 7`. This scales only the mastery term, not the Armor Rating supplied by gear. Apply the same coverage principle to Medium Health, Light Dodge, and each type's Anti-Crit contribution. Numerical coefficients remain provisional; partial-suit behavior is deferred.
+
 - Cap: 75%.
 - `Total Armor Rating` is the sum of Armor Rating from all 5 equipped armor pieces plus any flat Armor Rating bonuses from affixes, buffs, or abilities (e.g., Fortify's +40).
 - The Heavy Armor Skill Level term represents mastery: a trained character benefits more from equipped Heavy armor than an untrained character wearing the same pieces. This is not a minimum proficiency requirement to equip gear.
-- Medium Armor grants scaling Maximum Health (not Armor Rating). Light Armor grants scaling Evasion/Dodge (not Armor Rating). These are skill-level benefits, not inherent item bonuses. Skill level and equipped coverage together determine the benefit; the exact relationship remains to be defined.
-- **Units and mixed armor:** The formula above expresses the Heavy proficiency term as percentage points of mitigation, although older prose called it Armor Rating. Do not add a second flat Armor Rating bonus from that wording. Coverage-based mastery benefits are agreed in direction, including the armor skill bonuses to mitigation, Dodge, Health, and Anti-Crit. Whether benefits count pieces equally or reuse XP weights, their per-coverage values, and the treatment of partial suits remain open.
+- Medium Armor grants scaling Maximum Health (not Armor Rating). Light Armor grants scaling Evasion/Dodge (not Armor Rating). These are skill-level benefits, not inherent item bonuses. Skill level determines the reference benefit; the matching XP/mastery coverage weights determine the equipped portion.
+- **Units and mixed armor:** The formula above expresses the Heavy proficiency term as percentage points of mitigation, although older prose called it Armor Rating. Do not add a second flat Armor Rating bonus from that wording. Mitigation, Dodge, Health, and Anti-Crit mastery benefits all use the matching coverage weights. Numerical strength and partial-suit handling remain open.
 - Mitigation **blocks** (see [[Affixes & Modularity]]) read in derived % and are added on top of the formula output, then clamped to 75% — they never back-solve into Armor Rating. The raw Total Armor Rating is surfaced transparently in the hover breakdown (see [[Combat Feedback]] → Derived-Stat Tooltips).
 
 ## What Armor Pieces Do NOT Carry (Inherently)
@@ -71,7 +73,7 @@ Using the exact midpoints of the listed provisional ranges, a full Heavy set tot
 
 ## Mixed-Set Example (Coverage Weight in Action)
 
-A character wears 4 Heavy pieces (Chest 22, Legs 17, Hands 8, Boots 8 = 55 AR) and 1 Light Helm (3 AR). Total Armor Rating = 58, giving 29% mitigation from gear before the unresolved mixed-armor mastery contribution. Under the agreed 2/2/1/1/1 XP weights, Heavy has 6 shares and Light has 1: **6/7 Heavy and 1/7 Light** of the qualifying action's armor XP budget. The former 8/9 and 1/9 were arithmetic errors. Mastery benefits also depend on equipped coverage, but their exact calculation remains open. Family set bonuses still cap at 4 matching pieces, so a fifth family piece adds no set threshold. Matching armor type alone does not establish matching family membership.
+A character wears 4 Heavy pieces (Chest 22, Legs 17, Hands 8, Boots 8 = 55 AR) and 1 Light Helm (3 AR). Total Armor Rating = 58, giving 29% mitigation from gear before mastery. Under the agreed 2/2/1/1/1 weights, Heavy has 6 shares and Light has 1: **6/7 Heavy and 1/7 Light** of the qualifying action's armor XP budget. The same fractions apply to each type's reference mastery benefit, evaluated at its respective skill level. The former 8/9 and 1/9 were arithmetic errors. Family set bonuses still cap at 4 matching pieces, so a fifth family piece adds no set threshold. Matching armor type alone does not establish matching family membership.
 
 ## Set Family Bonuses (Armor Only)
 
@@ -79,7 +81,7 @@ The `Set Family Tag` lights up a family's 2/3/4-piece bonuses when that many pie
 
 ## Armor Proficiencies & Anti-Crit
 
-Proficiency means skill mastery, not a separate progression resource. Automatic armor skill benefits depend on how much of the relevant armor type is equipped. Tooltips should state the per-equipped-coverage condition explicitly (for example, "Increase X for every Y [armor type] equipped") once the counting rule and values are chosen. This direction does not remove permanent stat growth already earned through skills; [[Core Stats & Progression]] still owns that growth. Any coverage conditions on purchased abilities must be authored explicitly rather than inferred from XP weights.
+Proficiency means skill mastery, not a separate progression resource. Automatic armor skill benefits use the same coverage weights as XP. Tooltips should state the per-equipped-coverage condition explicitly (for example, "Increase X per [armor type] coverage share; Chest and Legs count twice"), with values derived from the tuned reference benefit. This direction does not remove permanent stat growth already earned through skills; [[Core Stats & Progression]] still owns that growth. Any coverage conditions on purchased abilities must be authored explicitly rather than inferred from XP weights.
 
 Because VIT only governs Health, survivability and specialized mitigation are handled by a character's proficiency in their equipped armor type. All armor skills grant a scaling amount of **Anti-Crit** (Crit Reduction) to prevent specialized builds from being instantly deleted by critical strikes.
 
