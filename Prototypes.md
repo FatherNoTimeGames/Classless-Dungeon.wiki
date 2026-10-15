@@ -70,6 +70,14 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
 *   Full skill/ability expansion (V2 still relies heavily on the V1 skill matrix, plus a few new additions to test AI).
 *   Advanced crafting/reforge mechanics.
 
+### Idle Functionality Review Checkpoint
+
+Continue the main prototype sequence. Reconsider optional idle functionality during V2 once Tactical Directive-controlled combat, progression-based enemy generation, and the basic loot/equipment loop work together. This is a decision checkpoint, not a commitment to implement idle gameplay or build a separate game.
+
+Before that decision, use the ordinary prototypes and controlled tests to evaluate whether average party level predicts difficulty reliably across different skill histories, permanent growth, and equipment strengths. Answering that question does not depend on idle gameplay.
+
+At the checkpoint, assess whether idle functionality would provide enough testing, learning, and play value to justify its development cost, using the main game's existing modules and content data. Its scope and timing remain undecided until that review.
+
 ---
 
 ## V3 Prototype: Content, Polish & Endgame
