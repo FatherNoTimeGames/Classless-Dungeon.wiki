@@ -53,6 +53,11 @@ Skill levels earned in combat are permanent. The `accumulated_skill_bonus` grant
 - **Deferred:** A reset or respec mechanic interacting with earned vs. bought skill levels may be explored in a future design pass.
 
 ### New Hire Minimums
+
+**Recruit-generation direction:** Constrain total starting stats through a fixed budget or narrow total range, favoring different strengths over universally superior rolls. Exact totals and distribution are not selected. An ideal distribution for a particular build may still exist, but its advantage should not make late-game recruit hunting the expected progression path. Veterans retain their earned progression.
+
+The original numeric baseline below is retained pending reconciliation with the constrained-total rule; its minimum alone is not a complete generation specification and does not approve an all-maximum recruit.
+
 - **Stat Floor:** No `stat_base` can be generated lower than **3**.
 - **Stat Ceiling:** No `stat_base` can be generated higher than **10**.
 - **Total Pool Minimum:** The sum of all 7 `stat_base` values must be at least **28**.

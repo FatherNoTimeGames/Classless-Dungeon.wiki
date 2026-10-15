@@ -4,7 +4,7 @@
 
 **Status: STRUCTURE LOCKED.** Numeric block values, tier point costs, set sizes, and example effects are tuning candidates under the [[Tuning & Validation]] → Tuning Protocol. The **signature layer** — signature blocks, signature sets, and bespoke items — is locked in structure but **deferred from the V1 generator and prototype**. It remains a manually authored layer outside the generator pool.
 
-Items are handcrafted by snapping reusable **affix blocks** onto an item shell. Blocks tag abilities and damage sources by category so synergies emerge across skill lines (see [[Skills & Proficiencies]] → Cross-Category Synergies). There are no procedural RNG rolls and no drop-rate chase; the “modularity” lives in the design blocks, not in random number generators.
+Items are assembled from reusable **affix blocks** and an authored shell. Drops randomly select legal components; their values are fixed, without an extra random strength roll. Crafting deterministically produces the selected components/composition. Flat values, percentages, and mechanical effects are all supported. Blocks scope abilities and damage sources by category so synergies emerge across skill lines (see [[Skills & Proficiencies]] → Cross-Category Synergies). No drop-rate chase is intended.
 
 ## Affix Authoring Constraints
 
@@ -33,7 +33,7 @@ The following constraints apply to affix authoring.
 A block is a reusable `AffixBlock` Resource. Proposed Inspector field order:
 
 - `id` (StringName): Unique engine identifier.
-- `display_name` (String): Player-facing block name shown on the item tooltip, for example “Emberbrand.”
+- `display_name` (String): Player-facing label, for example “Emberbrand.” Plain stat modifiers use their effect text, such as “+4 Strength,” rather than requiring a decorative name. Internal IDs still distinguish authored variants.
 - `description` (String): Player-facing tooltip text. This uses natural language. Bracket notation in wiki examples is only documentation shorthand for UI bubbles.
 - `tooltip_terms` (Array[TooltipTerm Resource], optional): Maps visible words or phrases to engine tags.
   Example:
@@ -52,6 +52,14 @@ A block is a reusable `AffixBlock` Resource. Proposed Inspector field order:
 - `slot_restrictions` (Array[Enum: Any / Weapon / Off-Hand / Head / Chest / Legs / Hands / Boots / Amulet / Ring]): Which item slots may carry this block. This is an authored guardrail and is not a scope axis.
 
 **Magnitude is fixed per block, not scaled per item.** “+2 DEX” and “+5 DEX” are two distinct authored blocks. This keeps authoring WYSIWYG in the Inspector at the cost of a larger library. Mitigate by authoring only the magnitudes actually needed.
+
+## Stat Variant Progression
+
+Separate progression magnitude from block cost and equipment quality. A stronger stat variant appropriate to a later progression bracket can retain its Minor/Major cost. Quality determines composition budget; magnitude is tuned against expected stats at that progression. An unusually strong effect relative to its contemporaries still needs an appropriate power-budget class.
+
+When party progression advances a stat modifier from +2 to +4, the stronger variant replaces the weaker one in future eligible drops. Discovering the stronger recipe replaces the weaker recipe's crafting output. Existing equipment and already-crafted loose blocks keep their original values; neither discovery nor the drop transition upgrades owned items automatically. Exact thresholds and pool mappings remain to be authored. The example values are illustrative, not a selected stat progression curve.
+
+Straightforward stat recipe upgrades retain ingredient types; quantities remain tunable. Obsolete loose blocks can be recycled toward the new recipe through [[Salvaging]] with generous partial material recovery. Direct block upgrades are not adopted here.
 
 ## Per-Item Power Budget
 
@@ -121,6 +129,8 @@ The V1 prototype uses generator blocks only. The signature layer is deferred ent
 | **Keen Edge** | Minor | generator | — global | stat_add | “+2 DEX.” Slot-restricted to weapons. |
 | **Emberbrand** | Major | generator | skill: fire_magic | damage_mod | “Your `[Fire Magic]` abilities deal +12% damage.” |
 | **Warden’s Focus** | Major | generator | — global | mitigation_mod | “Magic damage taken −8%.” Slot-restricted to armor and jewelry. |
+
+Keen Edge remains the V1 authoring identifier; ordinary player-facing stat text is “+2 Dexterity.” It does not require a decorative stat-modifier name.
 
 These three exercise:
 

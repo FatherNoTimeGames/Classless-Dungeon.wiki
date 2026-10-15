@@ -2,7 +2,9 @@
 
 # Classless Characters
 
-Characters are blank-slate recruits without fixed classes. Equipment, learned abilities, and stat investment determine their roles. Long-term party management weighs further investment in veteran recruits against hiring and training high-potential recruits.
+Characters are blank-slate recruits without fixed classes. Equipment, learned abilities, and stat investment determine their roles. Establishing and refining the party is primarily an early/mid-game consideration; the game should emphasize developing that party rather than building an army or repeatedly replacing veterans. Late recruitment can remain an option without making recruitment optimization an expected endgame activity.
+
+Acquired equipment has no character-level, attribute, or proficiency equip gates. It helps newer recruits contribute while they develop their own skills and abilities; see [[Equipment & Build Synergy]].
 
 ## Direct Control & The Party
 

@@ -33,7 +33,7 @@ Stat growth is directly influenced by a character's active skill investments. Eq
 ## Weapon Types vs. Use Case
 
 Weapon proficiencies are split by **Weapon Type** (e.g., Sword, Axe, Club, Staff) and **Support Skill** (e.g., 1-Handed, 2-Handed, Dual Wield, Shield, Fencer).
-- A Greatsword requires proficiency in both *Sword* and *2-Handed*.
+- A Greatsword trains both *Sword* and *2-Handed*. These are proficiency tracks, not minimum skill requirements to equip it; see [[Equipment & Build Synergy]].
 - This allows a character who has mastered the *2-Handed* use case via Axes to easily swing a 2H Sword later, as they already possess the grip and stance training.
 - **Caster Weapons & Auto-Attack Delivery:** A weapon's type determines its auto-attack delivery and typical stat profile:
   - *Wand:* 1-Handed, ranged auto-attack, INT-scaling profile. The pure-caster sidearm.

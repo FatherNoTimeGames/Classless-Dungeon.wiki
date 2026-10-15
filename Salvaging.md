@@ -41,14 +41,28 @@ Define whether analysis occurs automatically during salvage or through a recover
 | Keep the shell | Recover the item's unmodified T0 shell, retaining its authored weapon/armor properties and applicable family tag without affix blocks. | Higher-level progression direction; unlock threshold open. |
 | Extract blocks | Recover affix blocks for later item composition. | Higher-level progression direction; eligibility and unlock thresholds open. |
 | Keep shell and extract blocks | Recover both kinds of components when the available options permit it. | Intended possibility; combined recovery rules open. |
+| Recycle a loose block | Recover a generous partial amount of its material value toward crafting, including a stronger stat recipe. | Recovery direction agreed; exact outputs, rates, and unlock thresholds remain open. |
 
 Recovery processes the source item once; retained components and scrap outputs must be accounted for in that operation. Exact combinations, quantities, recovery guarantees/chances, and treatment of unselected components remain to be designed. Basic salvage returns generic scraps rather than specific Expedition Materials.
 
 Higher-level shell recovery adds a derived T0 source: a dropped composed item can become a recovered T0 shell. Ordinary enemy and chest equipment drops still begin at T1 under the provisional source baseline.
 
+### Material Recovery and Crafted Sources
+
+- Crafted equipment and crafted loose blocks can be recycled, but grant **no Salvaging XP**.
+- Material recovery is generous but partial. Repeated crafting and recycling must consume materials overall; do not fully refund a recipe or create a material profit through recovery, extraction, composition, or cost-reduction interactions.
+- Recovering recipe ingredients is a distinct capability from basic gear salvage's generic Scraps. Exact eligibility, outputs, and unlocks remain open; this does not silently convert all basic gear salvage into specific Expedition Materials.
+- Base an obsolete block's return on that block's own material value, not the newer recipe's value. Show the expected return before processing; exact amounts and rounding remain tuning work.
+- Materials remain ordinary materials. No salvaged-material tag, separate currency, or resource-provenance system is adopted.
+- Non-crafted qualifying sources retain the per-source-item XP baseline below. Item-origin eligibility for extracted/recomposed sources must preserve that baseline and the crafted-source exclusion; detailed implementation remains open.
+
+This supports recycling old +2 blocks after a +4 recipe replaces them without upgrading owned components automatically. No separate direct block-upgrade system is selected.
+
 ## Progression and Open Work
 
 **XP source:** Salvaging XP is earned through salvaging itself. It does not require or interact with character training.
+
+**Eligibility exception:** Crafted items and crafted blocks award zero Salvaging XP even when recovery succeeds. Partial material loss also prevents cost-free repetition for crafter XP; crafting XP rules otherwise remain unchanged.
 
 ### Per-Source-Item XP — Provisional Baseline
 
@@ -64,6 +78,7 @@ batch_salvaging_xp = sum(salvaging_xp_for_source_item(item) for each qualifying 
 **Progression direction:** Favor clear recovery capabilities and predictable outcomes over numerous small percentage bonuses. Basic salvage should be quick, with advanced recovery available when wanted. Detailed output rules remain open.
 
 - Define qualifying salvage events, XP awards, the leveling curve, and any level cap independently of character skill growth and Hand Share XP.
+- Define generous partial recovery rates/rounding and recipe-ingredient recovery unlocks; ensure combined recovery outputs retain a net crafting cost. Crafted-source XP exclusion is agreed.
 - Set recovery unlock thresholds and item-tier requirements.
 - Define recovery of Minor, Major, and Signature blocks, and whether extracted blocks require recipes for later use.
 - Define analysis triggers, recipe-discovery granularity, thresholds, and repeat-item discovery rules.

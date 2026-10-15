@@ -126,7 +126,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## S
 
-- **[[Salvaging|Salvaging]]:** Player-owned Hub/between-fights inventory skill for scraps, component recovery, and primary recipe discovery through integrated analysis. Provisional XP is awarded per source item, equally for individual/batch processing. No direct battle use or character-training interaction. Numeric rewards and recovery/discovery rules remain open.
+- **[[Salvaging|Salvaging]]:** Player-owned Hub/between-fights inventory skill for scraps, component recovery/recycling, and primary recipe discovery through analysis. Crafted items/blocks grant no Salvaging XP; qualifying sources use the provisional per-item budget equally in batches or individually. Recovery is generous but partial, with values/unlocks open. No direct battle use or character-training interaction.
 
 - **[[Set Family|Gear Slots & Silhouette]]:** Thematic family tag on armor base shells. Wearing 2/3/4 pieces activates set bonuses.
 

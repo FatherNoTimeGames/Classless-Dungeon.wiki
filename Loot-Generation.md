@@ -104,6 +104,12 @@ When the player revisits a zone at a higher level, the gear must still be releva
 - The number of variants per family and their level brackets are content-authoring decisions, not system rules. They live in the zone loot pools.
 - **Item levels** (the exact numeric scaling of base shells across brackets) are parked pending [[Enemy Overview]], which will define the enemy damage/health curve that gear must keep pace with.
 
+## Stat Modifier Variants
+
+Stat magnitudes can advance through authored progression variants while retaining their Minor/Major budget class. Once progression introduces the stronger standard variant, weaker counterparts leave future eligible drops rather than remaining equivalent-cost alternatives. The +2-to-+4 Strength example illustrates the rule without choosing numeric brackets.
+
+Recipe progression is separate from drop availability: unlocking the stronger recipe replaces the weaker crafting output. Neither transition changes already-owned gear or loose blocks. Plain stat labels communicate their values without decorative names. [[Affixes & Modularity]] owns the magnitude/budget distinction; [[Hub Economy & Crafting]] owns recipe replacement and [[Salvaging]] owns partial recycling.
+
 ## Set Family Drops
 
 Set families are an armor-only phenomenon (see [[Gear Slots & Silhouette]] → Set Bonuses via Base Families).

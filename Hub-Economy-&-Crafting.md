@@ -33,6 +33,7 @@ Unwanted composed items (T1–T5) can be broken down into **Crafting Scraps**, a
 - The scrap yield is tier-based (e.g., T1 = 5 scraps, T3 = 30 scraps, T5 = 100 scraps). Exact values are tuning candidates.
 - Basic salvage returns generic scraps rather than specific Expedition Materials. Higher Salvaging levels are intended to unlock retaining the T0 shell and/or extracting affix blocks for later composition. Exact outputs and recovery thresholds remain open in [[Salvaging]].
 - T0 base shells can also be salvaged, but their yield is low (they are already nearly raw materials).
+- Obsolete loose blocks can be recycled with generous partial material recovery toward newer recipes. Crafted items/blocks grant no Salvaging XP, and recovery must leave a net material cost to repeated crafting. No salvaged-material tag or separate material currency is required. Exact rates and eligibility for recipe-ingredient recovery are owned by [[Salvaging]].
 
 ### Expedition Materials
 
@@ -51,6 +52,12 @@ Recipes unlock crafting knowledge. Item analysis integrated into [[Salvaging]] i
 - Discovering or buying a recipe does not craft the item. The player still needs Crafting Scraps, Expedition Materials, and the appropriate NPC crafting capability.
 - Gold remains a progression currency through recipes and other Hub purchases; Expedition Materials and salvage outputs supply crafting inputs. Seeing an Encyclopedia entry does not itself unlock a recipe.
 - Recipe prices scale with block tier and complexity. Exact prices are tuning candidates.
+
+### Improving Stat Recipes
+
+A stronger stat-modifier recipe replaces the weaker recipe output when unlocked and craftable. For example, the Strength recipe advances from +2 to +4 without retaining two redundant normal crafting entries. Straightforward stat upgrades retain ingredient types; quantities remain tunable. Distinct effect recipes and equipment families can still require their own materials.
+
+Existing equipment and previously crafted loose blocks do not change. Recycle obsolete blocks through [[Salvaging]] for a generous partial contribution toward new crafting. Recipe replacement does not grant a free equipment upgrade. Stronger progression variants can retain their block cost; quality/composition budget is a separate axis. See [[Affixes & Modularity]].
 
 ## Hub Crafting (Deterministic Composition)
 

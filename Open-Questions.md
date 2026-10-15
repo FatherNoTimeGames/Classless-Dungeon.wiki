@@ -16,21 +16,15 @@ This page consolidates existing open work and editorial findings. A finding iden
 
 **Salvaging direction:** The player owns the skill independently of party characters and Hub crafter NPCs. It is available in the Hub and between fights during dungeon runs; active and paused combat use are excluded. It has no direct battle use or consequence and no interaction with character training. Abilities are meta progression passives, with higher-level shell retention and/or block extraction intended. The earlier Hub-only restriction is superseded.
 
-**XP and progression:** Per-source-item XP is the provisional baseline: individual and batch processing give equal totals, and multiple recovered outputs or analysis within one item's operation do not multiply its XP. Progression should favor clear recovery capabilities and predictable outcomes, while keeping basic inventory cleanup quick and advanced recovery optional. Item analysis is integrated into Salvaging as the primary crafting-recipe discovery route.
+**XP and progression:** Per-source-item XP is the provisional baseline for qualifying non-crafted sources: individual and batch processing give equal totals, and multiple recovered outputs or analysis within one item's operation do not multiply its XP. Crafted items/blocks grant no Salvaging XP. Generous partial recovery leaves a net material cost to repeated crafting without tagging salvaged materials. Progression should favor clear recovery capabilities and predictable outcomes, while keeping basic inventory cleanup quick and advanced recovery optional. Item analysis is integrated into Salvaging as the primary crafting-recipe discovery route.
 
 **Resolved prototype scope:** V1 tests item destruction and scrap output through a debug operation. V2 introduces player-facing Salvaging, basic recipe discovery, crafting, and crafter progression. V3 adds advanced reforge/composition features. Crafter NPC implementation is not required in V1. See [[Prototypes]].
 
-**Remaining decisions:** Define equipped-item handling, XP eligibility/amounts, passive pairs and Skill Point income/costs, recovery and recipe-discovery thresholds/outputs, and advanced recovery milestones. Paired purchases use the player's own point pool. General tier salvage examples remain T1=5, T3=30, T5=100; numerical outputs remain tunable. V1 test output does not establish final yields. See [[Salvaging]].
+**Remaining decisions:** Define equipped-item handling, other XP eligibility/amounts, passive pairs and Skill Point income/costs, generous partial recovery rates/rounding, recipe-ingredient recovery eligibility/unlocks, discovery thresholds/outputs, and advanced recovery milestones. Define item-origin handling for extracted/recomposed sources without a material-provenance system. Paired purchases use the player's own point pool. General tier salvage examples remain T1=5, T3=30, T5=100; numerical outputs remain tunable. V1 test output does not establish final yields. See [[Salvaging]].
 
 **Retired scope proposal:** The appended loot scope previously specified a V1 Hub inventory salvage button giving +10 Scraps per item. That player-facing scope and fixed-output example are superseded by the debug-only V1 operation; V2 owns player-facing Salvaging.
 
 **Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
-
-### E04 — Randomness terminology
-
-Equipment and affix introductions say no procedural RNG rolls; the generator selects shells, tiers, and blocks randomly. Proposed clarification: authored fixed block magnitudes, bounded random composition, deterministic crafting. This wording interpretation needs explicit agreement.
-
-**Source pages:** `Equipment-&-Build-Synergy.md`, `Affixes-&-Modularity.md`, `Loot,-Drops-&-Economy.md`.
 
 ### E05 — Armor coverage arithmetic
 
@@ -158,6 +152,24 @@ Borrowed Axe abilities retain Axe affix identity while training the equipped wea
 
 ## Resolved Editorial Findings
 
+### E04 — Randomness terminology — Resolved
+
+**Resolution:** Drops randomly select and combine legal authored components. Each component has fixed authored values without an additional random strength roll; those values can be flat, percentage-based, or mechanical effects. Crafting is deterministic. Replace the ambiguous blanket statement that there are no procedural RNG rolls.
+
+**Original source pages:** `Equipment-&-Build-Synergy.md`, `Affixes-&-Modularity.md`, `Loot,-Drops-&-Economy.md`.
+
+### Stat Modifier Progression and Recycling — Direction Established
+
+Progression magnitude is separate from quality budget and Minor/Major cost. Stronger standard variants replace weaker future drops as progression advances; discovering the improved recipe replaces its weaker output when craftable. Owned equipment and loose blocks never upgrade automatically. Straightforward stat recipe improvements retain ingredient types, with quantities tunable, and use plain effect labels rather than requiring decorative names.
+
+Obsolete loose blocks can be recycled toward newer recipes with generous partial material recovery. Crafted items/blocks give no Salvaging XP. Partial recovery prevents cost-free crafting XP loops; no salvaged-material tag is adopted. Exact recovery outputs, rates, eligibility, unlocks, progression thresholds, and drop-pool mappings remain open. No separate direct block-upgrade system is selected. See [[Affixes & Modularity]], [[Hub Economy & Crafting]], and [[Salvaging]].
+
+### Equipment Access and Recruitment — Direction Established
+
+Acquired gear has no character-level, attribute, class, or proficiency equip gates. Slot/hand compatibility and ability-use requirements remain. Gear helps recruit catch-up without replacing personal skill/ability progression; validate mixed-level-party scaling accordingly.
+
+Party establishment/recruitment is primarily an early/mid-game consideration; building an army or repeatedly replacing veterans is not the intended focus. Constrain starting-stat totals through a fixed budget or narrow range so recruits offer different strengths rather than universally superior rolls. Exact totals/distribution, compatibility with the preserved 3–10 per-stat / minimum-28 baseline, and the strength of role-optimal candidates remain to be determined. See [[Classless Characters]] and [[Core Stats & Progression]].
+
 ### E03 — Crafting and crafter scope — Resolved
 
 **Resolution:** V1 validates item destruction and scrap output through a debug operation. V2 implements player-facing Salvaging, basic recipe discovery, the crafting bench, and crafter NPC progression. V3 adds advanced reforge/composition features. Crafter NPC implementation is not required in V1; advanced Salvaging recovery milestones remain open.
@@ -246,6 +258,7 @@ Multiple routes, entrances, exits, and different mission experiences within fixe
 - Persistence of player-owned skill progression, including Salvaging, independently of party membership.
 - Downing, death, injuries, failed-expedition consequences, and loot retention.
 - Recruitment and dismissal costs and safeguards.
+- Constrained total recruit base-stat budget/distribution, early/mid-game party-establishment focus, and mixed-level scaling with unrestricted acquired equipment.
 - Stash/inventory limits and expansion.
 - Training rates and permanent-growth treatment.
 - Numeric Hub Intel upgrade requirements/costs and its interfaces; factions, contracts, reputation, and trade interfaces.
