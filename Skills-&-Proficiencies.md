@@ -2,7 +2,7 @@
 
 # Skills & Proficiencies
 
-This page defines character proficiencies and distinguishes them from player-owned skills. A character skill represents foundational training in a weapon type, support stance, armor type, magic school, or utility discipline (full catalog: [[Skill List]]). Character skills level through use, grant combat benefits, and feed permanent stat growth via `accumulated_skill_bonus` (see [[Derived Stats]]).
+This page defines character proficiencies and distinguishes them from player-owned skills. A character skill represents foundational training in a weapon type, support stance, armor type, magic school, or utility discipline (full catalog: [[Skill List]]). Character skills level through use, grant combat benefits, and feed permanent stat growth via `accumulated_skill_bonus` (see [[Core Stats & Progression]]).
 
 ## Skill Ownership
 
@@ -23,11 +23,11 @@ Use the shared starting-function, paired-choice, and per-owner Skill Point model
 
 Skills level up through active use in combat, governed by [[Skill XP]]. To prevent players from feeling "locked in" to a single weapon type when facing specific enemy resistances, the game provides **Hub Catch-Up Mechanics**.
 - **Idle Training:** Recruits left behind in the Hub can be assigned to the Training Grounds to passively gain Skill XP in a chosen weapon/armor while the active party is in the dungeon.
-- **Resource Buy-In:** Players can spend a significant amount of gold/resources to instantly train a secondary skill. To preserve the value of active gameplay, this instant training is **capped at 50% of the character's highest skill level**. The final tiers of mastery must still be earned in the dungeon. Bought skill levels grant all combat benefits (Accuracy, Damage Scaling, Unlocked Abilities) but do **not** grant the permanent `accumulated_skill_bonus` described in [[Derived Stats]]. The veteran growth advantage is earned through combat only.
+- **Resource Buy-In:** Players can spend a significant amount of gold/resources to instantly train a secondary skill. To preserve the value of active gameplay, this instant training is **capped at 50% of the character's highest skill level**. The final tiers of mastery must still be earned in the dungeon. Bought skill levels grant proficiency benefits and reveal threshold abilities; learning those abilities still requires Skill Points unless explicitly granted. Bought levels do **not** grant the permanent `accumulated_skill_bonus` described in [[Core Stats & Progression]]. The veteran growth advantage is earned through combat only.
 
 ## Skill-Driven Stat Growth
 
-Stat growth is directly influenced by a character's active skill investments. Equipping and using specific skills feeds the `accumulated_skill_bonus`, which grants permanent, targeted stat growth bonuses per level (see [[Derived Stats]] for the exact formulas).
+Stat growth is directly influenced by a character's active skill investments. Equipping and using specific skills feeds the `accumulated_skill_bonus`, which grants permanent, targeted stat growth bonuses per level (see [[Core Stats & Progression]] for the formulas).
 - *Example:* Using the *Sword* skill (which scales 70 STR / 30 DEX) permanently increases the character's inherent STR and DEX growth every time they level up, even if they later swap to a different weapon.
 
 ## Weapon Types vs. Use Case

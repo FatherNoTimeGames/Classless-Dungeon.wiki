@@ -6,7 +6,7 @@ This page owns reference builds, pacing targets, upgrade feel, headroom audits, 
 
 ## Upgrade Feel Principles
 
-- **Relative Delta Rule:** Because Inherent Stats remain small (capping around 25-30 at endgame), gear bonuses are also kept small (starting at +1, capping around +4 or +5). A single +2 gear upgrade represents a massive ~10% increase to a character's Effective Stat, making the upgrade significant.
+- **Relative Delta Rule:** Tune gear bonuses relative to the character stats expected at each progression bracket. Around a reference stat value of 20, a +2 upgrade is a 10% increase. The older 25–30 reference band and +1 to +4/+5 gear examples are provisional examples, not permanent caps; [[Core Stats & Progression]] explicitly has no hard stat cap. Later variants and any larger bonuses require tuning, not a silent ceiling change.
 - **Band Discipline:** Caps sit above what typical stat-plus-gear totals reach. A character should only approach a cap with a dedicated endgame build.
 - **Enemy Progression and Difficulty:** Generate enemy presets through the shared stat framework using average active-party character level at mission launch as the initial reference. Calibrate Normal first; Easy/Hard adjust challenge and rewards. Preserve the chosen baseline throughout the mission. Gear, passive effects, temporary modifiers, and player meta rewards do not enter the initial level-based reference. Test permanent-growth divergence and mixed-level parties before adding rating inputs. See [[Enemy Generation]].
 - **Headroom Audit:** If any derived stat sits within 10% of its cap for a typical build, revisit the conversion or the cap before adding content that pushes it further.

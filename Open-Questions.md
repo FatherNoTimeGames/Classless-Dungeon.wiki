@@ -26,15 +26,19 @@ This page consolidates existing open work and editorial findings. A finding iden
 
 **Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
 
-### E05 — Armor coverage arithmetic
+### E05 — Armor coverage allocation — Under Discussion
 
-Listed weights sum to 7 (1+2+2+1+1), not 9. Four Heavy pieces excluding a Light head have weight 6, so the corresponding shares are 6/7 and 1/7 rather than 8/9 and 1/9. This is a candidate arithmetic correction, not a change to the listed weights.
+The older candidate weights sum to 7 (1+2+2+1+1), not 9. Their examples now correctly show 6/7 Heavy and 1/7 Light for a Light helmet with the other four pieces Heavy. The former 8/9 and 1/9 were arithmetic errors, not a separate nine-share design.
+
+The user has reopened the weights themselves: equal one-share-per-piece versus larger chest/leg weights remains undecided. Coverage is intended to express armor commitment and support mixed training. Correcting an illustration does not adopt a final allocation or decide how much proficiency benefit a single off-type piece grants. See E14 for XP events.
 
 **Source pages:** `Gear-Slots-&-Silhouette.md`, `Armor-Data-Model.md`.
 
-### E06 — Armor midpoint arithmetic
+### E06 — Armor midpoint arithmetic — Corrected Without Retuning
 
-The listed Heavy midpoints total 64.5 AR, not approximately 56; Heavy skill 20 gives 42.25% mitigation, not 38%. Light midpoints total 26 AR, not approximately 23; with no Heavy bonus this gives 13%, not 11.5%. Preserve the existing tables and select corrected examples separately.
+The listed Heavy midpoints total 64.5 AR; the displayed formula with Heavy skill 20 gives 42.25% mitigation. Light midpoints total 26 AR, giving 13% from gear before other modifiers. The examples in [[Armor Data Model]] now use that arithmetic without changing any authored ranges, coefficients, or caps. Mixed-armor benefit scaling remains open.
+
+**Retired erroneous estimates:** Heavy ~56 AR → 28% + 10% = 38%; Light ~23 AR → 11.5%. These are preserved as audit history, not current reference results.
 
 **Source pages:** `Armor-Data-Model.md`.
 
@@ -44,9 +48,9 @@ The displayed closed form is a continuous approximation to the discrete per-leve
 
 **Source pages:** `Stat-math-&-Derived-Values.md`.
 
-### E08 — Stat headroom wording
+### E08 — Stat headroom wording — Clarified
 
-Core stats have no hard cap, while upgrade-feel text describes Inherent Stats as capping around 25–30. Proposed wording: a provisional reference band rather than a maximum. Keep permanent growth and the long-term scaling intent intact.
+[[Core Stats & Progression]] has no hard stat cap. [[Tuning & Validation]] and the glossary now describe the older 25–30 band and +1 to +4/+5 gear examples as provisional reference values, not permanent ceilings. Numerical growth curves, validated reference builds, later variant magnitudes, and cap headroom still need tuning; E07's source table remains unverified.
 
 **Source pages:** `Core-Stats-&-Progression.md`, `Stat-math-&-Derived-Values.md`.
 
@@ -86,7 +90,13 @@ Strong Strike still grants weapon-only XP, while the general provisional hand-sh
 
 ### E14 — Armor XP after the encounter-pool retirement
 
-The per-action model is agreed, but armor, magic, and utility XP event/allocation rules remain open. Armor pages still refer to Skill XP Pool distribution. Retain their coverage weights as an authoring baseline; do not invent when armor XP is awarded.
+The general per-action model is agreed, but armor XP events, budget/rate, allocation, and mixed-armor proficiency benefits remain open. Armor references now distinguish candidate coverage shares from the retired encounter-wide pool. The older weights are preserved as a candidate rather than a final rule.
+
+**Active discussion, not adopted:** The user proposed a small baseline from useful combat actions so back-line casters/DPS can train their worn armor, with possible bonuses for hits taken, dodges, casting, attacks, or holding enemy attention. They also raised whether most roles should be viable in most armor. The assistant suggested testing a role-neutral baseline before type-specific bonuses. Neither proposal is selected. Define event normalization, multi-hit/tick boundaries, defensive bonus limits, threat-table meaning, and separate-versus-shared XP budgets before implementation.
+
+The user's initial bonus examples were Heavy/Medium for taking hits (more for Heavy), Light for dodges/spells, Medium for attacks, and all worn types for maintaining highest threat. These are brainstorming examples, not approved class/armor pairings or numerical awards.
+
+**Separate benefit question:** Do armor proficiency bonuses depend on worn coverage, and if so how? XP weighting alone does not determine the eventual benefit of one off-type piece. Keep per-skill numeric formulas as reference values without inventing coverage multipliers. The Heavy proficiency formula currently adds mitigation percentage points, despite older Armor Rating wording; avoid implementing both as separate bonuses. Magic and utility XP routing also remain open.
 
 **Source pages:** `Skills-&-Proficiencies.md`, `Armor-Data-Model.md`, `Gear-Slots-&-Silhouette.md`, `Glossary.md`.
 
@@ -104,7 +114,7 @@ Armor family tags are optional in the schema but every armor shell belongs to a 
 
 ### E17 — Staff catalog wording
 
-The weapon default is a melee-delivered 100% Magic Staff. Other catalogs/examples describe Blunt/Magic. Distinguish the default from explicitly authored variants rather than silently changing damage classification or the canonical growth split.
+The catalog now points to [[Weapon Data Model]]'s melee-delivered 100% Magic Staff default. Blunt/Magic descriptions are retained as variant history rather than a competing default. Exact alternate profiles remain content-authoring work; no growth split or damage default has changed. Club wording likewise follows its documented Blunt/Magic default while allowing authored mundane Blunt variants.
 
 **Source pages:** `Skill-List.md`, `Weapon-Data-Model.md`, `Skills-&-Proficiencies.md`, `Abilities-&-Spells.md`.
 
@@ -244,11 +254,16 @@ Multiple routes, entrances, exits, and different mission experiences within fixe
 - **Advanced crafting / reforge.** V3 scope. Basic forging/composition, recipes, and crafter progression are V2 scope; see [[Prototypes]].
 - **Ability tagging pass.** After this page is settled, the same tag vocabulary can be applied to [[Ability List]] entries so abilities, affix blocks, and future gear effects speak the same language.
 
+## Crafting and Stat Variant Dependencies — Remaining Work
+
+- Map crafter levels and paired Skill Point purchases to production capabilities. The older level 1 → T1/T2, 5 → T3, 10 → T4, 15 → T5 examples do not distinguish equipment quality, component magnitude brackets, and Minor/Major cost classes. Empty shells remain T0; preserve the examples without treating “T3 block” as a new class.
+- Define the progression trigger and exact drop pools affected when a stronger stat variant replaces its weaker counterpart, including revisits and mixed-level parties. Discovery of the recipe and availability of the stronger drop are separate events. Owned item definitions/instances must retain their original variant values.
+- Reconcile generous partial material recovery with intact shell/block recovery and crafter XP from composition. Returning all intact inputs and recomposing them could bypass a material-loss rule unless costs or XP boundaries account for it. Retaining shells/blocks remains the direction; no extra fee, tag, or XP exception is selected by this audit.
+
 ## Enemy Open Questions
 
 - **Enrage timers:** See [[Enemy Behavior]].
-- **Enemy crit defaults:** currently enemies do not crit unless authored. Whether generated Anti-Crit or crit chance becomes standard for elites/bosses is a tuning question.
-- **Enemy LCK:** none. Luck remains a player-side stat.
+- **Enemy LCK and crit defaults:** LCK belongs to the newly shared seven-stat framework. The retired derived-only “no enemy LCK” statement is superseded. Reconcile the earlier authored-only enemy crit policy with shared LCK/Anti-Crit calculations, enemy presets, and rank traits; do not silently assume either universal enemy crits or a completed no-crit exception. Exact defaults remain open in [[Enemy Generation]].
 - **Search behavior depth:** how long enemies investigate last-known positions while all targets are Stealthed. Prototype-level detail.
 - **Boss CC Meter visibility:** visible live bar and its relationship to Cartography/Intel boss-mechanic information remain a UI decision. The older Perception-reveal option is superseded by its environmental-detection direction.
 

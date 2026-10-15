@@ -23,7 +23,7 @@ These are inherited from [[Equipment & Build Synergy]] and [[Design Principles]]
 - **Authored-composed loot.** Items are built from reusable affix blocks. The designer authors the blocks; the engine assembles them at drop time within the item's tier budget. There are no random stat ranges (no "+1 to +50 STR"). Every possible drop is mathematically valid because every block is pre-authored.
 - **No drop-rate chase.** There are no 0.01% legendary drop rates. Curated loot pools and quality-tier pity timers limit arbitrary drop frustration. (See [[Design Principles]] → Transparency Over Mystery, Manageable Frustration.)
 - **Future handcraft freedom.** Bespoke items and signature sets may be authored outside the block system later. This is a design-freedom principle, not a mechanical rule.
-- **Relative Delta Rule.** Gear bonuses are small (+1 to +5 per stat). A single upgrade should move a derived stat by roughly 2–5 percentage points or a pool by roughly 5–15%. If loot reads as noise, raise the per-item stat ceiling, not the slot count. (See [[Derived Stats]].)
+- **Relative Delta Rule.** +1 to +5 per stat is a provisional reference range, not a lifetime cap. At each progression bracket, tune an upgrade toward roughly 2–5 percentage points of a derived stat or 5–15% of a pool. If loot reads as noise, review magnitude before adding equipment slots. See [[Tuning & Validation]].
 - **Tooltip bubbles.** Item tooltips display block effects in natural language with bubble-highlighted terms (e.g., "Your [Fire Magic] abilities deal +12% damage"). The engine maps those terms to tags internally. The word "tag" never appears in a normal tooltip. (See [[Ability Tags & Authoring]] → Tooltip Bubbles and Engine Tags.)
 
 ## Quality Tiers

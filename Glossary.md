@@ -32,7 +32,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[CC Threshold|Enemy Behavior]]:** Meter filling when CC effects land on elites/bosses. At 100 points, enemy Staggers.
 
-- **[[Coverage Weight|Gear Slots & Silhouette]]:** Determines how much each armor piece contributes to Skill XP Pool distribution.
+- **[[Coverage Weight|Gear Slots & Silhouette]]:** Candidate weighting for dividing an armor XP budget among equipped armor types. Equal versus weighted shares, XP triggers, and proficiency-benefit scaling remain under discussion; this is not the retired encounter-wide Skill XP Pool.
 
 - **[[Crafting Scraps|Hub Economy & Crafting]]:** Generic crafting currency obtained by salvaging unwanted items.
 
@@ -84,7 +84,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Hub|Hub & Persistence]]:** Between-mission base for managing party, upgrading equipment, training skills.
 
-- **[[Hub Intel]]:** Cartography-gated Hub forecasting progression. Attack Types comes first in the working sequence; a levelled skill with two-option passive choices is under discussion. It does not gate Encyclopedia recording.
+- **[[Hub Intel]]:** Cartography-gated Hub forecasting progression. The first enemy-focused purchase pair offers Attack Types versus bundled Weaknesses/Resistances; either can be bought first and both remain learnable. Ownership, leveling, and costs remain open. Intel does not gate Encyclopedia recording.
 
 ## I
 
@@ -120,7 +120,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## R
 
-- **[[Relative Delta Rule|Tuning & Validation]]:** Design principle that gear bonuses should be small (+1 to +5) so upgrades feel impactful.
+- **[[Relative Delta Rule|Tuning & Validation]]:** Tune gear bonuses relative to expected character stats so upgrades feel impactful. +1 to +5 is a provisional reference range, not a permanent stat or progression ceiling.
 
 - **[[RTwP (Real-Time-with-Pause)|Combat Overview]]:** Combat system where game runs in real-time but can be paused to issue tactical commands.
 

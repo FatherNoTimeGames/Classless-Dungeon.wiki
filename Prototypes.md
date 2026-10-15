@@ -55,7 +55,7 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
     *   Forge T0 Base Shells using Scraps + basic Materials.
     *   Forge Affix Blocks using Scraps + specific Expedition Materials.
     *   Deterministic composition (snapping blocks to shells).
-*   **Crafter NPCs:** Static Blacksmith, Tailor, and Woodworker NPCs with Crafting XP and Tier-gating (Level 1 = T1/T2, Level 5 = T3, etc.).
+*   **Crafter NPCs:** Static Blacksmith, Tailor, and Woodworker NPCs with Crafting XP and progression-gated production capabilities. [[Hub Economy & Crafting]] retains the prior level/quality examples and the open mapping to component variants, composed-item quality, and paired Skill Point purchases.
 *   **Factions & Contracts:** Factions A, B, and C. Expedition contracts that reward specific Expedition Materials and Reputation.
 *   **Recipe System:** Basic recipe discovery through Salvaging analysis supplies knowledge for NPC crafting. Gold purchases are a secondary source. Exact V2 recipe coverage and analysis rules remain to be authored.
 *   **Pity Timers:** Bad luck protection on the general loot table (T2 at 5 drops, T3 at 10 drops, etc.).

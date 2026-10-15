@@ -49,7 +49,7 @@ Stat growth is directly influenced by a character's active skill investments. Eq
 ### Skill Permanence & The Veteran Advantage
 Skill levels earned in combat are permanent. The `accumulated_skill_bonus` granted by an earned skill is permanently added to the character's growth pool, **even if they unequip the weapon or switch to a different skill** (including Unarmed/Fists).
 - **Weighted Split:** The bonus is split by the skill's Growth Split. If Sword scales 70 STR / 30 DEX, earning Sword Level 10 grants a permanent +0.035 STR and +0.015 DEX per level-up.
-- **Earned vs. Bought:** To prevent meta-gaming (e.g., buying throwaway skills just to boost growth rates), **Hub Catch-Up Training does NOT grant the permanent `accumulated_skill_bonus`.** Bought skill levels grant all combat benefits (Accuracy, Damage Scaling, Unlocked Abilities), but they do not alter the character's innate, long-term biological growth curve. Permanent growth bonuses come from combat-earned skill levels.
+- **Earned vs. Bought:** To prevent meta-gaming (e.g., buying throwaway skills just to boost growth rates), **Hub Catch-Up Training does NOT grant the permanent `accumulated_skill_bonus`.** Bought levels grant proficiency benefits and reveal threshold abilities; ability purchases still use Skill Points unless explicitly granted. They do not alter the character's innate, long-term biological growth curve. Permanent growth bonuses come from combat-earned skill levels.
 - **Deferred:** A reset or respec mechanic interacting with earned vs. bought skill levels may be explored in a future design pass.
 
 ### New Hire Minimums
@@ -62,7 +62,7 @@ The original numeric baseline below is retained pending reconciliation with the 
 - **Stat Ceiling:** No `stat_base` can be generated higher than **10**.
 - **Total Pool Minimum:** The sum of all 7 `stat_base` values must be at least **28**.
 
-Exact reference curve (closed-form: `stat(t) = sqrt(2 × stat_base × t + (stat_base + 5)^2) - 5`):
+**Unverified source reference:** The following formula is a continuous approximation, not an exact closed form of the discrete recurrence: `stat(t) = sqrt(2 × stat_base × t + (stat_base + 5)^2) - 5`. The original table below is retained for review; its values do not consistently follow either formula. The meaning of `t`, skill bonuses, and a regenerated table remain open in E07 of [[Open Questions]].
 
 | Level | STR(8) | DEX(6) | VIT(7) | AGI(9) | INT(3) | WIS(4) | LCK(5) |
 |---|---|---|---|---|---|---|---|
@@ -72,7 +72,7 @@ Exact reference curve (closed-form: `stat(t) = sqrt(2 × stat_base × t + (stat_
 | 30 | 20.5 | 18.1 | 19.7 | 22.4 | 12.8 | 14.9 | 17.0 |
 | 40 | 23.4 | 21.0 | 22.8 | 25.6 | 15.1 | 17.4 | 19.9 |
 | 50 | 26.1 | 23.6 | 25.6 | 28.5 | 17.2 | 19.7 | 22.6 |
-*(Note: A base 10 stat reaches ~30.0 at level 50).*
+*Original unverified estimate: a base 10 stat reaches ~30.0 at level 50. This is not a stat cap or a validated reference value.*
 
 ## Related Pages
 

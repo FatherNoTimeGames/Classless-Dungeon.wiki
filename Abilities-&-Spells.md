@@ -12,7 +12,7 @@ Abilities, once learned, are permanently **known**. There is no equipping of abi
 
 - **Level 1 starting function:** Skills should provide an already-known starting ability or appropriate basic function that enables use and Skill XP gain. For character skills, a starting active ability also provides variety before the first purchased choice at level 2. Player and Hub crafting skills follow this purpose through their own operations or meta passives, without inventing character combat casts.
 - **Martial/Utility Discovery:** Reaching specific milestones in a Skill *reveals* new Abilities in the character's sheet, making them available to learn. The character has proven they understand the physical concepts required to execute the skill.
-- **Universal Martial Baseline:** Every weapon skill (melee and ranged) grants **Strong Strike** at Skill Level 1: a guaranteed-hit, 1.2× damage modifier applied to the next auto-attack. It works for both melee and ranged weapons and applies Skill XP only to the equipped weapon's weapon skill. Thematic per-weapon upgrades to Strong Strike arrive at later thresholds (see [[Ability List]]).
+- **Universal Martial Baseline:** Every weapon skill (melee and ranged) grants **Strong Strike** at Skill Level 1: a guaranteed-hit, 1.2× damage modifier applied to the next auto-attack. It works for both melee and ranged weapons. Its older weapon-only XP rule remains an explicit unresolved exception to Hand Share XP; see [[Skill XP]] and E13 in [[Open Questions]]. Thematic per-weapon upgrades arrive at later thresholds (see [[Ability List]]).
 - **Universal Starting Spells:** Every recruit begins knowing the Level 1 default spell of every magic skill, so magical pivots are always viable from hire and switching schools mid-campaign never strands a character.
 - **Magic Defaults & Cantrip Guideline:** In addition, every magic Skill grants at least **one Level 1 spell unlocked by default** upon hiring or learning the skill. This default spell should be designed as a low-mana-cost filler.
   - For *damage-themed* magic schools (e.g., Fire, Frost), this default spell is a damaging cantrip.
@@ -30,6 +30,7 @@ Abilities, once learned, are permanently **known**. There is no equipping of abi
 ## Skill Points (Mastery)
 
 Abilities are acquired through discovery and deliberate purchases. Skill Points are the currency previously called Ability Points; they are not a second currency.
+
 - Skill Points are **general-use per owner**: an owner can spend their pool across their own skills rather than maintaining a currency for each skill.
 - Each character has a separate pool. One character cannot spend another character's points. Player-owned skills use the player's pool; Hub crafting skill purchases use the relevant NPC owner's pool. Points are not shared across these owners.
 - Characters earn Skill Points on leveling up. Point sources for player and Hub progression, earning rates, and purchase costs remain open.

@@ -16,12 +16,12 @@ Melee weapon skills govern close-quarters physical tools and caster staves. They
 | --- | --- | --- | --- |
 | Sword | 70 STR / 30 DEX | Versatile melee (Slash/Pierce). |  |
 | Axe | 70 STR / 30 VIT | Heavy melee (Slash/Blunt). |  |
-| Club | 70 STR / 30 WIS | Bruiser melee (Blunt). |  |
+| Club | 70 STR / 30 WIS | Bruiser melee; Blunt/Magic default, with authored mundane Blunt variants. | Damage defaults are owned by [[Weapon Data Model]]. |
 | Dagger | 70 DEX / 30 AGI | Fast, precision melee (Pierce). |  |
 | Polearm/Spear | 70 DEX / 30 STR | Reach melee (Pierce/Slash). |  |
 | Whip | 70 DEX / 30 LCK | Mid-range melee (Slash). High utility and critical synergy. *(Design Note: Deals ~25% less base damage to balance LCK scaling; subject to prototype tuning).* |  |
 | Unarmed/Fists | 70 STR / 30 AGI | Baseline melee (Blunt). *(Inherent to all characters).* |  |
-| Staff | 70 WIS / 30 INT | 2-Handed melee magic (Blunt/Magic). |  |
+| Staff | 70 WIS / 30 INT | 2-Handed, melee-delivered 100% Magic default. | Earlier Blunt/Magic descriptions concern variant history, not a second default. See [[Weapon Data Model]] / E17 in [[Open Questions]]. |
 
 ## Weapon Skills (Ranged)
 
@@ -50,13 +50,17 @@ Support skills govern *how* a weapon is wielded. They level up concurrently with
 
 See [[Skill XP]] for the provisional hand-share allocations, effective-interval auto-attack awards, action eligibility, and equipped-weapon routing. The entire hand-share model remains open to discussion and tuning. The existing 1.5x permanent 2-Handed growth bonus is separate and is not automatically changed by XP allocation.
 
+For XP, the current provisional baseline assigns fist-weapon/empty-hand Fencer shares and two empty hands Dual Wield shares. The generic support descriptions above do not override those allocations or settle which support effects activate in bare-hand configurations; E23 in [[Open Questions]] retains that reconciliation.
+
 ## Armor Skills
 
 Armor skills govern survivability, mitigation layers, and avoidance. All armor skills grant scaling Anti-Crit and feed the stat growth engine based on the physical demands of the armor type.
 
+Armor XP triggers, equal versus weighted shares, and proficiency-benefit coverage remain under discussion. The table describes skill identities, not a rule that only tanks or characters taking hits can train armor. See [[Armor Data Model]] and [[Open Questions]].
+
 | Skill | Growth split | Description and requirements | Notes |
 | --- | --- | --- | --- |
-| Heavy Armor | 70 STR / 30 VIT | Grants scaling Armor Rating (Physical Mitigation). |  |
+| Heavy Armor | 70 STR / 30 VIT | Grants scaling physical mitigation. | Current formula uses mitigation percentage points; older Armor Rating wording and mixed-coverage effects require the review in [[Armor Data Model]]. |
 | Medium Armor | 70 VIT / 30 AGI | Grants scaling Maximum Health. |  |
 | Light Armor | 70 AGI / 30 WIS | Grants scaling Evasion (Bonus Dodge Chance). |  |
 

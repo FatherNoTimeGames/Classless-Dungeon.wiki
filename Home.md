@@ -12,6 +12,8 @@ Classless Dungeon design and development reference. Each topic has one primary o
 
 Start with [[Design Principles]] and [[Prototypes]]. Use [[Open Questions]] for conflicts; an editorial rewrite does not settle them.
 
+Superseded specifications are explicitly marked as historical, including [[Retired Party Snapshot Scaling]]. They preserve design history without adding rules to the current specification.
+
 ## Project
 
 - [[Design Principles]]

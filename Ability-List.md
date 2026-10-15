@@ -2,7 +2,7 @@
 
 # Ability List
 
-This page catalogs the executable Abilities and Spells available to characters. Abilities are unlocked by reaching specific thresholds in their associated [[Skills|Skill List]].
+This page catalogs the executable Abilities and Spells available to characters. Skill thresholds reveal abilities for purchase with the character's general-use Skill Points, except for granted starting abilities. Choice A/B entries describe learning order, not permanent exclusion; both remain learnable. [[Abilities & Spells]] owns the acquisition rules.
 
 ## Universal Abilities
 
@@ -24,8 +24,8 @@ This page catalogs the executable Abilities and Spells available to characters. 
 - **GCD:** Triggers the standard GCD.
 - **Behavior:** Modifies the unit's next auto-attack to guarantee a hit and deal 1.2× damage.
 - **Auto-Attack Interaction:** Strong Strike does not force an attack if Auto-Attack is disabled. It applies to the next auto-attack that actually occurs.
-- **Skill XP:** Grants Skill XP only to the equipped weapon's weapon skill.
-- **Status:** In V1, Strong Strike is implemented as a temporary attack modifier flag, not as a Buffs List status.
+- **Skill XP:** Older weapon-only XP exception; its reconciliation with Hand Share XP and the modified auto-attack's XP event remain open in [[Skill XP]] / E13 in [[Open Questions]].
+- **Status:** The V1 specification represents Strong Strike as a temporary attack modifier flag rather than a Buffs List status; this is planned behavior, not an implementation-status claim.
 
 ## V1 Prototype Abilities
 

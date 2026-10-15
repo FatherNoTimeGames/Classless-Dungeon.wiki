@@ -14,6 +14,8 @@ This page owns enemy presets, the party progression reference, mission generatio
 - Shared calculations do not require simulating an enemy's lifetime of skill XP and recruit growth events. The preset-to-progression calculation, skill/proficiency inputs, and any necessary growth-policy differences remain implementation work.
 - Abilities, statuses, mitigation, hit resolution, and applicable caps use the shared systems. Adding an enemy with supported behavior should require no GDScript edits, per [[Coding Principles]].
 
+LCK is part of the shared attribute array; the retired derived-only model's claim that enemies have no LCK is no longer current. Reconcile enemy crit defaults with shared LCK/Anti-Crit calculations before implementation. The earlier authored-only crit policy does not by itself specify the new generator's defaults.
+
 ## Party Progression Reference
 
 Use the **average character level of the active party at mission launch** as the initial progression reference. Normal difficulty is calibrated against representative parties at that progression, with expected equipment and skill development.

@@ -2,7 +2,7 @@
 
 # Gear Slots & Silhouette
 
-> **Review note:** The armor share example disagrees with its listed weights. See the arithmetic review in [[Open Questions]]. Original values are retained pending review.
+> **Review note:** Equal versus weighted armor shares, XP triggers, and proficiency-benefit scaling are under discussion. The table preserves the older candidate weights; arithmetic examples do not lock them in. See [[Open Questions]].
 
 Characters equip items across **9 slots**: 5 Armor, 2 Weapon, and 2 Jewelry. The silhouette is intentionally lean to preserve the Relative Delta Rule (see [[Tuning & Validation]]) and to keep the controller-first character sheet navigable.
 
@@ -16,7 +16,7 @@ Characters equip items across **9 slots**: 5 Armor, 2 Weapon, and 2 Jewelry. The
 | Hands | Minor (1 XP share) | |
 | Boots | Minor (1 XP share) | |
 
-Coverage weights govern the **Armor Slot Weighting** rule for Skill XP Pool distribution (see [[Skills & Proficiencies]]). A character wearing 4 Heavy pieces and 1 Light Helm feeds Heavy Armor 8/9 of their armor XP and Light Armor 1/9, preventing single-piece off-type exploitation.
+Coverage weights are candidates for dividing an armor XP budget, separately from deciding what earns that budget. Under this table, 4 Heavy pieces plus a Light helmet give 6 Heavy shares and 1 Light share: **6/7 Heavy and 1/7 Light**. Equal one-share-per-piece allocation would instead give 4/5 and 1/5. Neither allocation is newly adopted. Smaller training shares slow cross-training; they do not decide how much proficiency benefit one off-type piece eventually grants. See [[Skill XP]] and [[Open Questions]].
 
 ## Weapon Slots (2)
 
@@ -53,4 +53,4 @@ Every item is authored from a base — a thematic family such as Iron, Steel, Sh
 Balance risks:
 
 - Families reintroduce a mild collection vector. This is acceptable because families are common and their bonuses supplement rather than determine builds. Watch for chase-feel in playtest.
-- Full armor sets compound set bonus plus maximum Armor Skill XP share. This is intended for the tank builds, but the small-sizing guardrail exists so hybrids are not punished for mixing armor types.
+- Set bonuses can compound with concentrated armor training. Keep the small-sizing guardrail so hybrids remain viable; armor XP allocation and proficiency-benefit coverage remain under discussion rather than assuming a tank-only training model.

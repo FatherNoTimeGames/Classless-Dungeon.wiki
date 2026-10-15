@@ -13,7 +13,7 @@ The following constraints apply to affix authoring.
 - **Blocks scope by tag/category by default.** A block normally reads “your `[Fire Magic]` abilities…”, not “your Fireball…”. Specific-ability targeting exists only as a hand-placed **signature** effect.
 - **Borrowed abilities retain their authored skill-scope identity.** A block boosting Axe abilities still affects an Axe ability performed with a Sword when that ability is legally cross-compatible. Its qualifying weapon XP goes to the equipped Sword configuration, not Axe. Equipment requirements, discovery metadata, affix scope, and XP routing are separate roles; see [[Abilities & Spells]].
 - **Tags are engine-facing, not tooltip-facing.** Tooltips use natural language with bubble-highlighted terms where appropriate.
-- **Gear stat bonuses live on blocks, not on item shells.** Armor pieces do not inherently carry stats (see [[Armor Data Model]]). Weapon shells carry base damage, damage type split, scaling profile, and auto-attack speed, not stat bonuses. The +1…+5 stat budget from the Relative Delta Rule (see [[Tuning & Validation]]) is delivered through stat blocks.
+- **Gear stat bonuses live on blocks, not on item shells.** Armor pieces do not inherently carry stats (see [[Armor Data Model]]). Weapon shells carry base damage, damage type split, scaling profile, and auto-attack speed, not stat bonuses. The provisional +1…+5 reference values from the Relative Delta Rule are delivered through stat blocks; they are not a permanent magnitude ceiling across progression brackets. See [[Tuning & Validation]].
 - **Specific elemental resistances live on blocks, passives, or statuses, never inherently on armor shells** (see [[Combat Resolution]] → Defensive Rolls). The engine clamps each element’s total resistance at 75% regardless of stacking.
 - **Anti-Crit is inherently an Armor Skill benefit.** It may also appear as a block, but it is not an inherent armor-shell property.
 - **Auto-attacks never apply status effects** (see [[Weapon Data Model]] → Auto-Attack Rules). Any block granting status application scopes to abilities unless it is a named signature override.
@@ -58,6 +58,8 @@ A block is a reusable `AffixBlock` Resource. Proposed Inspector field order:
 Separate progression magnitude from block cost and equipment quality. A stronger stat variant appropriate to a later progression bracket can retain its Minor/Major cost. Quality determines composition budget; magnitude is tuned against expected stats at that progression. An unusually strong effect relative to its contemporaries still needs an appropriate power-budget class.
 
 When party progression advances a stat modifier from +2 to +4, the stronger variant replaces the weaker one in future eligible drops. Discovering the stronger recipe replaces the weaker recipe's crafting output. Existing equipment and already-crafted loose blocks keep their original values; neither discovery nor the drop transition upgrades owned items automatically. Exact thresholds and pool mappings remain to be authored. The example values are illustrative, not a selected stat progression curve.
+
+Recipe progression changes the output reference to a distinct authored variant. Do not implement that unlock by overwriting the older block definition's magnitude and thereby upgrading existing items that reference it.
 
 Straightforward stat recipe upgrades retain ingredient types; quantities remain tunable. Obsolete loose blocks can be recycled toward the new recipe through [[Salvaging]] with generous partial material recovery. Direct block upgrades are not adopted here.
 
@@ -169,7 +171,7 @@ This layer is locked in structure but deferred in practice. It is reserved for l
 - Every block declares its tier. The point budget is the primary balance lever.
 - Caps are enforced at resolution, so no block combination can breach Band Discipline.
 - Conditional blocks are budgeted as Major or Signature because conditionality is where authored power hides.
-- The Relative Delta Rule still governs magnitude. A single block should move a derived stat by roughly 2–5 percentage points or a pool by roughly 5–15%. If a block reads as noise or inflation for its tier, it is mis-tiered, not merely mis-valued.
+- The Relative Delta Rule governs magnitude at the block's intended progression bracket. Existing targets are roughly 2–5 percentage points of a derived stat or 5–15% of a pool. Review magnitude and cost against contemporary alternatives if an effect is negligible or excessive; a later standard variant does not require a higher cost solely because its number is larger.
 - Broad damage conversion is not V1 generator content. If implemented later, it should probably be Signature-only and must include explicit balancing constraints, such as restricted scaling, reduced total damage, authored element behavior, or clear mitigation rules.
 - Cooldown modifiers target specific ability cooldowns. Nothing modifies the GCD.
 - Attack-speed modifiers are Signature-only.

@@ -109,6 +109,7 @@ Bonus shape/cap, base-versus-effective personal cooldown selection, cast/channel
 
 ### Remaining Allocation Work
 
+- Armor training is actively under discussion: useful-action baselines, incoming hit/dodge events, possible type-specific bonuses, and threat/attention were proposed without selecting a rule. Equal versus weighted armor coverage and proficiency-benefit coverage are separate decisions. See E05/E14 in [[Open Questions]]; do not infer an adopted armor system from the weapon Hand Share XP examples.
 - Implement the agreed role-separated tag/Inspector authoring approach; exact schema names, requirements syntax, and validation remain to be specified.
 - Specify Shield/Focus and other hand configurations not covered by the confirmed examples.
 - Define XP events and allocation for Armor, Magic, and Utility skills, including whether they share or have separate action budgets.

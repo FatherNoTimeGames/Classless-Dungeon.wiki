@@ -67,9 +67,9 @@ Hub crafting is the **deterministic** counterpart to random drops. Where drops a
 
 **Provisional T0 availability:** Unmodified base shells are obtained through crafting or vendors, with higher-level [[Salvaging]] intended to recover them from composed gear. Ordinary enemy and chest equipment drops begin at T1. Source restrictions and recovery thresholds remain open to tuning; see [[Loot Generation]].
 
-1. **Forge a T0 base shell.** Cost: Crafting Scraps + basic Expedition Materials. Result: a clean base shell of the player's choice (e.g., T3 Cold-Iron Breastplate, 0 blocks).
+1. **Forge a T0 base shell.** Cost: Crafting Scraps + basic Expedition Materials. Result: a clean shell such as a Cold-Iron Breastplate from its authored progression bracket. Its equipment quality is T0 because it has no blocks; a later progression bracket does not make an empty shell T3.
 2. **Forge an affix block.** Cost: Crafting Scraps + specific Expedition Materials (e.g., Ember Cores). Result: a specific, fully authored affix block (e.g., the Emberbrand Major block). The player must know the recipe.
-3. **Compose the item.** The player snaps the forged block onto the forged base shell. Result: a complete item (e.g., T3 Cold-Iron Breastplate of Embers). Composition produces the selected components without randomness.
+3. **Compose the item.** The player snaps the forged block onto the forged base shell. For example, one Emberbrand Major block uses 2 points and produces a T2 Standard Cold-Iron Breastplate of Embers. A T3 Refined composition would use 3 points. Composition produces the selected components without randomness.
 
 ### Static Hub Crafter NPCs
 
@@ -79,18 +79,15 @@ The Hub has three static crafter NPCs: a **Blacksmith** (weapons and heavy armor
 - Each crafter has a **Crafting Level** that increases every time the player uses them to forge a base, craft a block, or compose an item.
 - Crafting remains NPC-owned progression. It currently has no in-dungeon operation requiring player-skill ownership. Player-owned [[Salvaging]] supplies crafting resources and recovered components to this system.
 - Where practical, crafting skills use paired ability unlocks purchased with the crafter owner's general-use Skill Points, following [[Abilities & Spells]]. A crafter's points are separate from recruit and player pools. Point income, passive pairs, costs, and their relationship to existing crafting-level build permissions remain open; no new recipes or level gates are selected here.
-- Crafting Level gates what the crafter can build:
-  - Level 1: T1 and T2 bases and blocks.
-  - Level 5: T3 bases and blocks.
-  - Level 10: T4 bases and blocks.
-  - Level 15: T5 bases and blocks.
-- Exact level thresholds are tuning candidates.
+- Crafting Level gates production capabilities, alongside recipes and purchased skill abilities. Its exact mapping to component progression variants and composed-item quality remains open.
+- **Prior capability examples, retained for review:** Level 1 → T1/T2; Level 5 → T3; Level 10 → T4; Level 15 → T5. Earlier prose called these “bases and blocks,” conflating three axes. Empty shells remain T0 quality; affix cost classes remain Minor/Major; progression brackets determine magnitude. These examples do not define a new block class or a finalized capability table.
+- Exact thresholds and their relationship to paired Skill Point purchases remain tuning/design work. Crafter production gates are separate from character equip permission.
 - The three crafter specializations (Blacksmith / Tailor / Woodworker) are provisional. The exact split of which item types belong to which crafter will be finalized during Hub implementation.
 
 ### Why Crafting Matters
 
 - **Endgame determinism.** Random drops are exciting for discovery and leveling. Crafting is how the player builds their final, optimized gear. The two systems complement each other: drops provide materials and inspiration; crafting provides control.
-- **Every drop is useful.** Even a duplicate T2 sword the player doesn't want becomes Crafting Scraps, which become a T4 block for their endgame build. There is no "vendor trash" in the emotional sense; everything feeds progress.
+- **Every drop is useful.** Even an unwanted duplicate T2 sword becomes Crafting Scraps that contribute to later blocks or T4 equipment. T4 describes equipment quality, not a standalone affix cost class; everything feeds progress.
 - **Systems mastery reward.** A player who understands the block system, the tag taxonomy, and the crafting flow can plan their build precisely. This is the [[Design Principles]] → Engineering Satisfaction pillar in action.
 
 ## Hub Vendor
