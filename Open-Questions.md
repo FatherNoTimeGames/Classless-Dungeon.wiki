@@ -88,7 +88,9 @@ The two-mission history, mission-before-last anchor, roster-swap resets, and pro
 
 **Existing-content migration:** Strong Strike is a true guaranteed hit. Magma Fissure retains its explicitly authored three-layer bypass by changing from the old `Unavoidable` label to `guaranteed_hit`; Severing Arc follows the existing area no-Dodge baseline with explicit wording. Piercing Volley's cone-shaped projectile spread still needs a per-arrow policy. [[Ability Tag Assignments]] maps all current catalog entries and records the full ability-review queue.
 
-**Remaining cap decision:** Universal cap statements coexist with Parry Mastery and Evasion Mastery cap increases. Define ordinary versus absolute caps and precedence for these authored increases. No cap values or override policy are selected by the hit-semantics resolution.
+**Cap precedence agreed:** The two authored increases are +5 **percentage points**, raising the ordinary Parry cap from 25% to 30% and Dodge from 75% to 80% when learned/applicable. Separately declared absolute caps remain firm. A higher cap does not itself raise the underlying stat.
+
+**Progression direction agreed:** Cap-only increases belong later in progression; an ability that also directly increases the affected stat can be appropriate earlier. Parry Mastery currently also grants a counter-attack, and Evasion Mastery also grants Movement Speed, but neither directly raises its associated defensive chance. Review their current Level 2 cap components without silently removing those other effects. Exact new thresholds, any direct chance-bonus values, and multiple cap-increase stacking/upper bounds remain open. [[Abilities & Spells]] owns the progression rule; A01 in [[Ability Tag Assignments]] tracks the redesign work.
 
 **Source pages:** `RTwP-Combat-Core.md`, `Ability-List.md`, `Affixes-&-Modularity.md`.
 

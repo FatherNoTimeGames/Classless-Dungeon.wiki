@@ -27,6 +27,8 @@ Abilities, once learned, are permanently **known**. There is no equipping of abi
 - Choices determine learning order, not permanent exclusion. **Every ability must remain learnable**, subject to its availability requirements and Skill Point cost. Buying one member of a pair does not lock the other.
 - At Skill Level 2 specifically, **Strong Strike upgrades are excluded** from the choice pool.
 
+**Cap-increase progression:** Abilities whose only benefit is raising a stat cap belong later in progression, when approaching that cap is relevant. Raising a cap does not raise the underlying stat. An ability that also directly increases the affected stat can be appropriate earlier because it has immediate value; placement and magnitude still require tuning. Existing early cap components in Parry Mastery and Evasion Mastery need review under this rule. A counter-attack or movement bonus is a separate useful effect, not a direct increase to Parry or Dodge chance. No replacement threshold or new chance bonus is selected here.
+
 **Progression independence:** Purchasing a newly available ability is not required for a skill to continue earning XP or gaining levels. Revealing a pair offers a purchase decision without requiring an immediate selection. Ability availability requirements still apply when spending points. A proposed purchase requirement would change this rule; none is adopted.
 
 ## Skill Points (Mastery)

@@ -24,7 +24,7 @@ Skill scope is the ability's authored identity for skill-scoped effects, not an 
 | Ability | Kind | Skill scope | Function/effect metadata |
 | --- | --- | --- | --- |
 | Severing Arc | Active | `sword` | Direct `damage`, `physical`, `slash` + `pierce`; applies `debuff_bleed`. Bleed is a separate `dot`/`physical` child effect that ignores Armor. Direct damage does not inherit that Armor bypass. |
-| Parry Mastery | Passive | `sword` | `buff` to Parry cap; on-Parry trigger creates a `damage` counter-attack. Child damage profile, resolution, and XP boundary remain unassigned. Its cross-compatible benefit is not restricted to holding a Sword. |
+| Parry Mastery | Passive | `sword` | `buff` raising normal Parry cap by 5 percentage points; on-Parry trigger creates a `damage` counter-attack. No direct Parry Chance increase is authored. Early cap-component placement and child damage profile/resolution/XP boundary remain under review. Its cross-compatible benefit is not restricted to holding a Sword. |
 | Piercing Volley | Active | `bow` | Three projectile `damage` effects, `physical`, `pierce`, fired in a cone. Per-arrow hit policy and XP event boundary require review. |
 | Hawk Eye | Passive | `bow` | `buff` to Accuracy and Critical Strike Chance with Bows. Exact equipment-versus-ability filter and percentage operations require review. |
 | Skirmisher's Cut | Active | `1h` | `damage`; authored low-cost attack with 0.8s GCD. Damage classification/type and equipment legality are unassigned, not automatically inherited from discovery. |
@@ -43,7 +43,7 @@ Skill scope is the ability's authored identity for skill-scoped effects, not an 
 | Unbreakable | Passive | `heavy_armor` | `buff` granting Knockback immunity and 50% shorter Stuns. These are defensive effect/category queries, not attack bypass tags. |
 | Tumble | Active | `light_armor` | `mobility` roll through enemies. Distance and collision/invulnerability details are unassigned; passing through enemies does not imply damage immunity. |
 | Feint | Active | `light_armor` | `buff`; applies `buff_stealthed` under global [[Stealth]] rules. This remains the documented V1 placeholder pending redesign, not a new Stealth-skill discovery identity. |
-| Evasion Mastery | Passive | `light_armor` | `buff` to Dodge cap (listed as 5%) and Movement Speed by 5%. Cap-modifier units and precedence remain E11; fixed base movement does not itself prohibit explicitly authored movement modifiers. |
+| Evasion Mastery | Passive | `light_armor` | `buff` raising normal Dodge cap by 5 percentage points and Movement Speed by 5%. No direct Dodge Chance increase is authored. Early cap-component placement remains E11; fixed base movement does not itself prohibit explicitly authored movement modifiers. |
 
 ### Magic Abilities
 
@@ -95,7 +95,7 @@ Do not derive equipment requirements from the skill-scope column. Armor discover
 
 | Finding | Decision / authoring work | Existing owner |
 | --- | --- | --- |
-| A01 — Cap overrides | Decide ordinary versus absolute caps and percentage-point versus relative-percent operations for Parry Mastery and Evasion Mastery; no cap values are changed by this pass. | E11 in [[Open Questions]] |
+| A01 — Cap progression and stacking | Ordinary-cap overrides are +5 percentage points; separately declared absolute caps stay firm. Cap-only benefits belong later, while direct stat-plus-cap abilities may fit earlier. Review the two current Level 2 cap components; exact placement, possible direct chance bonuses, and multiple-cap stacking remain open. | E11 in [[Open Questions]], [[Abilities & Spells]] |
 | A02 — Universal Strong Strike | Set its affix identity, weapon-only XP exception, and activation/modified-attack event boundary. | E13 / E24 |
 | A03 — Equipment and XP | Author compatible equipment and skill XP routing for each action; complete magic/support/utility rules. | [[Ability Tags & Authoring]], [[Skill XP]] |
 | A04 — Timing | Review the named GCD exceptions, triggered attacks, missing cast/cooldown data, and mission cooldown pacing. | E20 |

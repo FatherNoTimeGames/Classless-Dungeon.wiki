@@ -38,6 +38,7 @@ The following abilities are specified for the V1 Prototype to test the core comb
 - **Healing Cantrips (~15-20% of L1 Mana / ~12-15 Mana):** Slightly less spammable to prevent heal-spamming and manage healing threat.
 - **Heavy Hitters (30-40% of L1 Pool / 25-35 Stamina/Mana):** Cooldown-style abilities used 2 or 3 times per fight.
 - **Damage Classification:** Every damaging V1 ability should carry an innate `physical` or `magical` classification tag, or both if it has mixed damage pockets. Auto-attacks inherit their classification from the equipped weapon's authored damage pockets. Periodic damage effects inherit their classification from the status definition in [[Status Effects Schema]].
+- **Cap-component review:** The current Level 2 placements of Parry Mastery and Evasion Mastery's cap increases require review. Cap-only increases belong later; an earlier combined stat/cap benefit must actually raise the affected stat. Existing counter-attack and movement effects are retained pending that review. No replacement threshold or direct chance-bonus value is authored yet.
 
 ### 1. Sword (Weapon)
 
@@ -45,7 +46,7 @@ The following abilities are specified for the V1 Prototype to test the core comb
 | --- | --- |
 | Level 1 - Strong Strike (Universal) | (10 Stamina) Modifies next auto-attack. Guaranteed hit: cannot miss, be dodged, parried, or blocked. Deals 1.2x damage; normal damage mitigation applies. |
 | Level 2 Choice A - Severing Arc (Active) | (25 Stamina) AoE cone in front. Deals Slash/Pierce split damage and applies `debuff_bleed` (Physical DoT; ignores Armor). Direct cone attack cannot miss or be dodged; it can still be parried or blocked. |
-| Level 2 Choice B - Parry Mastery (Passive) | Increases Parry Chance cap by 5% and grants a free instant counter-attack on successful Parry (bypasses GCD and auto-attack timer). |
+| Level 2 Choice B - Parry Mastery (Passive) | Raises the normal Parry Chance cap by 5 percentage points (25% → 30%) and grants a free instant counter-attack on successful Parry (bypasses GCD and auto-attack timer). Does not directly increase Parry Chance. Early cap-component placement is under review; no new threshold or chance bonus is selected. |
 
 ### 2. Bow (Weapon)
 
@@ -85,7 +86,7 @@ The following abilities are specified for the V1 Prototype to test the core comb
 | --- | --- |
 | Level 1 - Tumble (Active) | (15 Stamina) Rolls forward a set distance, passing through enemies. Spammable mobility tool. |
 | Level 2 Choice A - Feint (Active) | (25 Stamina) Grants `buff_stealthed`. This disables Auto-Attack and hides the unit until Stealth breaks according to the global rules in [[Combat Overview]]. *(V1 placeholder; likely to be redesigned in the full ability pass).* |
-| Level 2 Choice B - Evasion Mastery (Passive) | Increases Dodge Chance cap by 5% and grants +5% Movement Speed. |
+| Level 2 Choice B - Evasion Mastery (Passive) | Raises the normal Dodge Chance cap by 5 percentage points (75% → 80%) and grants +5% Movement Speed. Does not directly increase Dodge Chance. Early cap-component placement is under review; no new threshold or chance bonus is selected. |
 
 ### 7. Fire Magic (Magic)
 

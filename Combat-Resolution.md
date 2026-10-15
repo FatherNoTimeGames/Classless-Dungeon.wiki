@@ -2,7 +2,7 @@
 
 # Combat Resolution
 
-> **Review note:** Guaranteed-hit and Unavoidable meanings are defined below. Immunity wording and cap overrides still require review. See [[Open Questions]].
+> **Review note:** Guaranteed-hit/Unavoidable meanings and ordinary-cap overrides are defined below. Immunity wording, early cap-ability placement, and stacking beyond the named exceptions still require review. See [[Open Questions]].
 
 This page owns damage classification, hit resolution, avoidance, damage calculation, and periodic-effect resolution. Numeric tuning remains provisional.
 
@@ -82,7 +82,7 @@ When an incoming attack successfully bypasses a target's Dodge (Avoidance), it i
 
 - **Dodge (Primary Avoidance):** Governed by **AGI** and **Light Armor proficiency**. If Dodge triggers, the attack is fully avoided. (See [[Derived Stats]] for exact formulas and caps).
 - **Parry (Secondary Avoidance):** Governed strictly by the target's **equipped Weapon Skill Level**.
-  - *Formula:* `Weapon Skill Level × 0.5`. Cap: 25%.
+  - *Formula:* `Weapon Skill Level × 0.5`. Normal cap: 25%. Parry Mastery's authored +5-percentage-point cap increase raises it to 30% when applicable; it does not itself increase the calculated Parry Chance. Its early cap-component placement is under review. See [[Derived Stats]].
   - *Effect:* If Parry triggers, it **fully mitigates** the incoming damage. Parry itself grants no counter-attack or GCD reset by default. A character may unlock a passive ability (via [[Abilities & Spells]]) that grants a free counter-attack upon a successful Parry. The counter-attack is a **free instant attack** that bypasses both the GCD and the auto-attack timer.
 - **Block (Partial Mitigation):** Governed by the base **Block Chance** of an equipped Shield, plus any modifiers from abilities, gear, or passives.
   - *Block Chance Cap:* 30% total Block Chance.
