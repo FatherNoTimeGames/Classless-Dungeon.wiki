@@ -26,11 +26,11 @@ This page consolidates existing open work and editorial findings. A finding iden
 
 **Source pages:** `Prototypes.md`, `Loot,-Drops-&-Economy.md`.
 
-### E05 — Armor coverage allocation — Under Discussion
+### E05 — Armor XP coverage allocation — Resolved
 
-The older candidate weights sum to 7 (1+2+2+1+1), not 9. Their examples now correctly show 6/7 Heavy and 1/7 Light for a Light helmet with the other four pieces Heavy. The former 8/9 and 1/9 were arithmetic errors, not a separate nine-share design.
+**Resolution:** Chest and Legs contribute 2 armor XP shares each; Head, Hands, and Boots contribute 1 each. A fully equipped character has 7 shares (1+2+2+1+1). A Light helmet with the other four pieces Heavy receives 1/7 Light and 6/7 Heavy of the qualifying action's small, role-neutral armor XP budget. The former 8/9 and 1/9 were arithmetic errors, not a separate nine-share design.
 
-The user has reopened the weights themselves: equal one-share-per-piece versus larger chest/leg weights remains undecided. Coverage is intended to express armor commitment and support mixed training. Correcting an illustration does not adopt a final allocation or decide how much proficiency benefit a single off-type piece grants. See E14 for XP events.
+**Alternative not selected:** Equal one-share-per-piece allocation would give 4/5 Heavy and 1/5 Light in that example. The weighted option is now selected. Coverage expresses armor commitment and supports mixed training. Empty-slot handling and the exact coverage-based mastery benefit formula remain open under E14; XP fractions do not settle those decisions.
 
 **Source pages:** `Gear-Slots-&-Silhouette.md`, `Armor-Data-Model.md`.
 
@@ -88,15 +88,15 @@ Strong Strike still grants weapon-only XP, while the general provisional hand-sh
 
 **Source pages:** `Ability-List.md`, `Abilities-&-Spells.md`, `Skills-&-Proficiencies.md`.
 
-### E14 — Armor XP after the encounter-pool retirement
+### E14 — Armor XP and coverage-based mastery — Partially Resolved
 
-The general per-action model is agreed, but armor XP events, budget/rate, allocation, and mixed-armor proficiency benefits remain open. Armor references now distinguish candidate coverage shares from the retired encounter-wide pool. The older weights are preserved as a candidate rather than a final rule.
+**Resolved XP structure:** Qualifying combat actions generate a small, role-neutral armor XP budget, divided among equipped armor types using E05's 2/2/1/1/1 weights. Reuse the action eligibility and normalization principles in [[Skill XP]]: effective intervals for auto-attacks, a common GCD-only award with bounded cooldown bonuses and authored exceptions for activated abilities, and no duplicate full awards from hits/ticks. There are no type-specific bonuses and no additional defensive-practice award for taking hits, dodging, or holding threat. Armor allocation is distinct from the conserved weapon/support hand budget.
 
-**Active discussion, not adopted:** The user proposed a small baseline from useful combat actions so back-line casters/DPS can train their worn armor, with possible bonuses for hits taken, dodges, casting, attacks, or holding enemy attention. They also raised whether most roles should be viable in most armor. The assistant suggested testing a role-neutral baseline before type-specific bonuses. Neither proposal is selected. Define event normalization, multi-hit/tick boundaries, defensive bonus limits, threat-table meaning, and separate-versus-shared XP budgets before implementation.
+**Remaining XP work:** Tune the armor budget/rate, useful-effect tests for support/utility actions, combined auto-attack/ability rates, multi-hit/tick/trigger boundaries, empty-slot allocation, rounding, and capped-skill redistribution. Do not restore the retired encounter-wide pool or add defensive/type-specific bonuses while resolving these details.
 
-The user's initial bonus examples were Heavy/Medium for taking hits (more for Heavy), Light for dodges/spells, Medium for attacks, and all worn types for maintaining highest threat. These are brainstorming examples, not approved class/armor pairings or numerical awards.
+**Retired brainstorm:** Heavy/Medium XP bonuses for taking hits (more for Heavy), Light bonuses for dodges/spells, Medium bonuses for attacks, and all worn types for highest threat were considered. These bonuses are not part of the adopted role-neutral system; armor types are not assigned to combat roles by XP triggers.
 
-**Separate benefit question:** Do armor proficiency bonuses depend on worn coverage, and if so how? XP weighting alone does not determine the eventual benefit of one off-type piece. Keep per-skill numeric formulas as reference values without inventing coverage multipliers. The Heavy proficiency formula currently adds mitigation percentage points, despite older Armor Rating wording; avoid implementing both as separate bonuses. Magic and utility XP routing also remain open.
+**Mastery direction agreed; exact formula open:** Proficiency means skill mastery. Automatic armor skill bonuses depend on equipped armor-type coverage and should describe that condition explicitly, such as "Increase X for every Y [armor type] equipped." Decide whether benefits count each piece equally or reuse XP coverage weights, then define per-coverage values and partial-suit behavior. Keep existing per-skill numeric formulas as references until this is specified. The Heavy proficiency formula adds mitigation percentage points, despite older Armor Rating wording; do not implement both as separate bonuses. Earned permanent stat growth is separate and remains permanent; coverage requirements for purchased abilities need explicit authoring. Family set bonuses already use 2/3/4 matching-family pieces, cap at four, and remain worth less than one Major block swap. They are distinct from Heavy/Medium/Light mastery benefits. Magic and utility XP routing also remain open.
 
 **Source pages:** `Skills-&-Proficiencies.md`, `Armor-Data-Model.md`, `Gear-Slots-&-Silhouette.md`, `Glossary.md`.
 

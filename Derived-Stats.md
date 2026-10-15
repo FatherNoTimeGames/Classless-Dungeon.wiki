@@ -6,7 +6,7 @@
 
 Derived combat and resource values use Effective Stats and relevant proficiencies. Numeric conversions and caps are provisional tuning baselines; exceptions and conflicts remain explicit.
 
-The amount of armor proficiency benefit granted by mixed armor coverage is not yet defined. The Light Dodge and armor Anti-Crit entries below preserve numeric per-skill baselines; they do not decide whether one worn piece grants the full bonus or a coverage-based portion. See [[Armor Data Model]] and [[Open Questions]].
+Automatic armor proficiency benefits will depend on equipped armor-type coverage. The exact counting rule and per-coverage values are not yet defined. The Light Dodge and armor Anti-Crit entries below preserve numeric per-skill reference baselines pending that formula; they are not complete mixed-armor calculations or grants of full benefit from one piece. See [[Armor Data Model]] and [[Open Questions]].
 
 ## Derived Stat Conversions
 

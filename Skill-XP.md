@@ -2,9 +2,9 @@
 
 # Skill XP
 
-> **Review note:** Strong Strike still has an older weapon-only XP exception. Armor/magic/utility allocation and event boundaries are open. See [[Open Questions]].
+> **Review note:** Strong Strike still has an older weapon-only XP exception. Armor XP uses the role-neutral, weighted-coverage rule below; numerical awards and remaining action boundaries are open. Magic/utility routing also remains open. See [[Open Questions]].
 
-This page owns action eligibility, XP routing, auto-attack normalization, ability awards, and Hand Share XP. The entire Hand Share XP model remains a provisional baseline, open to discussion and tuning.
+This page owns action eligibility, XP routing, auto-attack normalization, ability awards, Hand Share XP, and armor XP allocation. The entire Hand Share XP model remains a provisional baseline, open to discussion and tuning.
 
 ## Skill XP Per Action
 
@@ -99,7 +99,36 @@ The bonus is 1 for an ordinary GCD-only ability. Abilities with their own cooldo
 
 Bonus shape/cap, base-versus-effective personal cooldown selection, cast/channel duration, charges/resets, one-award-per-activation boundaries, and interaction with auto-attack XP remain open. Waiting longer than an ability's configured recovery does not increase its award. The confirmed action eligibility rules above apply regardless of the final formula.
 
-### Progression and Feedback
+## Armor Skill XP
+
+**Agreed rule:** A character's qualifying combat actions generate a small, role-neutral armor XP budget, divided among the armor types they have equipped. Tanks, damage dealers, healers, and other support characters use the same rule; no particular action category favors Heavy, Medium, or Light armor.
+
+Use `A` for the armor XP budget, distinct from the weapon/support budget `X`. Dividing armor XP does not change the Hand Share XP recipients or multiply either budget. The size of `A` and its rate relative to other skill XP remain tuning work.
+
+### Equipped Coverage Shares
+
+| Armor slot | XP shares |
+| --- | --- |
+| Chest | 2 |
+| Legs | 2 |
+| Head | 1 |
+| Hands | 1 |
+| Boots | 1 |
+
+With all five slots equipped, there are **7 shares**. Add the shares belonging to each armor type and distribute that action's armor budget proportionally. Four Heavy pieces with a Light helmet receive **6A / 7 Heavy XP** and **A / 7 Light XP**; all allocations total `A`. A full suit of one type receives the whole armor budget, rather than a separate full award for every piece. Empty-slot handling and capped-skill redistribution still require explicit rules.
+
+### Eligibility and Action Normalization
+
+- Reuse the qualifying-action eligibility above: successful execution is required; failed/cancelled actions and ineffective repetition earn nothing. Executed attacks that miss through hit/evasion resolution still qualify.
+- Reuse auto-attack normalization by the effective attack interval after speed modifiers. Faster weapons should not produce more armor training merely by attacking more often; waiting alone earns nothing.
+- Reuse the common GCD-only ability award, bounded cooldown bonus, and explicitly tuned exceptions as the normalization principles for activated actions. Armor award sizes remain tunable.
+- Define multi-hit, periodic, triggered, and overlapping action boundaries consistently with the action rules above; extra hits or ticks must not accidentally create duplicate full budgets.
+- **No type-specific XP bonuses.** Casting, dealing damage, dodging, taking hits, or holding threat do not favor one armor type's training rate.
+- **No additional defensive-practice award.** Receiving a hit, dodging an incoming attack, or holding highest threat does not independently award extra armor XP.
+
+Exact useful-effect tests for support/utility actions and the combined rate from auto-attacks plus activated abilities remain authoring/tuning work. Coverage-based armor mastery benefits are a separate matter from XP allocation; see [[Armor Data Model]].
+
+## Progression and Feedback
 
 - **Capped skills:** The existing rule that capped skills drop out and redistribute their share is retained in principle. Its exact interaction with weighted shares and all-capped configurations needs definition under the per-action model.
 - **Permanent growth:** Hand-share XP is separate from permanent `accumulated_skill_bonus`. The existing 1.5x 2-Handed growth bonus is not automatically removed or doubled. Review the combined balance explicitly. See [[Skill List]] and [[Derived Stats]].
@@ -107,12 +136,12 @@ Bonus shape/cap, base-versus-effective personal cooldown selection, cast/channel
 - **Transparency:** Each awarded action should be inspectable by total XP and recipient allocation. An encounter summary can aggregate those awards; it does not create a second XP budget.
 - **Retired encounter gate:** The old encounter-wide 15% output / three-use contribution threshold and end-of-encounter forfeiture rules are superseded by the per-action model. Any future anti-farming or meaningful-action restrictions need explicit authoring rather than silently restoring that encounter gate.
 
-### Remaining Allocation Work
+## Remaining Allocation Work
 
-- Armor training is actively under discussion: useful-action baselines, incoming hit/dodge events, possible type-specific bonuses, and threat/attention were proposed without selecting a rule. Equal versus weighted armor coverage and proficiency-benefit coverage are separate decisions. See E05/E14 in [[Open Questions]]; do not infer an adopted armor system from the weapon Hand Share XP examples.
+- Tune the small armor budget and define empty-slot handling, useful-effect tests, combined action rates, and capped-skill behavior. The role-neutral rule, 2/2/1/1/1 XP weights, and exclusion of type-specific/defensive bonuses are agreed. Exact coverage-based mastery formulas remain separate work; see E05/E14 in [[Open Questions]].
 - Implement the agreed role-separated tag/Inspector authoring approach; exact schema names, requirements syntax, and validation remain to be specified.
 - Specify Shield/Focus and other hand configurations not covered by the confirmed examples.
-- Define XP events and allocation for Armor, Magic, and Utility skills, including whether they share or have separate action budgets.
+- Define XP events and allocation for Magic and Utility skills, including their relationship to other action budgets.
 - Define one XP-bearing action for dual strikes, multi-hit attacks, periodic ticks, and triggered counter-attacks to prevent accidental duplicate awards. Completed attacks that miss through hit/evasion resolution still qualify for XP.
 - Define rounding/remainders and maximum-level redistribution while preserving the intended action budget.
 - Compare XP per unit of combat time as well as XP per action; equal awards per action do not by themselves normalize different attack speeds.

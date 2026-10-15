@@ -10,7 +10,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Affix Block|Affixes & Modularity]]:** Reusable, authored component attached to item shells. Provides stat bonuses, damage modifiers, status effects.
 
-- **[[Anti-Crit|Derived Stats]]:** Defensive stat reducing incoming critical strike chance. Granted by armor proficiency skills (0.25% per level).
+- **[[Anti-Crit|Derived Stats]]:** Defensive stat reducing incoming critical strike chance. Granted by armor mastery skills (0.25% per level reference); exact equipped-coverage application remains open.
 
 - **[[Armor Rating|Armor Data Model]]:** Flat value from equipped armor contributing to physical damage mitigation.
 
@@ -32,7 +32,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[CC Threshold|Enemy Behavior]]:** Meter filling when CC effects land on elites/bosses. At 100 points, enemy Staggers.
 
-- **[[Coverage Weight|Gear Slots & Silhouette]]:** Candidate weighting for dividing an armor XP budget among equipped armor types. Equal versus weighted shares, XP triggers, and proficiency-benefit scaling remain under discussion; this is not the retired encounter-wide Skill XP Pool.
+- **[[Coverage Weight|Gear Slots & Silhouette]]:** Armor XP allocation weight: Chest/Legs 2 shares each; Head/Hands/Boots 1 each. Qualifying combat actions generate a small role-neutral budget, with no type-specific or additional defensive award. Mastery benefits also depend on coverage, but their exact formula is separate and remains open.
 
 - **[[Crafting Scraps|Hub Economy & Crafting]]:** Generic crafting currency obtained by salvaging unwanted items.
 
@@ -113,6 +113,8 @@ A quick reference for design terminology. Linked system pages contain the full r
 - **[[Pause Commands|Combat Timing & Actions]]:** Tactical commands issued while game is paused. Each unit can queue max 3 commands.
 
 - **[[Pity Timer|Loot Generation]]:** Later-prototype bad-luck protection guaranteeing at least a specified quality tier after its eligible threshold. V1 uses basic drop rates.
+
+- **[[Proficiency|Skills & Proficiencies]]:** Mastery represented by skill level. Armor mastery benefits depend on equipped type coverage; this is separate from earned permanent stat growth and family set bonuses.
 
 ## Q
 
