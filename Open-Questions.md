@@ -345,6 +345,7 @@ Multiple routes, entrances, exits, and different mission experiences within fixe
 
 ## Hub and Persistence Open Work
 
+- **Overall Hub progression beyond feature unlocks:** Decide whether the Hub has an overarching progression structure, what advances it, and how it governs upgrade availability and purchase costs alongside individual NPC/service progression. No Hub-wide level, XP track, or additional progression currency is selected.
 - Save/load schema, versioning, migrations, and recovery.
 - Persistence of player-owned skill progression, including Salvaging, independently of party membership.
 - Downing, death, injuries, failed-expedition consequences, and loot retention.
