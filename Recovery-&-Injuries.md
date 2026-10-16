@@ -6,7 +6,7 @@ This page owns the agreed downing, resurrection access, return-to-Hub recovery, 
 
 ## Design Goal
 
-Support repeated dungeon runs from a Hub, with modest, recoverable consequences for failure. Recovery should be short and predictable. A small reserve roster is expected for build flexibility, Hub training, and covering treatment absences; routine setbacks should not require a large reserve roster or make replacing experienced characters the focus of play. See [[Classless Characters]].
+Support repeated dungeon runs from a Hub, with consequential, recoverable setbacks. Minor-injury penalties should be concerning enough to influence deployment and treatment decisions rather than be routinely ignored. Recovery should be short and predictable. A small reserve roster is expected for build flexibility, Hub training, and covering treatment absences; routine setbacks should not require a large reserve roster or make replacing experienced characters the focus of play. See [[Classless Characters]].
 
 ## Downing and Resurrection
 
@@ -26,10 +26,11 @@ Some debuffs, such as curses, persist until removed. An appropriate ability can 
 - **Confirmed trigger:** A character's first downing in a run always causes one minor injury. It persists after resurrection; if the character is extracted while downed, its treatment can run alongside Hub recovery.
 - **Per-run cap:** A character can acquire at most **one new minor injury per run**. Repeated downing/resurrection during that run cannot add more minor injuries.
 - **Accumulation across runs:** Existing untreated injuries do not prevent acquiring that run's new minor injury. A character entering a run with one injury and then being downed can leave with two. The per-run cap limits new injuries, not the total a character can carry. No total concurrent-injury cap is selected.
-- Minor injuries are **named conditions with numerical penalties only**. They do not disable actions, abilities, or equipment access. Their modest penalties persist until treated; resurrection and ordinary resource restoration do not automatically cure them.
+- **Selection:** Choose the injury randomly from a shared authored pool. It is not selected according to the damage or attack that caused the downing. Pool contents and any probability weights remain to be authored.
+- Minor injuries are **named conditions with exactly two negative numerical effects each**. Initially, penalties modify specific combat values directly rather than core attributes. They do not impose action locks, remove abilities, or disable equipment access. Their penalties persist until treated; resurrection and ordinary resource restoration do not automatically cure them.
 - **Separate instances, additive penalties:** Receiving the same named injury on a later run creates another distinct injury instance, not a stack on one shared condition. Matching penalties add together; instances remain distinct for display and treatment tracking.
-- **Arithmetic illustration only:** Two separate instances each applying a 5% maximum-Health penalty produce a combined 10% penalty, rather than two multiplicative reductions. This explains addition; it does not author an injury or select its magnitude.
-- The injury catalog, assignment method, penalty magnitudes, and total concurrent-injury limit if any remain open. Accumulating minor injuries does not establish an automatic major-injury escalation rule.
+- **Arithmetic illustration only:** Considering just the Health component, two separate injury instances each applying a 5% maximum-Health penalty produce a combined 10% penalty, rather than two multiplicative reductions. Each injury also has its second negative effect. This explains addition; it does not author an injury or select its magnitude.
+- The injury catalog, paired effects/magnitudes, pool probabilities, and total concurrent-injury limit if any remain open. Accumulating minor injuries does not establish an automatic major-injury escalation rule.
 - Do not use overkill damage as the baseline rule for injury severity.
 
 Major injuries, escalation, limb loss, and prosthetics require separate discussion. No escalation threshold, permanent-injury rule, equipment-slot loss, or prosthetic benefit/penalty is selected.
@@ -84,7 +85,7 @@ Upgrade costs/availability, authored curse durations, and treatment upgrades rem
 
 ## Remaining Decisions
 
-- Named minor-injury catalog, assignment method, numerical penalty magnitudes, and total concurrent-injury limit if any. Duplicate injuries are separate instances with additive penalties, as specified above.
+- Named minor-injury catalog, each injury's two combat-value penalties and their magnitudes, random-pool probabilities, and total concurrent-injury limit if any. Duplicate injuries are separate instances with additive penalties, as specified above.
 - Resurrection ability roster and authored costs, restrictions, Health/resource restoration, and interruption behavior.
 - Test the initial one-day minor-injury and two-day downed-recovery durations, unlimited patient capacity, and time-only routine treatment. Define upgrade costs/availability, curse-specific durations/eligibility, and treatment upgrades.
 - Major-injury escalation, limb loss/prosthetics, and party wipes: dedicated later discussions.
