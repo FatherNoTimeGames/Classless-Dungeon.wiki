@@ -18,7 +18,7 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
 
 Implement and verify party mechanics and the downed state before introducing the initial minor-injury test pool. Schedule that pool at the end of the version containing those mechanics, or in a subsequent version. The party/downed milestone's exact version number is not yet assigned; this dependency does not add injuries or downing to V1 automatically.
 
-The agreed initial entries are **Bruised Ribs** (maximum Health −10%, maximum Mana −10%) and **Concussion** (damage dealt −10%, healing done −10%). [[Recovery & Injuries]] owns their definitions, separate-instance/additive rules, treatment, and open pool/boundary decisions. These are test baselines, not a completed final injury catalog. Major injuries remain outside this test commitment.
+The agreed initial entries are **Bruised Ribs** (maximum Health −10%, maximum Mana −10%) and **Concussion** (damage dealt −10%, healing done −10%), with equal selection weight (50% each). Separate injury instances add their penalties, with combined injury reductions capped at 50% per affected combat value as an initial safeguard. Equal weights and comparable practical severity remain the goal for the expanded pool. [[Recovery & Injuries]] owns the definitions, treatment, and remaining decisions. These are test baselines, not a completed final injury catalog. Major injuries remain outside this test commitment.
 
 ## V1 Prototype: The Math & Mechanics Sandbox
 

@@ -26,11 +26,12 @@ Some debuffs, such as curses, persist until removed. An appropriate ability can 
 - **Confirmed trigger:** A character's first downing in a run always causes one minor injury. It persists after resurrection; if the character is extracted while downed, its treatment can run alongside Hub recovery.
 - **Per-run cap:** A character can acquire at most **one new minor injury per run**. Repeated downing/resurrection during that run cannot add more minor injuries.
 - **Accumulation across runs:** Existing untreated injuries do not prevent acquiring that run's new minor injury. A character entering a run with one injury and then being downed can leave with two. The per-run cap limits new injuries, not the total a character can carry. No total concurrent-injury cap is selected.
-- **Selection:** Choose the injury randomly from a shared authored pool. It is not selected according to the damage or attack that caused the downing. The initial entries are specified below; further entries and probability weights remain to be authored.
+- **Selection:** Choose the injury randomly from a shared authored pool, with equal weight for each injury type. The two initial entries therefore each have a 50% chance. Equal selection weight remains the goal as the pool expands; injuries should be balanced for comparable practical severity across builds, rather than making some rolls substantially worse. It is not selected according to the damage or attack that caused the downing.
 - Minor injuries are **named conditions with exactly two negative numerical effects each**. Initially, penalties modify specific combat values directly rather than core attributes. They do not impose action locks, remove abilities, or disable equipment access. Their penalties persist until treated; resurrection and ordinary resource restoration do not automatically cure them.
 - **Separate instances, additive penalties:** Receiving the same named injury on a later run creates another distinct injury instance, not a stack on one shared condition. Matching penalties add together; instances remain distinct for display and treatment tracking.
+- **Cumulative penalty ceiling — initial baseline:** Combined injury-derived reductions are capped at **50% for each affected combat value**, after adding the active injury-instance penalties for that value. Different injury names affecting the same value share that ceiling. This caps the numerical reduction, not the number of recorded injury instances, and does not define an overall cap for unrelated debuffs or other modifiers.
 - **Arithmetic illustration only:** Considering just the Health component, two separate injury instances each applying a 5% maximum-Health penalty produce a combined 10% penalty, rather than two multiplicative reductions. Each injury also has its second negative effect. This explains addition; it does not author an injury or select its magnitude.
-- Further injury entries and effect pairs, pool probabilities, cumulative-penalty bounds, and total concurrent-injury limit if any remain open. The initial catalog's magnitudes are agreed test baselines. Accumulating minor injuries does not establish an automatic major-injury escalation rule.
+- Further injury entries and effect pairs and total concurrent-injury limit if any remain open. Test the initial magnitudes, practical severity across builds, and the 50% per-value injury ceiling. Accumulating minor injuries does not establish an automatic major-injury escalation rule.
 - Do not use overkill damage as the baseline rule for injury severity.
 
 Major injuries, escalation, limb loss, and prosthetics require separate discussion. No escalation threshold, permanent-injury rule, equipment-slot loss, or prosthetic benefit/penalty is selected.
@@ -44,7 +45,7 @@ These two entries are agreed for the initial injury test pool. Their values rema
 | Bruised Ribs | Maximum Health −10% | Maximum Mana −10% |
 | Concussion | Damage dealt −10% | Healing done −10% |
 
-Both entries use the ordinary one-day minor-injury treatment baseline. Pool probabilities, cumulative-penalty bounds, and further entries remain separate decisions.
+Both entries have equal selection weight (50% each) and use the ordinary one-day minor-injury treatment baseline. Five Bruised Ribs instances reach −50% maximum Health and −50% maximum Mana; additional instances remain recorded but cannot increase those injury reductions beyond the ceiling. Concussion uses the same per-value ceiling for damage dealt and healing done. Other effects retain their separate modifier rules.
 
 **Implementation timing:** Introduce this pool at the end of the prototype version in which party mechanics and the downed state are implemented, or in a subsequent version. Those mechanics must be working first. The exact version number remains unassigned; this does not automatically add injuries to V1. See [[Prototypes]].
 
@@ -98,7 +99,7 @@ Upgrade costs/availability, authored curse durations, and treatment upgrades rem
 
 ## Remaining Decisions
 
-- Extend the named catalog beyond the two agreed initial entries; test their magnitudes and define random-pool probabilities, cumulative-penalty bounds, and total concurrent-injury limit if any. Duplicate injuries are separate instances with additive penalties, as specified above.
+- Extend the named catalog beyond the two agreed initial entries while retaining equal selection weight and aiming for comparable practical severity. Test their magnitudes and the 50% per-value injury ceiling; decide a total concurrent-injury limit, if any. Duplicate injuries remain separate instances with additive penalties.
 - Resurrection ability roster and authored costs, restrictions, Health/resource restoration, and interruption behavior.
 - Test the initial one-day minor-injury and two-day downed-recovery durations, unlimited patient capacity, and time-only routine treatment. Define upgrade costs/availability, curse-specific durations/eligibility, and treatment upgrades.
 - Major-injury escalation, limb loss/prosthetics, and party wipes: dedicated later discussions.
