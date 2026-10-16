@@ -11,6 +11,8 @@ Support repeated dungeon runs from a Hub, with consequential, recoverable setbac
 ## Downing and Resurrection
 
 - A party character reaching **0 HP** enters a downed state.
+- Downed characters are excluded from enemy targeting and take no further damage while downed. Enemies choose among the remaining valid active targets.
+- Entering the downed state clears the character's accumulated threat from enemy threat tables. Resurrection does not restore that cleared threat; subsequent threat follows the normal rules in [[Threat & Targeting]].
 - Resurrection can occur in or out of combat, but must occur inside the dungeon. Individual abilities still need their own targeting, costs, cast times, and use restrictions.
 - A character still downed when the run ends is extracted into a Hub recovery state and cannot deploy until recovery is complete. The initial recovery duration is two days, as specified below.
 - Characters returning without being downed regain full Health and resources. This restoration does not remove persistent curses or untreated injuries.
@@ -105,6 +107,7 @@ Upgrade costs/availability, authored curse durations, and treatment upgrades rem
 
 - Extend the named catalog beyond the two agreed initial entries while retaining equal selection weight and aiming for comparable practical severity. Test their magnitudes and the 50% per-value injury ceiling; decide a total concurrent-injury limit, if any. Duplicate injuries remain separate instances with additive penalties.
 - Resurrection ability roster and authored costs, restrictions, Health/resource restoration, and interruption behavior.
+- Behavior of temporary statuses on a downed target and ongoing effects owned by a downed source, including their threat generation.
 - Test the initial one-day minor-injury and two-day downed-recovery durations, unlimited patient capacity, and time-only routine treatment. Define upgrade costs/availability, curse-specific durations/eligibility, and treatment upgrades.
 - Major-injury escalation, limb loss/prosthetics, and party wipes: dedicated later discussions.
 - Engineering and the Tinkerer: explore a relationship analogous to [[Cartography]] and [[Hub Intel]] in a separate discussion; no ownership or progression structure is selected.
