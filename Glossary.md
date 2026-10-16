@@ -40,7 +40,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 ## D
 
-- **[[Dungeon|Dungeon & Mission Design]]:** Fixed multi-route geography supporting different missions, with varying placements, objectives, and active entrances/exits.
+- **[[Dungeon|Dungeon & Mission Design]]:** Fixed multi-route geography supporting different missions, with varying placements, objectives, and active entrances/exits. When referring to a run, dungeon, expedition, and mission are interchangeable; a contract is separate.
 
 - **[[Damage Classification|Combat Resolution]]:** Physical or magical classification used to route mitigation. Magical sources include elemental and generic magic damage.
 
@@ -62,7 +62,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Effective Stats|Core Stats & Progression]]:** Inherent Stats + gear + buffs + passives. Used for all combat calculations.
 
-- **[[Expedition|Hub & Persistence]]:** Dungeon run where party explores zones, fights enemies, collects loot.
+- **[[Expedition|Hub & Persistence]]:** A mission/dungeon run where the party explores, fights enemies, and collects loot. Each run costs one day under [[Calendar]]; contracts are separate objectives.
 
 - **[[Expedition Materials|Hub Economy & Crafting]]:** Specific materials dropping from enemies, used in crafting.
 

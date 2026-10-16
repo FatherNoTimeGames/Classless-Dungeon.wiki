@@ -95,8 +95,8 @@ The Hub has three static crafter NPCs: a **Blacksmith** (weapons and heavy armor
 The Hub Vendor sells a rotating stock of **fully authored equipment**, including composed items and unmodified T0 base shells. It does not sell raw crafting materials.
 
 - **T0 stock:** Vendors supply unmodified T0 equipment alongside crafting; higher-level [[Salvaging]] is also intended to recover existing shells. Exact stock and prices remain tuning decisions.
-- **Restock schedule:** The vendor's inventory refreshes automatically on a schedule (e.g., after every 2 completed expeditions). The exact schedule is a tuning candidate.
-- **Paid refresh:** The player can pay a Gold "Scout Fee" to force an immediate restock at any time. This is a Gold sink for players who want to check the vendor more often.
+- **Restock schedule:** Natural restocks follow [[Calendar]], initially every **3 days**, open to testing. Each expedition costs one day and manually passed days also count. This replaces the older example of every 2 completed expeditions.
+- **Paid refresh:** The player can pay a Gold "Scout Fee" for an immediate restock. Use a fixed starting fee, increasing with subsequent paid refreshes until the next natural restock resets it. Paid refreshes leave the natural restock schedule unchanged. Exact prices, escalation steps, and usefulness remain to be tested; no scaling with party level or wealth is selected.
 - **Inventory composition:** The vendor's stock is a curated, authored list of items appropriate to the player's current progression bracket. It is not randomly generated. The designer controls what can appear.
 - **Secondary recipe purchases:** The vendor can sell block and base-shell recipes for Gold alongside primary discovery through [[Salvaging]]. These are permanent unlocks, not consumables. Exact stock and acquisition balance remain open.
 

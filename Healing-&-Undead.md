@@ -29,4 +29,4 @@ Abilities still need explicit legal-target rules. A non-ally is not automaticall
 
 Ordinary Light **resurrection** is intended to require a somewhat rare, expensive reagent. This reagent direction does not apply to routine healing; Mending Light retains its current Mana-only cost. The resurrection spell, reagent, quantity, prices, and exact availability are not yet authored.
 
-Late-game necromantic resurrection, undead transformation, repeat-resurrection costs, thematic weaknesses/resistances, and injury consequences remain under discussion in [[Open Questions]] → Hub and Persistence Open Work. No death/downing or injury system is complete yet.
+[[Recovery & Injuries]] owns the agreed 0-HP downing, in-dungeon resurrection access, Hub recovery, and one-minor-injury-per-run cap. Exact resurrection abilities and treatment values remain open. Late-game necromantic resurrection, undead transformation, repeat-resurrection costs, thematic weaknesses/resistances, and major-injury consequences remain under discussion in [[Open Questions]] → Hub and Persistence Open Work.

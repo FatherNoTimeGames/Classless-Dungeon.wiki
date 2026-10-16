@@ -2,7 +2,7 @@
 
 # Hub & Persistence
 
-The Hub is the between-expedition base for party management, equipment, training, information gathering, and trade. The functions below define the current Hub scope. Detailed persistence, recovery, and interface rules remain open.
+The Hub is the between-expedition base for party management, equipment, training, information gathering, recovery, and trade. [[Calendar]] owns the day-based loop; [[Recovery & Injuries]] owns the agreed recovery framework. Detailed persistence and interface rules remain open.
 
 ## Core Functions
 
@@ -12,6 +12,8 @@ The Hub is the between-expedition base for party management, equipment, training
 - **Training Grounds:** Recruits left behind can passively gain Skill XP in a chosen weapon or armor skill. See [[Skills & Proficiencies]].
 - **Hub Intel Upgrades:** [[Cartography]] levels qualify [[Hub Intel]] improvements. The first enemy-focused purchase pair offers Attack Types versus combined Weaknesses/Resistances; both remain learnable. Later forecasts include mission rosters, abilities/boss information, and mechanics. Cartography directly unlocks [[Encyclopedia]] recording independently of purchasing Intel. Intel's owner, leveling, later pairs, and relationship between Skill Points and existing Gold costs remain open.
 - **Vendor / Trade:** Buy and sell equipment and manage the Hub economy. Specific trade interactions remain to be designed; no multiplayer trading system is specified. See [[Loot Overview]].
+- **Calendar:** Each expedition costs one day; the player can also manually pass days. Recovery and scheduled availability use this shared clock. See [[Calendar]].
+- **Triage:** Treat extracted downed characters, injuries, and eligible persistent curses over short, predictable periods. Improvements are purchased, not earned through patient-treatment XP. See [[Recovery & Injuries]].
 - **Player-Owned Progression:** [[Salvaging]] and [[Cartography]] belong to the player independently of recruits or Hub crafter NPCs, with meta progression passives and no character-training interaction. Salvaging is available in the Hub/between fights; Cartography passively develops map and Encyclopedia knowledge during expeditions. Their detailed progression rules have separate owners.
 
 ## Party Swapping

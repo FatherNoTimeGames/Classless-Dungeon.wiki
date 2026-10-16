@@ -62,7 +62,7 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
 *   **Factions & Contracts:** Factions A, B, and C. Expedition contracts that reward specific Expedition Materials and Reputation.
 *   **Recipe System:** Basic recipe discovery through Salvaging analysis supplies knowledge for NPC crafting. Gold purchases are a secondary source. Exact V2 recipe coverage and analysis rules remain to be authored.
 *   **Pity Timers:** Bad luck protection on the general expedition loot table. Count individual eligible equipment drops; a tier-or-higher result resets that tier's counter. Provisional T2/T3 streak thresholds are 5/10 below-tier drops, forcing the next eligible equipment item once reached. Respect tier-availability gates; full semantics and open persistence/eligibility work live in [[Loot Generation]].
-*   **Vendor Refresh:** Time-based restocking and Gold-paid "Scout Fee" forced refreshes.
+*   **Vendor Refresh:** [[Calendar]]-based natural restocks (initially every three days) and Gold-paid "Scout Fee" forced refreshes. Paid fees escalate until the natural restock resets them; exact costs remain for testing. Full calendar/recovery implementation milestones still require scoping; the agreed [[Recovery & Injuries]] framework does not expand V1 automatically.
 *   **Base Shell Variants:** Introduction of higher-tier base shells (e.g., Cold-Iron, Shadowweave) for higher-level zones.
 *   **Player-Facing Salvaging:** Inventory interface for breaking down loot into Crafting Scraps, player-owned skill progression, and basic recipe discovery through analysis. Follow the confirmed Hub/between-fights access rule and per-source-item XP baseline. Advanced shell/block recovery milestones remain unassigned.
 

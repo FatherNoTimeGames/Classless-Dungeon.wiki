@@ -8,6 +8,8 @@ Dungeons should support multiple routes, possibilities, entrances, and exits. Di
 
 ## Dungeon and Mission Roles
 
+When referring to an activity, mission, expedition, and dungeon run mean the same thing; each costs one day under [[Calendar]]. A contract is a separate objective. "Dungeon" also names the fixed location that supports multiple runs, as used below.
+
 - A dungeon supports more than one mission rather than functioning as a single fixed route through its content.
 - Multiple entrances/exits and route choices support different mission experiences.
 - Higher-level [[Cartography]] can unlock alternative player-chosen entrances. Exact discovery prerequisites and permitted entrances for each mission remain open.

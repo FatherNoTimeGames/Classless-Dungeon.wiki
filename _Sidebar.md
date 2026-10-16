@@ -53,6 +53,8 @@
 - [[Enemy Catalog]]
 - [[Dungeon & Mission Design]]
 - [[Hub & Persistence]]
+- [[Calendar]]
+- [[Recovery & Injuries]]
 - [[Hub Intel]]
 
 **Presentation and Reference**

@@ -70,6 +70,8 @@ Superseded specifications are explicitly marked as historical, including [[Retir
 - [[Enemy Catalog]]
 - [[Dungeon & Mission Design]]
 - [[Hub & Persistence]]
+- [[Calendar]]
+- [[Recovery & Injuries]]
 - [[Hub Intel]]
 
 ## Presentation and Reference
