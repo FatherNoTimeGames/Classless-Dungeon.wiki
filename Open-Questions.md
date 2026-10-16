@@ -228,9 +228,11 @@ The earlier “Magic damage taken −8%” wording is superseded by this explici
 
 **Source pages:** `Affixes-&-Modularity.md`, `Ability-Tags-&-Authoring.md`, `Derived-Stats.md`, `Status-Catalog.md`.
 
-### E26 — Healing critical chance and target Anti-Crit
+### E26 — Healing critical chance and target Anti-Crit — Resolved
 
-The periodic rules allow damage and healing ticks to crit, then describe all ticks as using source Critical Strike Chance against target Anti-Crit. Applied literally, an ally's armor mastery would reduce critical healing received. Decide whether Anti-Crit reduces incoming damage crits only, and specify direct-heal/HoT critical chance consistently. Retain the existing 2.0× healing critical multiplier; dynamic HoT source scaling does not by itself settle this target-side interaction. Include it in the pre-Godot ability/status review.
+Direct healing and HoTs ignore an allied recipient's Anti-Crit. Actual healing of a non-ally, when permitted by the ability, applies target Anti-Crit against the healer's critical chance. The previous blanket application to allied healing is superseded. Damage always uses its normal target Anti-Crit rule, including restorative Light converted to Holy damage against allied undead. Resolve the outcome before one critical roll; the baseline critical multiplier remains 2.0×.
+
+Restorative Light retains WIS-based healing scaling against undead and resolves as Holy damage regardless of allegiance. Dark Magic healing is exclusive to undead. [[Healing & Undead]] owns these interactions and the remaining target/hit/bonus-matching questions. Ordinary Light resurrection is intended to require a somewhat rare, expensive reagent; routine healing such as Mending Light retains its Mana-only cost. Resurrection abilities, values, and exact reagents remain to be authored before implementation.
 
 **Source pages:** `Derived-Stats.md`, `Combat-Resolution.md`, `Status-Effects-Schema.md`, `Armor-Data-Model.md`.
 
@@ -346,6 +348,7 @@ Multiple routes, entrances, exits, and different mission experiences within fixe
 - Save/load schema, versioning, migrations, and recovery.
 - Persistence of player-owned skill progression, including Salvaging, independently of party membership.
 - Downing, death, injuries, failed-expedition consequences, and loot retention.
+- **Undead resurrection design:** Define the proposed late-game Dark ability that raises an ally with the undead trait, its exceptionally rare initial reagent, and subsequent high-Mana-only undead resurrection. Decide whether transformation is permanent/reversible, its thematic benefits/drawbacks, and its interaction with injuries/recovery. Consider Fire/Holy/Blunt weaknesses and Dark/Blood/Lightning resistance as candidates, with no magnitudes selected. Blood is currently a school with physical direct effects and Bleed, so define whether the proposed protection targets that school, Bleed, or another explicitly authored category. See [[Healing & Undead]].
 - Recruitment and dismissal costs and safeguards.
 - Constrained total recruit base-stat budget/distribution, early/mid-game party-establishment focus, and mixed-level scaling with unrestricted acquired equipment.
 - Stash/inventory limits and expansion.

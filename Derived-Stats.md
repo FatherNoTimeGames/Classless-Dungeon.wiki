@@ -15,7 +15,7 @@ Automatic armor proficiency benefits use the same coverage weights as XP: Chest/
 | Derived value | Formula, cap, and exceptions |
 | --- | --- |
 | Dodge Chance | AGI × 1.5, plus Light Armor proficiency at 0.5% per skill level. Normal cap: 75%; explicit authored cap increases apply as described above. |
-| Critical Strike Chance | LCK × 3. Cap: 75%, reduced by the target's Anti-Crit. Applying target Anti-Crit to direct healing/HoTs is under review in E26 of [[Open Questions]]. |
+| Critical Strike Chance | LCK × 3. Cap: 75%. Damage crits are reduced by target Anti-Crit. Direct healing/HoTs ignore an allied recipient's Anti-Crit; actual healing of a non-ally uses it. Converted Light restoration is Holy damage and uses damage rules. See [[Healing & Undead]]. |
 | Critical Multiplier | Baseline 2.0× across physical attacks, spells, DoTs, and HoTs. Explicit damage modifiers still apply to their authored scope: Ignite specifies 2.5× critical damage against Burning targets, not a change to every critical heal. |
 | Maximum Health | Baseline 50 + VIT × 10 + Level × 5, plus applicable explicit bonuses. Medium Armor mastery adds a coverage-weighted Health bonus; its reference coefficient remains unauthored in [[Armor Data Model]]. |
 | Maximum Mana | 50 + INT × 10. |

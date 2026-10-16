@@ -20,6 +20,8 @@ Recruits and generated enemies share seven core stats and derived-stat calculati
 | WIS | Wisdom | Governs Mana Regeneration rate, Healing Amount (including HoTs), and **Magic Resistance** (mitigation against elemental and generic magic damage). |
 | LCK | Luck | Governs **Critical Strike Chance** universally. Applies to physical attacks, magical spells, DoTs, and HoTs. LCK does not create a separate damage classification; an LCK-scaling source still deals its authored physical or magical damage. |
 
+**Scaling and classification are separate:** Restorative Light Magic converted against undead retains its WIS-based healing scaling while resolving as Holy damage. This explicit conditional outcome does not replace other spells' authored scaling profiles. See [[Healing & Undead]].
+
 ## Inherent vs. Effective Stats
 
 To protect the leveling curve from being distorted by loot, stats are split into two categories:

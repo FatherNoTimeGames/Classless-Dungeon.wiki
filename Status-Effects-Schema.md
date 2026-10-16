@@ -104,7 +104,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
   This should be rare and intentionally authored.
 
 - `allow_crit` (Bool): If true, damage or healing ticks can critically strike or critically heal. Defaults to true for Damage and Heal actions. *(Shows if action == Damage or Heal)*
-  Ticks use the source unit's Critical Strike Chance against the target's Anti-Crit. Application of target Anti-Crit to healing is under review in E26 of [[Open Questions]]; the existing wording is retained pending that decision. The critical multiplier is defined in [[Derived Stats]].
+  Ticks use the source unit's Critical Strike Chance. Damage applies target Anti-Crit; healing allies ignores their Anti-Crit, while actual healing of non-allies applies it. Determine the outcome before one critical roll: restorative Light against undead is WIS-scaled Holy damage, even on allies. See [[Healing & Undead]]; [[Derived Stats]] owns the critical multiplier.
 
 - `periodic_resource_type` (Enum: Stamina, Mana): Which resource is drained or gained. *(Shows if action == Resource Drain or Resource Gain)*
 - `periodic_apply_status` (StatusEffect Resource): Reference to the StatusEffect Resource applied each tick. *(Shows if action == Apply Status)*

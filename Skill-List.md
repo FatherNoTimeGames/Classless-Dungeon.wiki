@@ -73,11 +73,11 @@ Magic schools govern elemental damage, healing, buffs, debuffs, and summoning. H
 | Fire Magic | 70 INT / 30 WIS | Pure burst damage and DoTs. |  |
 | Frost Magic | 70 INT / 30 AGI | Slows, crowd control, and damage. *(Design Note: Must include a 0-cast-time directional "Ice Slide" movement ability to facilitate kiting).* |  |
 | Lightning Magic | 70 INT / 30 LCK | Volatile damage, chain effects, and shocks. *(Design Note: Deals ~25% less base damage to balance LCK scaling; subject to prototype tuning).* |  |
-| Light Magic | 70 WIS / 30 INT | Healing, buffs, and Light damage. |  |
+| Light Magic | 70 WIS / 30 INT | Healing, buffs, and Light damage. | Restorative Light becomes WIS-scaled Holy damage against undead, including allies. See [[Healing & Undead]]. |
 | Nature Magic | 70 WIS / 30 VIT | Physical buffs, armor generation, and HoTs. |  |
 | Shadow Magic | 70 INT / 30 WIS | Debuffs, afflictions, curses, and dark damage. *(Disable / affliction / sneak-support identity.)* |  |
 | Blood Magic | 70 VIT / 30 WIS | Lifesteal, sustain, health-as-a-resource mechanics, and DoTs (Bleeds). Direct effects deal **physical** damage; **Bleed ignores Armor**. *(Design Note: Must include an ability that changes DoT damage scaling for Bleed to VIT for this skill).* |  |
-| Dark Magic | 70 INT / 30 VIT | Summoning minions, bone armor, soul manipulation, and dark damage. *(Minion / utility identity.)* |  |
+| Dark Magic | 70 INT / 30 VIT | Summoning minions, bone armor, soul manipulation, and dark damage. *(Minion / utility identity.)* | Necromantic healing is exclusive to undead, supporting minions and undead allies. Individual healing abilities still need authoring; see [[Healing & Undead]]. |
 
 ## Utility Skills
 
