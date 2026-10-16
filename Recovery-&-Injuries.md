@@ -58,13 +58,17 @@ Eligible treatments run concurrently. A character beginning two-day downed recov
 - Eligible downed recovery, minor-injury treatment, and curse removal progress concurrently during one triage stay. Their durations are not added together. When treatments start together, completing all of them takes the longest individual duration.
 - Concurrent treatment does not make curses automatically removable or erase injuries on Hub return. Each condition still requires its applicable treatment.
 
-This establishes concurrent treatments for one character. The number of characters treatable at once, prices, authored curse durations, treatment upgrades, and cancellation or early-discharge rules remain separate open entries.
+## Patient Capacity
+
+**Initial baseline — open to change:** Triage has no limit on the number of characters treated simultaneously. Each patient follows the concurrent-treatment and duration rules above; patients do not wait for another character's treatment to finish. Capacity remains a playtesting decision, not a permanent commitment to unlimited patients.
+
+Prices, authored curse durations, treatment upgrades, and cancellation or early-discharge rules remain separate open entries.
 
 ## Remaining Decisions
 
 - Minor-injury penalties, duplicate-injury handling, and total concurrent-injury limit if any.
 - Resurrection ability roster and authored costs, restrictions, Health/resource restoration, and interruption behavior.
-- Test the initial one-day minor-injury and two-day downed-recovery durations. Define prices, curse-specific durations/eligibility, treatment upgrades, number of characters treatable at once, and cancellation or early-discharge rules.
+- Test the initial one-day minor-injury and two-day downed-recovery durations and unlimited patient capacity. Define prices, curse-specific durations/eligibility, treatment upgrades, and cancellation or early-discharge rules.
 - Major-injury escalation, limb loss/prosthetics, and party wipes: dedicated later discussions.
 - Engineering and the Tinkerer: explore a relationship analogous to [[Cartography]] and [[Hub Intel]] in a separate discussion; no ownership or progression structure is selected.
 - Prototype scope and the distinction between downing and any eventual permanent-death rules.
