@@ -14,6 +14,12 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
 
 **Cross-system design:** Salvaging includes item analysis as the primary recipe-discovery route and uses provisional per-source-item XP with equal individual/batch totals. Basic discovery belongs to V2; advanced recovery and full recipe coverage remain to be scoped. [[Cartography]], [[Encyclopedia]], [[Hub Intel]], and [[Dungeon & Mission Design]] define exploration/knowledge progression and multiple routes/entrances. Their complete implementation milestones remain open; documenting these systems does not automatically add them to an existing prototype.
 
+### Injury Test Dependency
+
+Implement and verify party mechanics and the downed state before introducing the initial minor-injury test pool. Schedule that pool at the end of the version containing those mechanics, or in a subsequent version. The party/downed milestone's exact version number is not yet assigned; this dependency does not add injuries or downing to V1 automatically.
+
+The agreed initial entries are **Bruised Ribs** (maximum Health −10%, maximum Mana −10%) and **Concussion** (damage dealt −10%, healing done −10%). [[Recovery & Injuries]] owns their definitions, separate-instance/additive rules, treatment, and open pool/boundary decisions. These are test baselines, not a completed final injury catalog. Major injuries remain outside this test commitment.
+
 ## V1 Prototype: The Math & Mechanics Sandbox
 
 **Before Godot implementation:** Review the V1 abilities directly with the user and settle the test roster, each ability's purpose and essential behavior/values, and any deliberate prototype simplifications. Use [[Ability List]] and the review queue in [[Ability Tag Assignments]] to resolve missing data, tags, timing, XP boundaries, and provisional skill placements. Record prototype choices separately from final-game progression.

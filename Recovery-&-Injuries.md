@@ -2,7 +2,7 @@
 
 # Recovery & Injuries
 
-This page owns the agreed downing, resurrection access, return-to-Hub recovery, and injury direction. [[Healing & Undead]] owns healing outcomes and undead interactions. [[Calendar]] owns day advancement. Initial treatment durations, patient capacity, and time-only routine treatment are specified below as tuning baselines; ability data, upgrade costs, injury penalties, and curse-specific treatment details still need authoring.
+This page owns the agreed downing, resurrection access, return-to-Hub recovery, and injury direction. [[Healing & Undead]] owns healing outcomes and undead interactions. [[Calendar]] owns day advancement. Initial treatment rules and two injury entries are specified below as tuning baselines; further injury entries, resurrection ability data, upgrade costs, and curse-specific treatment details still need authoring.
 
 ## Design Goal
 
@@ -26,14 +26,27 @@ Some debuffs, such as curses, persist until removed. An appropriate ability can 
 - **Confirmed trigger:** A character's first downing in a run always causes one minor injury. It persists after resurrection; if the character is extracted while downed, its treatment can run alongside Hub recovery.
 - **Per-run cap:** A character can acquire at most **one new minor injury per run**. Repeated downing/resurrection during that run cannot add more minor injuries.
 - **Accumulation across runs:** Existing untreated injuries do not prevent acquiring that run's new minor injury. A character entering a run with one injury and then being downed can leave with two. The per-run cap limits new injuries, not the total a character can carry. No total concurrent-injury cap is selected.
-- **Selection:** Choose the injury randomly from a shared authored pool. It is not selected according to the damage or attack that caused the downing. Pool contents and any probability weights remain to be authored.
+- **Selection:** Choose the injury randomly from a shared authored pool. It is not selected according to the damage or attack that caused the downing. The initial entries are specified below; further entries and probability weights remain to be authored.
 - Minor injuries are **named conditions with exactly two negative numerical effects each**. Initially, penalties modify specific combat values directly rather than core attributes. They do not impose action locks, remove abilities, or disable equipment access. Their penalties persist until treated; resurrection and ordinary resource restoration do not automatically cure them.
 - **Separate instances, additive penalties:** Receiving the same named injury on a later run creates another distinct injury instance, not a stack on one shared condition. Matching penalties add together; instances remain distinct for display and treatment tracking.
 - **Arithmetic illustration only:** Considering just the Health component, two separate injury instances each applying a 5% maximum-Health penalty produce a combined 10% penalty, rather than two multiplicative reductions. Each injury also has its second negative effect. This explains addition; it does not author an injury or select its magnitude.
-- The injury catalog, paired effects/magnitudes, pool probabilities, and total concurrent-injury limit if any remain open. Accumulating minor injuries does not establish an automatic major-injury escalation rule.
+- Further injury entries and effect pairs, pool probabilities, cumulative-penalty bounds, and total concurrent-injury limit if any remain open. The initial catalog's magnitudes are agreed test baselines. Accumulating minor injuries does not establish an automatic major-injury escalation rule.
 - Do not use overkill damage as the baseline rule for injury severity.
 
 Major injuries, escalation, limb loss, and prosthetics require separate discussion. No escalation threshold, permanent-injury rule, equipment-slot loss, or prosthetic benefit/penalty is selected.
+
+## Initial Minor-Injury Catalog
+
+These two entries are agreed for the initial injury test pool. Their values remain open to playtesting; each instance applies both listed effects, with matching penalties from separate instances added as described above.
+
+| Injury | First effect | Second effect |
+| --- | --- | --- |
+| Bruised Ribs | Maximum Health −10% | Maximum Mana −10% |
+| Concussion | Damage dealt −10% | Healing done −10% |
+
+Both entries use the ordinary one-day minor-injury treatment baseline. Pool probabilities, cumulative-penalty bounds, and further entries remain separate decisions.
+
+**Implementation timing:** Introduce this pool at the end of the prototype version in which party mechanics and the downed state are implemented, or in a subsequent version. Those mechanics must be working first. The exact version number remains unassigned; this does not automatically add injuries to V1. See [[Prototypes]].
 
 ## Triage and Progression
 
@@ -85,12 +98,12 @@ Upgrade costs/availability, authored curse durations, and treatment upgrades rem
 
 ## Remaining Decisions
 
-- Named minor-injury catalog, each injury's two combat-value penalties and their magnitudes, random-pool probabilities, and total concurrent-injury limit if any. Duplicate injuries are separate instances with additive penalties, as specified above.
+- Extend the named catalog beyond the two agreed initial entries; test their magnitudes and define random-pool probabilities, cumulative-penalty bounds, and total concurrent-injury limit if any. Duplicate injuries are separate instances with additive penalties, as specified above.
 - Resurrection ability roster and authored costs, restrictions, Health/resource restoration, and interruption behavior.
 - Test the initial one-day minor-injury and two-day downed-recovery durations, unlimited patient capacity, and time-only routine treatment. Define upgrade costs/availability, curse-specific durations/eligibility, and treatment upgrades.
 - Major-injury escalation, limb loss/prosthetics, and party wipes: dedicated later discussions.
 - Engineering and the Tinkerer: explore a relationship analogous to [[Cartography]] and [[Hub Intel]] in a separate discussion; no ownership or progression structure is selected.
-- Prototype scope and the distinction between downing and any eventual permanent-death rules.
+- Assign a version number to the party/downed milestone and its end-of-version-or-later injury test. Other calendar/recovery implementation milestones and any eventual permanent-death rules remain open.
 
 ## Related Pages
 
