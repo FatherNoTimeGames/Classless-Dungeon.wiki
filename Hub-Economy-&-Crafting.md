@@ -25,6 +25,8 @@ Gold is the primary currency for Hub-side progression and convenience purchases.
 
 Gold is **not** used to buy crafting materials directly. Materials come from gameplay (expedition drops and salvage).
 
+**Routine triage:** Treatment initially costs time only, with no admission or treatment fee. Triage improvements are purchased separately; their currency, costs, and availability remain to be authored. See [[Recovery & Injuries]].
+
 ### Salvage
 
 Unwanted composed items (T1–T5) can be broken down into **Crafting Scraps**, a generic crafting currency. [[Salvaging]] is a player-owned skill available in the Hub and between fights during dungeon runs. It is unavailable during combat, including paused combat. Its abilities are meta progression passives, and it does not interact with character training.

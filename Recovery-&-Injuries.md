@@ -2,7 +2,7 @@
 
 # Recovery & Injuries
 
-This page owns the agreed downing, resurrection access, return-to-Hub recovery, and injury direction. [[Healing & Undead]] owns healing outcomes and undead interactions. [[Calendar]] owns day advancement. Initial treatment durations and patient capacity are specified below as tuning baselines; ability data, costs, injury penalties, and curse-specific treatment details still need authoring.
+This page owns the agreed downing, resurrection access, return-to-Hub recovery, and injury direction. [[Healing & Undead]] owns healing outcomes and undead interactions. [[Calendar]] owns day advancement. Initial treatment durations, patient capacity, and time-only routine treatment are specified below as tuning baselines; ability data, upgrade costs, injury penalties, and curse-specific treatment details still need authoring.
 
 ## Design Goal
 
@@ -40,6 +40,12 @@ Treatment starts counting from its start day in the Hub. Recovery for a characte
 
 Triage improvements are **purchased**. Treating patients does not award Triage progression XP; progression must not encourage intentionally harming characters. Purchase currency, upgrade availability, and the broader Hub progression structure remain open in [[Open Questions]].
 
+## Routine Treatment Cost
+
+**Initial baseline — open to testing:** Routine triage costs time only. Downed recovery, minor-injury treatment, and eligible curse treatment have no admission or treatment fee. Their costs are the specified recovery time and the character's unavailability during treatment.
+
+Triage improvements are purchased separately. Their currency, prices, and availability remain to be authored. Routine treatment fees can be reconsidered if playtesting demonstrates a need; none are adopted. This does not change authored costs for resurrection or curse-removal abilities outside triage.
+
 ## Initial Treatment Durations
 
 These are agreed initial tuning baselines, open to playtesting:
@@ -68,17 +74,17 @@ Eligible treatments run concurrently. A character beginning two-day downed recov
 - Canceling treatment **resets its unfinished progress**. Restarting that treatment requires its full applicable duration; completed days are not banked between treatment attempts.
 - Treatments already completed remain completed. Canceling a longer treatment does not restore an injury or curse already removed by a completed concurrent treatment.
 - An unfinished condition retains its penalty. Cancellation cannot bypass mandatory recovery after returning downed; the character remains ineligible to deploy until that recovery is complete.
-- Show the progress that will be lost before the player confirms cancellation. Payment and refund rules remain separate open decisions.
+- Show the progress that will be lost before the player confirms cancellation. There is no treatment payment to refund under the time-only routine-treatment baseline; unfinished progress still resets.
 
 This supports committing to treatment while allowing a player to field an eligible injured or cursed character when needed. Benched characters can cover an absence; a large reserve roster is not required.
 
-Prices, refunds, authored curse durations, and treatment upgrades remain separate open entries.
+Upgrade costs/availability, authored curse durations, and treatment upgrades remain separate open entries.
 
 ## Remaining Decisions
 
 - Minor-injury penalties, duplicate-injury handling, and total concurrent-injury limit if any.
 - Resurrection ability roster and authored costs, restrictions, Health/resource restoration, and interruption behavior.
-- Test the initial one-day minor-injury and two-day downed-recovery durations and unlimited patient capacity. Define prices/refunds, curse-specific durations/eligibility, and treatment upgrades.
+- Test the initial one-day minor-injury and two-day downed-recovery durations, unlimited patient capacity, and time-only routine treatment. Define upgrade costs/availability, curse-specific durations/eligibility, and treatment upgrades.
 - Major-injury escalation, limb loss/prosthetics, and party wipes: dedicated later discussions.
 - Engineering and the Tinkerer: explore a relationship analogous to [[Cartography]] and [[Hub Intel]] in a separate discussion; no ownership or progression structure is selected.
 - Prototype scope and the distinction between downing and any eventual permanent-death rules.
