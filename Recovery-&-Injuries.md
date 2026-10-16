@@ -6,7 +6,7 @@ This page owns the agreed downing, resurrection access, return-to-Hub recovery, 
 
 ## Design Goal
 
-Support repeated dungeon runs from a Hub, with modest, recoverable consequences for failure. Recovery should be short and predictable. Routine setbacks should not require a large reserve roster or make replacing experienced characters the focus of play.
+Support repeated dungeon runs from a Hub, with modest, recoverable consequences for failure. Recovery should be short and predictable. A small reserve roster is expected for build flexibility, Hub training, and covering treatment absences; routine setbacks should not require a large reserve roster or make replacing experienced characters the focus of play. See [[Classless Characters]].
 
 ## Downing and Resurrection
 
@@ -62,13 +62,23 @@ Eligible treatments run concurrently. A character beginning two-day downed recov
 
 **Initial baseline — open to change:** Triage has no limit on the number of characters treated simultaneously. Each patient follows the concurrent-treatment and duration rules above; patients do not wait for another character's treatment to finish. Capacity remains a playtesting decision, not a permanent commitment to unlimited patients.
 
-Prices, authored curse durations, treatment upgrades, and cancellation or early-discharge rules remain separate open entries.
+## Treatment Cancellation
+
+- Optional minor-injury or curse treatment can be canceled to release a character from triage, provided their remaining conditions permit deployment.
+- Canceling treatment **resets its unfinished progress**. Restarting that treatment requires its full applicable duration; completed days are not banked between treatment attempts.
+- Treatments already completed remain completed. Canceling a longer treatment does not restore an injury or curse already removed by a completed concurrent treatment.
+- An unfinished condition retains its penalty. Cancellation cannot bypass mandatory recovery after returning downed; the character remains ineligible to deploy until that recovery is complete.
+- Show the progress that will be lost before the player confirms cancellation. Payment and refund rules remain separate open decisions.
+
+This supports committing to treatment while allowing a player to field an eligible injured or cursed character when needed. Benched characters can cover an absence; a large reserve roster is not required.
+
+Prices, refunds, authored curse durations, and treatment upgrades remain separate open entries.
 
 ## Remaining Decisions
 
 - Minor-injury penalties, duplicate-injury handling, and total concurrent-injury limit if any.
 - Resurrection ability roster and authored costs, restrictions, Health/resource restoration, and interruption behavior.
-- Test the initial one-day minor-injury and two-day downed-recovery durations and unlimited patient capacity. Define prices, curse-specific durations/eligibility, treatment upgrades, and cancellation or early-discharge rules.
+- Test the initial one-day minor-injury and two-day downed-recovery durations and unlimited patient capacity. Define prices/refunds, curse-specific durations/eligibility, and treatment upgrades.
 - Major-injury escalation, limb loss/prosthetics, and party wipes: dedicated later discussions.
 - Engineering and the Tinkerer: explore a relationship analogous to [[Cartography]] and [[Hub Intel]] in a separate discussion; no ownership or progression structure is selected.
 - Prototype scope and the distinction between downing and any eventual permanent-death rules.

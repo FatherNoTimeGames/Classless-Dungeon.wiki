@@ -8,6 +8,8 @@ This page defines executable actions and spells. Unlike [[Skills & Proficiencies
 
 Abilities, once learned, are permanently **known**. There is no equipping of abilities: the 10-slot hotbar is purely a quick-access convenience for real-time play, and every known ability remains usable at any time through the Pause Menu Command Menu (see [[Classless Characters]]). Learning, hotbar placement, and combat legality are separate concerns.
 
+Ability purchases cannot be undone or refunded through a respec/reset. Characters can continue training other skills and buying additional abilities; paired choices determine purchase order rather than permanently excluding their alternatives. [[Classless Characters]] owns the broader roster and lasting-build direction.
+
 ## Discovery & Default Spells
 
 - **Level 1 starting function:** Skills should provide an already-known starting ability or appropriate basic function that enables use and Skill XP gain. For character skills, a starting active ability also provides variety before the first purchased choice at level 2. Player and Hub crafting skills follow this purpose through their own operations or meta passives, without inventing character combat casts.

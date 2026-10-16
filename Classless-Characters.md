@@ -14,6 +14,14 @@ While the game features a full party of AI-controlled allies governed by [[Tacti
 - **Hub Swapping:** The player chooses which party member they directly control in the Hub between expeditions. The controlled character cannot be changed during an expedition. See [[Hub & Persistence]] for party management and the mission progression reference.
 - **In-Run Continuity:** If the directly controlled character is killed, downed, or mind-controlled during a run, the player cannot swap to another character mid-fight. The player must rely on the [[Combat Overview]] Pause Commands and their pre-programmed [[Tactical Directives]] to manage the rest of the squad and recover the situation.
 
+## Roster and Lasting Builds
+
+The five-character limit applies to the active party, not the total roster. Having one or more benched characters is an expected way to maintain alternative builds, use Hub training, and cover treatment absences. Developing a small, flexible roster fits the game; building a large army or repeatedly replacing veterans remains outside its focus. No exact total roster cap or required bench size is selected.
+
+Characters cannot respec, reset skill levels, or undo/refund ability purchases. Their training history and purchases are lasting commitments. They can still train additional skills and purchase further abilities; every ability remains learnable subject to availability and Skill Point cost. This preserves classless development without erasing earlier investments. See [[Abilities & Spells]] and [[Core Stats & Progression]].
+
+Benched characters can use the existing Training Grounds rules in [[Hub & Persistence]]. Treatment cancellation resets unfinished treatment progress under [[Recovery & Injuries]], so reserves can also provide flexibility while another character completes care.
+
 ## The UI Loadout & The AI Bottleneck
 
 To maintain readability and support the Controller-First design pillar, the UI separates quick-access muscle memory from deep tactical options.

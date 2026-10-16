@@ -20,6 +20,8 @@ The Hub is the between-expedition base for party management, equipment, training
 
 Choose the directly controlled character and change the active party in the Hub between expeditions. Do not swap the directly controlled character mid-fight if they die, are downed, or become mind-controlled. Use pause commands and, once implemented, [[Tactical Directives]] to manage the remaining party.
 
+Five characters is the active-party limit, not the total roster limit. One or more benched characters can support alternative builds, Hub training, and treatment absences. [[Classless Characters]] owns this small-roster direction; no exact total roster cap is selected.
+
 ## Mission Progression Reference
 
 At mission launch, use the average character level of the active party as the initial progression reference for enemy presets. Apply the chosen Easy/Normal/Hard profile, with progression calibrated around Normal. Retain that baseline for the full mission, including later spawns.
