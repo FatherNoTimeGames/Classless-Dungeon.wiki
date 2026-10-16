@@ -17,7 +17,7 @@ Returning to the Hub after an expedition begins the next calendar day. A run dep
 
 Treatment counts forward from the day it begins in the Hub. Recovery for a character extracted while downed begins on that return day. The expedition day that just elapsed does not count toward newly started treatment. Existing treatment can progress during that expedition.
 
-**Illustrative one-day recovery:** Depart on Day 5, return downed on Day 6, begin recovery on Day 6, and finish on Day 7. Another expedition or manually passing a day advances the clock to Day 7. This illustrates timing, not a selected recovery duration.
+**Initial-baseline example:** Depart on Day 5, return downed on Day 6, and begin two-day recovery on Day 6. Recovery finishes on Day 8, after two further day advances through expeditions or manually passing days. A one-day minor-injury treatment started alongside it finishes on Day 7; the character remains unavailable until downed recovery finishes on Day 8. [[Recovery & Injuries]] owns these treatment-duration baselines.
 
 When treatment begins on day `D` and takes `N` days, it completes on day `D + N`. [[Recovery & Injuries]] owns deployment restrictions and concurrent treatment.
 
