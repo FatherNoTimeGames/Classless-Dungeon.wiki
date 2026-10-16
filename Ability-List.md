@@ -6,6 +6,8 @@ This page catalogs the executable Abilities and Spells available to characters. 
 
 [[Ability Tag Assignments]] maps existing abilities to role-separated metadata and records remaining authoring/review work. [[Ability Tags & Authoring]] owns the vocabulary. A discovery skill does not automatically set equipment requirements or XP routing. "Guaranteed hit" bypasses hit/Dodge, Parry, and Block; the narrower `unavoidable` policy bypasses only hit/Dodge and requires explicit tooltip wording.
 
+**V1 review checkpoint:** Discuss and settle the V1 test roster and essential ability specifications before Godot implementation. Review missing behavior/values, timing, tags, XP boundaries, and provisional placements using the queue in [[Ability Tag Assignments]]. [[Prototypes]] records the checkpoint; prototype test access and final-game progression remain distinct.
+
 ## Universal Abilities
 
 ### Auto-Attack

@@ -11,10 +11,14 @@ These rules separate source ownership, stack count, duration refresh, and contro
 - **Reapply at cap:** A successful reapplication refreshes that source's group duration without adding stacks, restarting the tick timer, or granting an extra tick. The applying ability's normal direct-damage resolution is unchanged.
 - **Common baseline cap:** Each DoT has a stack cap, normally using the same baseline across DoTs. The number is not selected. Authored passives may raise a specific DoT's cap for their owner; exact bonuses and stacking rules remain open.
 - **Independent tick timer:** Refreshing duration does not restart the group's tick timer. Repeated applications must not postpone its scheduled ticks.
-- **Dynamic source scaling:** Each damage tick uses its source's current applicable stats and scaling modifiers. Buffs and debuffs affect already-active DoTs while they apply; applying or refreshing a DoT does not preserve an expired stat boost. This is the default for DoTs. HoT and other periodic scaling policies remain unselected.
+- **Dynamic source scaling:** Each damage tick uses its source's current applicable stats and scaling modifiers. Buffs and debuffs affect already-active DoTs while they apply; applying or refreshing a DoT does not preserve an expired stat boost. HoTs also use dynamic source scaling, as described below.
 - **Default scope:** This is the direction for DoTs such as Burn, Bleed, and Poison. Poison still needs its own authored definition. HoTs and non-damage periodic effects do not automatically inherit DoT stacking rules.
 
 For example, if A has 3 Burn stacks and B has 2 on one enemy, another application by A adds to A's group and refreshes its duration. B's count, duration, scaling source, and tick schedule are unchanged. The example assumes A is below the cap; application quantities remain ability data.
+
+## Healing-over-Time Scaling
+
+Each HoT tick uses the healer's current applicable stats and scaling modifiers. Buffs and debuffs affect active HoTs while present and expire normally rather than being snapshotted into the effect. This settles HoT scaling; HoT stacking and multi-source refresh behavior still need authoring. Other periodic effect types retain their authored scaling rules or remain open where unspecified.
 
 ## Stack-Consuming Abilities
 
@@ -50,4 +54,4 @@ The base Mark Target ability grants its applying character the documented 10% da
 
 ## Remaining Decisions
 
-Choose the shared stack-cap value, exact per-stack damage behavior, cap-increase rules, and limited stack-consumption ordering. DoT source scaling is dynamic; HoT and other periodic scaling policies remain open. Complete Charm targeting/break conditions, cross-type control overrides, and any simultaneous-event ordering. Mark Target's base/upgrade roles, additive personal-plus-party benefits, and final mid/late progression are settled; exact authoring and version-switching details remain open as described above and in [[Open Questions]].
+Choose the shared stack-cap value, exact per-stack damage behavior, cap-increase rules, and limited stack-consumption ordering. DoT and HoT source scaling is dynamic; HoT stacking/refresh ownership and unspecified scaling policies for other periodic effects remain open. Complete Charm targeting/break conditions, cross-type control overrides, and any simultaneous-event ordering. Mark Target's base/upgrade roles, additive personal-plus-party benefits, and final mid/late progression are settled; exact authoring and version-switching details remain open as described above and in [[Open Questions]].

@@ -127,7 +127,7 @@ Periodic effects are status effects that repeat over time, such as Burn, Bleed, 
 **DoT ownership and stacks:** Each source owns its own stack group on the target. Reapplication adds stacks up to the cap and refreshes that group's duration without restarting its tick timer. DoTs normally share one baseline cap, with its number unselected. Stack-consuming abilities normally use matching stacks from any source and scale from the consumed count and the user's applicable stats, independently of the DoT's damage. See [[Status Stacking & Control]] for full rules and remaining decisions.
 
 - **No Hit Roll:** Periodic ticks do not roll to hit. They cannot be dodged, parried, or blocked. The original application already happened.
-- **Dynamic DoT Scaling:** Each DoT tick uses its source's current applicable stats and scaling modifiers. Buffs/debuffs affect active DoTs while present; their scaling benefits are not preserved after expiration. HoT and other periodic scaling policies remain open.
+- **Dynamic DoT/HoT Scaling:** Each damage-over-time or healing-over-time tick uses its source's current applicable stats and scaling modifiers. Buffs/debuffs affect active effects while present; their scaling benefits are not preserved after expiration. HoT stacking/refresh ownership and unspecified scaling policies for other periodic effects remain open.
 - **Damage Tick Mitigation:**
   - Physical damage ticks normally use the target's Armor mitigation.
   - If the status has `ignores_armor = true`, physical damage ticks skip Armor.

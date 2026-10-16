@@ -16,6 +16,8 @@ Smart drop weighting is removed from all prototype scopes. Drop selection does n
 
 ## V1 Prototype: The Math & Mechanics Sandbox
 
+**Before Godot implementation:** Review the V1 abilities directly with the user and settle the test roster, each ability's purpose and essential behavior/values, and any deliberate prototype simplifications. Use [[Ability List]] and the review queue in [[Ability Tag Assignments]] to resolve missing data, tags, timing, XP boundaries, and provisional skill placements. Record prototype choices separately from final-game progression.
+
 **Goal:** Prove the core combat math, RTwP feel, resource flow, and basic loot loop.
 **Party Control:** Manual only. The player controls all party members directly via the hotbar and pause menu. No Tactical Directives.
 

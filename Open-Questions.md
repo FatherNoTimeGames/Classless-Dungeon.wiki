@@ -170,7 +170,7 @@ Warding increases Magic Resistance by 5 percentage points, adding to the same bl
 
 **Resolved control direction:** Each control type has one target-wide instance. An incoming Stun only replaces the current Stun if its effective duration exceeds the remaining duration; equal/shorter Stuns do nothing. Fear refresh changes whom the target flees from. Charm uses autonomous weapon-range auto-attacks rather than direct orders. Cross-type overrides must be authored and intuitive; Stun is intended to override other control behavior, with Frozen's relationship still open. [[Status Stacking & Control]] owns these rules.
 
-**Resolved DoT scaling:** Dynamic source scaling is the default. Each tick uses the source's current applicable stats and scaling modifiers; buffs/debuffs affect active DoTs while present and expire normally rather than being snapshotted into the group. This decision does not choose a HoT or other periodic scaling policy.
+**Resolved DoT/HoT scaling:** Dynamic source scaling is the default for damage-over-time and healing-over-time effects. Each tick uses the source's current applicable stats and scaling modifiers; buffs/debuffs affect active effects while present and expire normally rather than being snapshotted. HoT stacking/refresh ownership and unspecified scaling policies for other periodic effects remain open.
 
 **Resolved at-cap behavior:** A successful DoT reapplication at the cap refreshes that source's group duration without adding stacks, restarting its tick timer, or granting an extra tick. The applying ability's normal direct-damage resolution is unchanged.
 
@@ -178,7 +178,7 @@ Warding increases Magic Resistance by 5 percentage points, adding to the same bl
 
 **Resolved control override lifecycle:** By default, an overridden effect's behavior is suppressed while its duration continues in simulation time. When the overriding effect ends, re-evaluate remaining active controls; the suppressed behavior resumes only if the effect remains active and is no longer overridden. Expiration ends it normally, and exceptions require explicit authoring. See [[Status Stacking & Control]].
 
-**Remaining decisions:** The shared cap value, exact per-stack damage behavior and cap-increase rules; limited-consumption ordering across sources; Charm targeting/break conditions; the full control override matrix; exact Mark Target upgrade authoring, version switching, and target-count limits; and non-DoT periodic scaling policies. The earlier refresh-only DoT direction is superseded; no exact cap or new damage coefficient is selected.
+**Remaining decisions:** The shared cap value, exact per-stack damage behavior and cap-increase rules; limited-consumption ordering across sources; Charm targeting/break conditions; the full control override matrix; exact Mark Target upgrade authoring, version switching, and target-count limits; HoT stacking/refresh ownership; and unspecified scaling policies for other periodic effects. The earlier refresh-only DoT direction is superseded; no exact cap or new damage coefficient is selected.
 
 **Source pages:** `Abilities-&-Spells.md`, `Affixes-&-Modularity.md`, `Status-Effects-Schema.md`, `Debuffs-List.md`.
 
@@ -197,6 +197,8 @@ Some pages describe content as implemented or fully designed even though the gam
 **Source pages:** `Prototypes.md`, `Ability-List.md`, `Home.md`, `Tactical-Directives.md`, `Hub-&-Persistence.md`.
 
 ### E22 — V1 ability count
+
+**Pre-implementation checkpoint:** Review V1 abilities directly with the user before implementing them in Godot. Settle the test roster and essential behavior/values using [[Ability List]] and [[Ability Tag Assignments]], including provisional placements and explicit prototype simplifications. [[Prototypes]] records this checkpoint.
 
 The original estimate was 27 skill catalog entries. Removing Scrutiny leaves 26 previously specified entries and one unfilled Perception Level 1 detection slot; older Perception Level 2 entries also need review. Strong Strike still appears under both Sword and Bow. Distinguish authored entries, planning slots, and unique implementations when estimating work.
 

@@ -79,7 +79,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
   - *Resource Drain* and *Resource Gain* ticks do not use mitigation or crit by default. They are utility effects, not damage or healing.
 - `periodic_amount` (Float): Base amount used by the periodic action. *(Shows if action == Damage, Heal, Resource Drain, or Resource Gain)*
 - `periodic_scaling` (Enum/Resource): Optional source used for scaling the periodic amount, such as caster stats, weapon damage, or a fixed ability value. *(Shows if action == Damage or Heal)*
-  - DoTs use dynamic source scaling by default: evaluate their source's current applicable stats and scaling modifiers each tick. Existing DoTs gain/lose the effects of buffs and debuffs as those effects begin/end. Reapplication does not snapshot boosted stats. HoT and other periodic scaling policies remain open; see [[Status Stacking & Control]].
+  - DoTs and HoTs use dynamic source scaling by default: evaluate their source's current applicable stats and scaling modifiers each tick. Existing effects gain/lose the effects of buffs and debuffs as those effects begin/end. Reapplication does not snapshot boosted stats. HoT stacking/refresh ownership and unspecified scaling policies for other periodic effects remain open; see [[Status Stacking & Control]].
 
   **Periodic scaling sources:**
   - Physical DoTs, such as Bleed, usually scale from weapon damage or STR/DEX.
