@@ -36,7 +36,7 @@ A quick reference for design terminology. Linked system pages contain the full r
 
 - **[[Crafting Scraps|Hub Economy & Crafting]]:** Generic crafting currency obtained by salvaging unwanted items.
 
-- **[[Critical Strike|Derived Stats]]:** Damage multiplier (2.0×) triggered by attacker's Luck stat vs defender's Anti-Crit.
+- **[[Critical Strike|Derived Stats]]:** Damage or healing multiplier (baseline 2.0×), with chance governed by the source's Luck. Damage and actual non-ally healing apply target Anti-Crit; allied healing ignores it. Light healing damaging undead follows damage rules. See [[Healing & Undead]].
 
 ## D
 

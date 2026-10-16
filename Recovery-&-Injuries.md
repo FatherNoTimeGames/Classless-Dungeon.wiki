@@ -2,7 +2,7 @@
 
 # Recovery & Injuries
 
-This page owns the agreed downing, resurrection access, return-to-Hub recovery, and injury direction. [[Healing & Undead]] owns healing outcomes and undead interactions. [[Calendar]] owns day advancement. Exact abilities, durations, costs, and injury penalties remain to be authored.
+This page owns the agreed downing, resurrection access, return-to-Hub recovery, and injury direction. [[Healing & Undead]] owns healing outcomes and undead interactions. [[Calendar]] owns day advancement. Initial treatment durations and patient capacity are specified below as tuning baselines; ability data, costs, injury penalties, and curse-specific treatment details still need authoring.
 
 ## Design Goal
 

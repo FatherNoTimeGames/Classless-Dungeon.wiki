@@ -136,6 +136,6 @@ The 2-Handed Support Skill grants a **10–15% damage bonus** on top of the weap
 
 ## Spell Damage Scaling (Boundary Note)
 
-Spells do not use a weapon item for damage scaling. Spell damage is authored per ability/spell, scaling off the caster's Effective stats according to the spell's own profile. The magic school's Growth Split feeds `accumulated_skill_bonus` only.
+Spells do not use a weapon item for damage scaling. Their damage uses the caster's Effective stats through the magic school's canonical 70/30 split, which also determines that school's `accumulated_skill_bonus` growth contributions. Ability data supplies magnitude and coefficients; explicit stat-replacement effects require separate authoring. This supersedes the older per-spell-profile/growth-only wording. See [[Skill List]] and [[Healing & Undead]].
 
 Staff and Wand auto-attacks are special cases: they use the weapon damage model, but their default damage type is 100% magical. This does not make them spells. They are still weapon auto-attacks, subject to auto-attack rules, and they still do not apply status effects.

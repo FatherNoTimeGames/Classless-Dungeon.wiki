@@ -45,6 +45,8 @@ Superseded specifications are explicitly marked as historical, including [[Retir
 - [[Threat & Targeting]]
 - [[Stealth]]
 - [[Status Effects Schema]]
+- [[Status Stacking & Control]]
+- [[Healing & Undead]]
 - [[Status Catalog]]
 - [[Combat Feedback]]
 - [[Tactical Directives]]
