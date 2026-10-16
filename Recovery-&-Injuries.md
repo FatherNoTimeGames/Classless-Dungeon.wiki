@@ -23,9 +23,11 @@ Some debuffs, such as curses, persist until removed. An appropriate ability can 
 
 ## Minor Injuries
 
-- **Confirmed cap:** A character can acquire at most **one minor injury per run**. Repeated downing/resurrection during that run cannot add more minor injuries.
+- **Confirmed trigger:** A character's first downing in a run always causes one minor injury. It persists after resurrection; if the character is extracted while downed, its treatment can run alongside Hub recovery.
+- **Per-run cap:** A character can acquire at most **one new minor injury per run**. Repeated downing/resurrection during that run cannot add more minor injuries.
+- **Accumulation across runs:** Existing untreated injuries do not prevent acquiring that run's new minor injury. A character entering a run with one injury and then being downed can leave with two. The per-run cap limits new injuries, not the total a character can carry. No total concurrent-injury cap is selected.
 - Minor injuries are intended to be modest, treatable penalties that persist until treated; resurrection and ordinary resource restoration do not automatically cure them.
-- The precise award trigger, penalty catalog, accumulation across runs, and treatment durations remain open. The per-run cap does not select a total concurrent-injury cap or decide major-injury escalation.
+- The penalty catalog, duplicate-injury handling, total concurrent-injury limit if any, and treatment durations remain open. Accumulating minor injuries does not establish an automatic major-injury escalation rule.
 - Do not use overkill damage as the baseline rule for injury severity.
 
 Major injuries, escalation, limb loss, and prosthetics require separate discussion. No escalation threshold, permanent-injury rule, equipment-slot loss, or prosthetic benefit/penalty is selected.
@@ -48,7 +50,7 @@ This establishes concurrent treatments for one character. The number of characte
 
 ## Remaining Decisions
 
-- Injury award timing and behavior across multiple runs; separate day-countdown start/completion ordering.
+- Day-countdown start/completion ordering; minor-injury penalties, duplicate-injury handling, and total concurrent-injury limit if any.
 - Resurrection ability roster and authored costs, restrictions, Health/resource restoration, and interruption behavior.
 - Exact treatment durations, prices, curse differences, number of characters treatable at once, and cancellation or early-discharge rules.
 - Major-injury escalation, limb loss/prosthetics, and party wipes: dedicated later discussions.
