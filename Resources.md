@@ -14,6 +14,15 @@ The resource framework is extensible. Stamina and Mana are the initial types; ad
 - Insufficient spendable resources block the action; Stamina reserved by a pending modifier is unavailable to other abilities.
 - Communicate insufficiency through UI, audio, and the combat log.
 
+### Downing and Resurrection
+
+- Downing retains the character's remaining Mana and Stamina rather than emptying either pool, subject to applicable capacity limits such as injury-reduced maximum Mana.
+- Normal Mana and Stamina regeneration pauses while downed and resumes after resurrection.
+- Ordinary resurrection restores Health only; it does not automatically refill or add Mana or Stamina. The retained resources remain available when the character returns to action.
+- Particular resurrection abilities may explicitly provide resource restoration as an authored benefit. Exact Health restoration, additional resource amounts, and resurrection costs remain ability data to be designed.
+
+The resurrector still pays the ability's authored costs. Retaining the recipient's resources avoids an additional resource outage for a revived character, especially a healer. See [[Recovery & Injuries]] for downing and Hub treatment, and [[Healing & Undead]] for school/undead interactions.
+
 ### Pending Modifier Reservations
 
 Ready an attack modifier by **reserving Stamina**, then spend the reserved amount when the eligible modified attack executes. Each character has only one pending modifier under [[Combat Timing & Actions]]. Readying it does not immediately reduce total Stamina, but does reduce the amount available for other spending.

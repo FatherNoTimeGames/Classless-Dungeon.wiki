@@ -17,6 +17,10 @@ Support repeated dungeon runs from a Hub, with consequential, recoverable setbac
 
 Resurrection restores a character during a run; Hub recovery treats a character extracted while downed. Party-wipe and failed-run outcome rules remain separate open decisions, not implied guarantees of loot retention or consequence-free failure.
 
+### Resource State
+
+Downing preserves remaining Mana and Stamina, subject to applicable maximums. Normal regeneration of both resources pauses while downed and resumes after resurrection. Ordinary resurrection restores Health without adding Mana or Stamina; particular abilities can explicitly provide additional resource restoration. The restored Health amount and each resurrection ability's costs remain to be authored. [[Resources]] owns these resource rules.
+
 ## Persistent Curses
 
 Some debuffs, such as curses, persist until removed. An appropriate ability can remove them in the dungeon or Hub. Triage provides a time-based alternative, with duration depending on the curse. Exact durations and treatment eligibility remain open. Eligible curse treatment can proceed concurrently with other treatment, as described below.
