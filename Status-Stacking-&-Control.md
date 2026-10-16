@@ -10,6 +10,7 @@ These rules separate source ownership, stack count, duration refresh, and contro
 - **Add and refresh:** Reapplication adds stacks up to the group's cap and refreshes that group's duration. Other sources' groups are unchanged. The group shares one expiration; stacks do not acquire separate expiration timers.
 - **Common baseline cap:** Each DoT has a stack cap, normally using the same baseline across DoTs. The number is not selected. Authored passives may raise a specific DoT's cap for their owner; exact bonuses and stacking rules remain open.
 - **Independent tick timer:** Refreshing duration does not restart the group's tick timer. Repeated applications must not postpone its scheduled ticks.
+- **Dynamic source scaling:** Each damage tick uses its source's current applicable stats and scaling modifiers. Buffs and debuffs affect already-active DoTs while they apply; applying or refreshing a DoT does not preserve an expired stat boost. This is the default for DoTs. HoT and other periodic scaling policies remain unselected.
 - **Default scope:** This is the direction for DoTs such as Burn, Bleed, and Poison. Poison still needs its own authored definition. HoTs and non-damage periodic effects do not automatically inherit DoT stacking rules.
 
 For example, if A has 3 Burn stacks and B has 2 on one enemy, another application by A adds to A's group and refreshes its duration. B's count, duration, scaling source, and tick schedule are unchanged. The example assumes A is below the cap; application quantities remain ability data.
@@ -38,4 +39,4 @@ Whether an overridden control is removed, continues to expire while suppressed, 
 
 ## Remaining Decisions
 
-Choose the shared stack-cap value, exact per-stack damage behavior, cap-increase rules, periodic snapshot versus dynamic scaling, at-cap reapplication behavior, and limited stack-consumption ordering. Complete Charm targeting/break conditions, cross-type control overrides, and any simultaneous-event ordering. Marked's source-specific handling remains separate work in [[Open Questions]].
+Choose the shared stack-cap value, exact per-stack damage behavior, cap-increase rules, at-cap reapplication behavior, and limited stack-consumption ordering. DoT source scaling is dynamic; HoT and other periodic scaling policies remain open. Complete Charm targeting/break conditions, cross-type control overrides, and any simultaneous-event ordering. Marked's source-specific handling remains separate work in [[Open Questions]].

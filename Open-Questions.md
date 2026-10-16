@@ -170,7 +170,9 @@ Warding increases Magic Resistance by 5 percentage points, adding to the same bl
 
 **Resolved control direction:** Each control type has one target-wide instance. An incoming Stun only replaces the current Stun if its effective duration exceeds the remaining duration; equal/shorter Stuns do nothing. Fear refresh changes whom the target flees from. Charm uses autonomous weapon-range auto-attacks rather than direct orders. Cross-type overrides must be authored and intuitive; Stun is intended to override other control behavior, with Frozen's relationship still open. [[Status Stacking & Control]] owns these rules.
 
-**Remaining decisions:** Periodic snapshot-versus-dynamic scaling; the shared cap value, exact per-stack damage behavior and cap-increase rules; at-cap reapplication; limited-consumption ordering across sources; Charm targeting/break conditions; the override matrix and lifecycle of overridden controls; and Marked source-specific attribution. The earlier refresh-only DoT direction is superseded; no exact cap or new damage coefficient is selected.
+**Resolved DoT scaling:** Dynamic source scaling is the default. Each tick uses the source's current applicable stats and scaling modifiers; buffs/debuffs affect active DoTs while present and expire normally rather than being snapshotted into the group. This decision does not choose a HoT or other periodic scaling policy.
+
+**Remaining decisions:** The shared cap value, exact per-stack damage behavior and cap-increase rules; at-cap reapplication; limited-consumption ordering across sources; Charm targeting/break conditions; the override matrix and lifecycle of overridden controls; Marked source-specific attribution; and non-DoT periodic scaling policies. The earlier refresh-only DoT direction is superseded; no exact cap or new damage coefficient is selected.
 
 **Source pages:** `Abilities-&-Spells.md`, `Affixes-&-Modularity.md`, `Status-Effects-Schema.md`, `Debuffs-List.md`.
 

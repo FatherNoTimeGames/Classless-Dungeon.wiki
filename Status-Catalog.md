@@ -117,7 +117,7 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 
 - Bleed represents an internal wound. It bypasses Armor, but it can still be reduced by flat absorbs or shields.
 - Bleed damage ticks generate threat normally: 1 damage = 1 threat.
-- Uses source-owned stacks and duration refresh without restarting ticks, following [[Status Stacking & Control]]. This supersedes the former V1 refresh-only/stacking-deferred simplification. The common stack cap and exact damage-per-stack behavior still need authoring; the existing duration, interval, and scaling coefficient above are retained.
+- Uses source-owned stacks and duration refresh without restarting ticks, following [[Status Stacking & Control]]. Source scaling updates dynamically each tick. This supersedes the former V1 refresh-only/stacking-deferred simplification. The common stack cap and exact damage-per-stack behavior still need authoring; the existing duration, interval, and scaling coefficient above are retained.
 
 ### `debuff_burn`
 
@@ -152,7 +152,7 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 
 - Burn is mitigated by Fire Resistance and the target's blanket Magic Resistance, subject to the total element cap.
 - Burn damage ticks generate threat normally: 1 damage = 1 threat.
-- Uses source-owned stacks and duration refresh without restarting ticks, following [[Status Stacking & Control]]. This supersedes the former refresh-only behavior. The common stack cap and exact damage-per-stack behavior still need authoring; existing duration, interval, and scaling coefficient are retained.
+- Uses source-owned stacks and duration refresh without restarting ticks, following [[Status Stacking & Control]]. Source scaling updates dynamically each tick. This supersedes the former refresh-only behavior. The common stack cap and exact damage-per-stack behavior still need authoring; existing duration, interval, and scaling coefficient are retained.
 - Damage-classification metadata uses canonical `magical`; the former `magic` spelling is normalized without changing the status id or its behavior. Magic-themed status/dispel categories are a separate tag role; they do not classify a beneficial aura as damage.
 
 ### `debuff_slow`
