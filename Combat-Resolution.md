@@ -114,7 +114,7 @@ After ordinary hit resolution or an explicit hit-roll bypass, the engine resolve
 2. **Critical Strike Check:** Attacker's LCK-derived crit chance vs defender's Anti-Crit. On crit, damage is multiplied by the critical multiplier (2.0×).
 3. **Parry Check:** If triggered, damage becomes 0 and the attack ends.
 4. **Block Check:** If triggered, damage is reduced by the defender's current Block Mitigation value.
-5. **Mitigation Check:** Remaining damage is reduced by Armor % (physical types) or Magic Resistance % (elemental types, including specific elemental resistances).
+5. **Mitigation Check:** Remaining damage is reduced by Armor % (physical types) or Magic Resistance % (elemental and generic magic types, adding specific elemental resistance only for the matching element).
 6. **Flat Effects (last):** Shields/absorbs (see [[Status Effects Schema]]) and any future flat damage modifiers apply after all percentage steps, because flat effects are order-sensitive.
 7. **Final Damage:** Applied to the target's health pool.
 
@@ -134,7 +134,7 @@ Periodic effects are status effects that repeat over time, such as Burn, Bleed, 
   - Elemental damage ticks normally use the target's Magic Resistance for that element.
   - If the status has `ignores_magic_resistance = true`, elemental damage ticks skip Magic Resistance.
   - After percentage mitigation, flat absorbs and shields apply last, following step 6 of the Damage Calculation Order.
-- **Critical Strikes:** If the status has `allow_crit = true`, each damage or healing tick can crit. Ticks use the source unit's Critical Strike Chance against the target's Anti-Crit. The baseline critical multiplier is 2.0×; explicit critical-damage modifiers apply to their authored effect/target scope, such as Ignite's 2.5× against Burning targets. Damage-only modifiers do not automatically modify critical healing. See [[Derived Stats]].
+- **Critical Strikes:** If the status has `allow_crit = true`, each damage or healing tick can crit. Ticks use the source unit's Critical Strike Chance against the target's Anti-Crit. Target Anti-Crit's application to healing is under review in E26 of [[Open Questions]]; this wording is retained pending that decision. The baseline critical multiplier is 2.0×; explicit critical-damage modifiers apply to their authored effect/target scope, such as Ignite's 2.5× against Burning targets. Damage-only modifiers do not automatically modify critical healing. See [[Derived Stats]].
 - **Threat:** Damage ticks generate threat normally: 1 damage = 1 threat. Healing ticks generate healing threat only for effective healing. Overhealing generates no threat.
 - **Resource Ticks:** Resource drain and resource gain ticks do not use mitigation or crit by default. They are utility effects, not damage or healing. If a future effect needs to crit or mitigate, it must be explicitly authored as an exception.
 - **Status Application Ticks:** If a periodic tick applies another status, that application is guaranteed subject to immunities and thresholds. There is no secondary proc roll.
@@ -142,7 +142,7 @@ Periodic effects are status effects that repeat over time, such as Burn, Bleed, 
 
 ## Vulnerabilities & Resistances
 
-- Enemies use the same Physical/Elemental split as players ([[Core Stats & Progression]]): Slash/Pierce/Blunt vs. Armor; Fire/Frost/Lightning/Holy/Nature/Dark vs. Magic Resistance.
+- Enemies use the same Physical/Magical split as players ([[Core Stats & Progression]]): Slash/Pierce/Blunt vs. Armor; Fire/Frost/Lightning/Holy/Nature/Dark and generic magic vs. Magic Resistance.
 - **No combat damage-type immunities, regardless of rank.** Enemies may resist heavily or be vulnerable; CC and statuses may be fully immune. Temporary leashing/reset protection is a separate explicit exception, not an elemental resistance or a combat-phase mechanic. See [[Threat & Targeting]] for its trigger and return-to-spawn behavior.
 - **The boss-killer fantasy:** Archetype mitigation biases make pure-damage weapons meaningful. A Brute with high Armor and low MR is punished by magic; a Caster with high MR and high Dodge is punished by accurate physical bursts.
 - Vulnerabilities and specific resistances are authored overrides on generated values, disclosed through [[Cartography]]/[[Hub Intel]] progression and the [[Encyclopedia]]. Live combat resolution feedback remains readable under [[Combat Feedback]].

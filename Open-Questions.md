@@ -10,7 +10,9 @@ This page consolidates existing open work and editorial findings. A finding iden
 
 **Review cadence:** Check changed pages and their direct dependencies on each wiki commit. Perform a full wiki consistency and preservation audit every 10 wiki commits, or sooner after a major reorganization or when requested. Compare against Git history and the previous audit checkpoint; review coverage, lost information, contradictions, and readability. Use the most recent commit whose subject starts **"Audit wiki checkpoint"** as the counting baseline for the next 10 commits; the initial checkpoint before that convention was `2f5a890`. This avoids rewriting a counter on every commit or embedding a commit's own hash in its contents.
 
-**Latest full review:** The ten design commits after `2f5a890` through `653addc` were audited on 2026-10-15. The review preserves the previous pages, historical growth estimates/formula, retired scaling archive, and unresolved decisions; it reconciles enemy caps/leashing, ordinary versus staged cooldown wording, critical-multiplier exceptions, the Medium Armor Health dependency, and settled items still listed as future work. The verified zero-training growth table is now published separately from the historical estimates. The following audit-checkpoint commit records these corrections and begins the next review interval. No new balance coefficients, ability thresholds, or XP award values were selected by the audit.
+**Latest full review:** The ten design commits after audit checkpoint `f0a9b9b` through `3e931f5` were reviewed on 2026-10-16. The review covers all 60 pages, preserves the historical growth references/formulas and retired scaling archive, and checks the accepted pity, required armor families/generic jewelry slots, resistance, DoT/HoT, control, and Mark Target rules. Corrections align affix jewelry-slot labels, armor-versus-weapon shell variants, generic-magic references, and the status of the older Burn-consumption example. E25 and E26 record unresolved Warden's Focus and healing Anti-Crit operations without selecting them. The V1 ability review remains a checkpoint before Godot implementation. The following **Audit wiki checkpoint** commit begins the next review interval; the review selects no new balance coefficients, thresholds, or XP awards.
+
+**Previous review:** The ten design commits after `2f5a890` through `653addc` were audited on 2026-10-15 and published as checkpoint `f0a9b9b`. Its growth-table, cap/leash, cooldown, and terminology corrections remain preserved.
 
 ### E02 — T0 Sources and V1 Salvage — Partially Resolved
 
@@ -217,6 +219,18 @@ The latest provisional hand-share table awards bare hands Dual Wield XP and fist
 Borrowed Axe abilities retain Axe affix identity while training the equipped weapons. Universal Strong Strike has several weapon-skill unlock paths. Specify its authored scope identity and same-axis matching behavior so its multiple unlock paths do not accidentally create conflicting affix requirements.
 
 **Source pages:** `Ability-List.md`, `Abilities-&-Spells.md`, `Affixes-&-Modularity.md`.
+
+### E25 — Warden's Focus mitigation operation
+
+The V1 Major block remains `mitigation_mod` with the seed text “Magic damage taken −8%.” Specify whether its magnitude adds resistance percentage points to the WIS/Warding blanket pool or performs a separate percentage damage reduction, and define its cap interaction. The agreed Warding operation resolves that aura only; it must not silently choose a different block's operation. Retain the existing magnitude, budget class, and armor/jewelry restrictions pending this decision. Include it in the pre-Godot V1 authoring review.
+
+**Source pages:** `Affixes-&-Modularity.md`, `Ability-Tags-&-Authoring.md`, `Derived-Stats.md`, `Status-Catalog.md`.
+
+### E26 — Healing critical chance and target Anti-Crit
+
+The periodic rules allow damage and healing ticks to crit, then describe all ticks as using source Critical Strike Chance against target Anti-Crit. Applied literally, an ally's armor mastery would reduce critical healing received. Decide whether Anti-Crit reduces incoming damage crits only, and specify direct-heal/HoT critical chance consistently. Retain the existing 2.0× healing critical multiplier; dynamic HoT source scaling does not by itself settle this target-side interaction. Include it in the pre-Godot ability/status review.
+
+**Source pages:** `Derived-Stats.md`, `Combat-Resolution.md`, `Status-Effects-Schema.md`, `Armor-Data-Model.md`.
 
 ## Resolved Editorial Findings
 

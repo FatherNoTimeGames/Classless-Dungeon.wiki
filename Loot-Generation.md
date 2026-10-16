@@ -103,7 +103,7 @@ Tier availability gates remain binding; pity does not unlock an otherwise unavai
 When the player revisits a zone at a higher level, the gear must still be relevant. Use **authored base shell variants** rather than dynamic zone-level scaling.
 
 - Each set family has tiered base shells for different level brackets.
-  - *Example:* The Iron family might have **Iron** (Level 1–10), **Cold-Iron** (Level 15–25), and **True-Iron** (Level 30–40) variants. Each variant has higher base armor rating or base damage, but the same family tag for set bonuses.
+  - *Example:* The Iron family might have **Iron** (Level 1–10), **Cold-Iron** (Level 15–25), and **True-Iron** (Level 30–40) variants. Later armor variants have higher base armor rating and retain the same family tag for set bonuses. Weapon shells can likewise have higher-base-damage variants; they do not acquire normal armor-family membership.
 - For example, a Cold-Iron Breastplate is a distinct authored upgrade from an Iron Breastplate, rather than a hidden increase to the same shell.
 - The number of variants per family and their level brackets are content-authoring decisions, not system rules. They live in the zone loot pools.
 - **Item levels** (the exact numeric scaling of base shells across brackets) are parked pending [[Enemy Overview]], which will define the enemy damage/health curve that gear must keep pace with.

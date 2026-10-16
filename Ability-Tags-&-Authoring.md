@@ -132,6 +132,10 @@ Examples are sorted by tier. Bracketed words indicate tooltip bubble/highlight t
 | Signature | — global | “Your abilities apply `[Poison]` on hit.” |
 | Signature | damage classification | “All `[physical]` damage you deal converts to `[magic]` damage.” *(Deferred conceptual example. Not V1 generator content. Requires explicit balancing rules before implementation.)* |
 
+The −8% example retains Warden's Focus's seed wording. Its operation and shared-resistance/cap interaction remain open in E25 of [[Open Questions]]; this scope example does not define that operation.
+
+The Burn-consuming Signature is a conceptual scope example. Its retained +200% weapon-damage value needs reconciliation with the consumed-stack-count and user-stat scaling rules in [[Status Stacking & Control]] before authoring a complete effect. No stack-consuming Signature is added to V1.
+
 ## Tooltip Grammar Contract
 
 - “Your `[Skill]` abilities…” → one skill line’s abilities only.

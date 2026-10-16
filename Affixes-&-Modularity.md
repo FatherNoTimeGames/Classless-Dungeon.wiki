@@ -49,7 +49,7 @@ A block is a reusable `AffixBlock` Resource. Proposed Inspector field order:
 - `scope_tags` (Array[StringName]): What the block applies to. Empty means global.
 - `effect_type` (Enum): The category of thing it does. See Effect Library.
 - `effect_payload` (Resource): Structured data interpreting `effect_type`. Never a raw Callable.
-- `slot_restrictions` (Array[Enum: Any / Weapon / Off-Hand / Head / Chest / Legs / Hands / Boots / Amulet / Ring]): Which item slots may carry this block. This is an authored guardrail and is not a scope axis.
+- `slot_restrictions` (Array[Enum: Any / Weapon / Off-Hand / Head / Chest / Legs / Hands / Boots / Jewelry]): Which item slots may carry this block. Jewelry covers both interchangeable slots, each accepting a Ring or Amulet and drawing from the full affix pool. The former Amulet/Ring labels describe item forms, not separate slot positions. This is an authored guardrail and is not a scope axis.
 
 **Magnitude is fixed per block, not scaled per item.** “+2 DEX” and “+5 DEX” are two distinct authored blocks. This keeps authoring WYSIWYG in the Inspector at the cost of a larger library. Mitigate by authoring only the magnitudes actually needed.
 
@@ -131,6 +131,8 @@ The V1 prototype uses generator blocks only. The signature layer is deferred ent
 | **Keen Edge** | Minor | generator | — global | stat_add | “+2 DEX.” Slot-restricted to weapons. |
 | **Emberbrand** | Major | generator | skill: fire_magic | damage_mod | “Your `[Fire Magic]` abilities deal +12% damage.” |
 | **Warden’s Focus** | Major | generator | — global | mitigation_mod | “Magic damage taken −8%.” Slot-restricted to armor and jewelry. |
+
+Warden's Focus retains its existing seed text and magnitude. Its exact modifier operation and interaction with the shared Magic Resistance pool/caps require review in E25 of [[Open Questions]] before implementation; Warding's additive-resistance resolution does not by itself resolve this separate block.
 
 Keen Edge remains the V1 authoring identifier; ordinary player-facing stat text is “+2 Dexterity.” It does not require a decorative stat-modifier name.
 
