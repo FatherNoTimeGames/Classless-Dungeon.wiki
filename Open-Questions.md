@@ -220,9 +220,11 @@ Borrowed Axe abilities retain Axe affix identity while training the equipped wea
 
 **Source pages:** `Ability-List.md`, `Abilities-&-Spells.md`, `Affixes-&-Modularity.md`.
 
-### E25 — Warden's Focus mitigation operation
+### E25 — Warden's Focus mitigation operation — Resolved
 
-The V1 Major block remains `mitigation_mod` with the seed text “Magic damage taken −8%.” Specify whether its magnitude adds resistance percentage points to the WIS/Warding blanket pool or performs a separate percentage damage reduction, and define its cap interaction. The agreed Warding operation resolves that aura only; it must not silently choose a different block's operation. Retain the existing magnitude, budget class, and armor/jewelry restrictions pending this decision. Include it in the pre-Godot V1 authoring review.
+Warden's Focus increases Magic Resistance by 8 percentage points: `magic_resistance`, operation `add`, value +8 percentage points. It joins the same blanket pool as WIS and Warding, protecting against elemental and generic magic. WIS contributes up to 40 percentage points; generic resistance and each element's combined blanket + specific resistance cap at 75%.
+
+The earlier “Magic damage taken −8%” wording is superseded by this explicit additive-resistance operation. The block remains V1, Major, generator-sourced, globally scoped, and restricted to armor/jewelry, with effect type `mitigation_mod`. [[Affixes & Modularity]] owns its definition.
 
 **Source pages:** `Affixes-&-Modularity.md`, `Ability-Tags-&-Authoring.md`, `Derived-Stats.md`, `Status-Catalog.md`.
 

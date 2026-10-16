@@ -130,9 +130,9 @@ The V1 prototype uses generator blocks only. The signature layer is deferred ent
 |---|---|---|---|---|---|
 | **Keen Edge** | Minor | generator | — global | stat_add | “+2 DEX.” Slot-restricted to weapons. |
 | **Emberbrand** | Major | generator | skill: fire_magic | damage_mod | “Your `[Fire Magic]` abilities deal +12% damage.” |
-| **Warden’s Focus** | Major | generator | — global | mitigation_mod | “Magic damage taken −8%.” Slot-restricted to armor and jewelry. |
+| **Warden’s Focus** | Major | generator | — global | mitigation_mod | “Increases Magic Resistance by 8 percentage points.” Slot-restricted to armor and jewelry. |
 
-Warden's Focus retains its existing seed text and magnitude. Its exact modifier operation and interaction with the shared Magic Resistance pool/caps require review in E25 of [[Open Questions]] before implementation; Warding's additive-resistance resolution does not by itself resolve this separate block.
+Warden's Focus uses `magic_resistance`, operation `add`, value +8 percentage points. It adds to the same blanket pool as WIS and Warding, protecting against elemental and generic magic. WIS contributes up to 40 percentage points; generic resistance and each element's combined blanket + specific resistance cap at 75%. The Major class, generator source, global scope, and armor/jewelry restrictions are unchanged. E25 in [[Open Questions]] records the resolution.
 
 Keen Edge remains the V1 authoring identifier; ordinary player-facing stat text is “+2 Dexterity.” It does not require a decorative stat-modifier name.
 
