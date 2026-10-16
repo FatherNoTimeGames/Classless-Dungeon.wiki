@@ -172,7 +172,9 @@ Warding increases Magic Resistance by 5 percentage points, adding to the same bl
 
 **Resolved DoT scaling:** Dynamic source scaling is the default. Each tick uses the source's current applicable stats and scaling modifiers; buffs/debuffs affect active DoTs while present and expire normally rather than being snapshotted into the group. This decision does not choose a HoT or other periodic scaling policy.
 
-**Remaining decisions:** The shared cap value, exact per-stack damage behavior and cap-increase rules; at-cap reapplication; limited-consumption ordering across sources; Charm targeting/break conditions; the override matrix and lifecycle of overridden controls; Marked source-specific attribution; and non-DoT periodic scaling policies. The earlier refresh-only DoT direction is superseded; no exact cap or new damage coefficient is selected.
+**Resolved at-cap behavior:** A successful DoT reapplication at the cap refreshes that source's group duration without adding stacks, restarting its tick timer, or granting an extra tick. The applying ability's normal direct-damage resolution is unchanged.
+
+**Remaining decisions:** The shared cap value, exact per-stack damage behavior and cap-increase rules; limited-consumption ordering across sources; Charm targeting/break conditions; the override matrix and lifecycle of overridden controls; Marked source-specific attribution; and non-DoT periodic scaling policies. The earlier refresh-only DoT direction is superseded; no exact cap or new damage coefficient is selected.
 
 **Source pages:** `Abilities-&-Spells.md`, `Affixes-&-Modularity.md`, `Status-Effects-Schema.md`, `Debuffs-List.md`.
 

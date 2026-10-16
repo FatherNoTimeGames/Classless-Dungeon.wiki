@@ -37,7 +37,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
   - *Replace If Longer*: Replace the existing instance only if the incoming effective duration exceeds its remaining duration. Used by Stun; equal/shorter applications have no effect.
 
 - `max_stacks` (Int): Maximum number of stacks per group. DoTs normally share a common baseline cap, with its value still unselected; authored passives may increase a specific DoT's cap for their owner. *(Shows if `stack_mode == Stack`)*
-- `refresh_duration_on_stack` (Bool): Whether a stacking reapplication refreshes the group's shared duration. Enabled for the standard DoT model; periodic tick timing is independent of this refresh. *(Shows if `stack_mode == Stack`)*
+- `refresh_duration_on_stack` (Bool): Whether a stacking reapplication refreshes the group's shared duration. Enabled for the standard DoT model, including successful reapplications at the cap: refresh duration without adding stacks or granting an extra tick. Periodic tick timing is independent of this refresh. *(Shows if `stack_mode == Stack`)*
 - `max_instances` (Int): Maximum number of simultaneous independent instances. *(Shows if `stack_mode == Independent`)*
 
 - `modifiers` (Array[StatModifier Resource]): Array of stat or system modifiers applied while the status is active. Each modifier defines a target stat or system value, an operation (`add`, `multiply`, `set`), and a value.
