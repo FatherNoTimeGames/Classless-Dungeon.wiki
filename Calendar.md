@@ -11,6 +11,16 @@ This page owns day advancement and calendar-driven availability. [[Recovery & In
 - Calendar time advances recovery and scheduled mission, contract, shop, and recruitment availability. Individual schedules and expiration rules remain to be authored; this does not make every offer expire daily.
 - Passing time alone does not award combat XP, activity-earned skill XP, mission rewards, or contract completion. Existing away-party Training Grounds progression is separate; whether manual day advancement qualifies for that training remains open.
 
+## Return and Treatment Timing
+
+Returning to the Hub after an expedition begins the next calendar day. A run departing on Day 5 returns on Day 6.
+
+Treatment counts forward from the day it begins in the Hub. Recovery for a character extracted while downed begins on that return day. The expedition day that just elapsed does not count toward newly started treatment. Existing treatment can progress during that expedition.
+
+**Illustrative one-day recovery:** Depart on Day 5, return downed on Day 6, begin recovery on Day 6, and finish on Day 7. Another expedition or manually passing a day advances the clock to Day 7. This illustrates timing, not a selected recovery duration.
+
+When treatment begins on day `D` and takes `N` days, it completes on day `D + N`. [[Recovery & Injuries]] owns deployment restrictions and concurrent treatment.
+
 ## Predictability and Pacing
 
 Show remaining recovery days and relevant known availability changes before the player advances time, including restocks, recruitment changes, and any authored contract deadlines. Waiting is a legitimate way to recover, rather than requiring filler expeditions or a large replacement roster.
@@ -23,7 +33,7 @@ The initial natural shop restock interval is **three days**, open to testing. Bo
 
 ## Remaining Decisions
 
-- Exact day-transition ordering, recovery countdown start, and treatment completion timing.
+- Ordering of other calendar events, such as restocks and availability changes, at the day transition. Return-day recovery start and treatment completion timing are settled above.
 - Mission, contract, recruitment, and shop scheduling details and advance-time previews.
 - Passive training eligibility when time is advanced manually.
 - Calendar interactions with abandoned runs and party wipes, to be discussed separately.

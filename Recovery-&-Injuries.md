@@ -36,6 +36,8 @@ Major injuries, escalation, limb loss, and prosthetics require separate discussi
 
 Triage treats return-to-Hub recovery, injuries, and eligible persistent curses. Treatment is short and predictable, with remaining time visible in calendar days; exact values remain open. Manually advancing days can progress recovery.
 
+Treatment starts counting from its start day in the Hub. Recovery for a character extracted while downed starts on arrival, which begins the new day after the expedition. Newly started recovery receives no credit for the expedition day that just elapsed. A treatment taking `N` days and starting on day `D` completes on day `D + N`; a one-day recovery starting on the return day finishes the following day. See [[Calendar]] for the complete timing example; one day is illustrative, not a selected recovery duration.
+
 Triage improvements are **purchased**. Treating patients does not award Triage progression XP; progression must not encourage intentionally harming characters. Purchase currency, upgrade availability, and the broader Hub progression structure remain open in [[Open Questions]].
 
 ## Deployment and Concurrent Treatment
@@ -50,7 +52,7 @@ This establishes concurrent treatments for one character. The number of characte
 
 ## Remaining Decisions
 
-- Day-countdown start/completion ordering; minor-injury penalties, duplicate-injury handling, and total concurrent-injury limit if any.
+- Minor-injury penalties, duplicate-injury handling, and total concurrent-injury limit if any.
 - Resurrection ability roster and authored costs, restrictions, Health/resource restoration, and interruption behavior.
 - Exact treatment durations, prices, curse differences, number of characters treatable at once, and cancellation or early-discharge rules.
 - Major-injury escalation, limb loss/prosthetics, and party wipes: dedicated later discussions.
