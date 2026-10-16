@@ -218,6 +218,7 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 **Notes**
 
 - This is a source-specific modifier. The engine must track `source_unit` at runtime.
+- This is the base Mark Target benefit. A later ability upgrade extends the mark's damage bonus to the party. Upgrade placement, cost, and interactions between multiple personal/upgraded marks remain open; see [[Status Stacking & Control]].
 
 ## Future Debuffs
 

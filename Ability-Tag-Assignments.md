@@ -61,7 +61,7 @@ Skill scope is the ability's authored identity for skill-scoped effects, not an 
 | Ability / slot | Kind | Skill scope | Function/effect metadata |
 | --- | --- | --- | --- |
 | Level 1 detection ability — unfilled | Unassigned | Intended `perception` | No authored ability or final function tags. Detection of traps/false walls is the intended direction, not a completed action. |
-| Mark Target | Active, provisional placement | `perception` in the retained catalog | `debuff` function applying the Neutral-category `neutral_marked`; +10% damage from the source. A harmful effect's function does not change the status category. Placement conflicts with Perception's current detection direction. |
+| Mark Target | Active, provisional placement | `perception` in the retained catalog | `debuff` function applying the Neutral-category `neutral_marked`; base +10% damage from the source, with a later ability upgrade extending the benefit to the party. Upgrade details and multi-mark interactions remain open. A harmful effect's function does not change the status category. Placement conflicts with Perception's current detection direction. |
 | Weak Point Analysis | Passive, provisional placement | `perception` in the retained catalog | Conditional `buff`: +10% Accuracy / Armor Penetration against Marked or Analyzed targets. `neutral_marked` exists; Analyzed is not authored. Operations and skill placement remain open. |
 
 ## Resolution Policies and Tooltip Text

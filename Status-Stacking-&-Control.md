@@ -38,6 +38,12 @@ Override relationships must be explicitly authored and intuitive. Stun is intend
 
 Whether an overridden control is removed, continues to expire while suppressed, or resumes afterward still needs a rule. Reapplication and overrides do not bypass enemy immunities, CC meters, stagger, or recovery protection. See [[Enemy Behavior]].
 
+## Mark Target Progression
+
+The base Mark Target ability grants its applying character the documented 10% damage bonus against the target. A later ability upgrade extends that mark's benefit to the party. [[Status Catalog]] retains the base status definition; [[Ability List]] retains the provisional base ability placement.
+
+The upgrade's name, skill placement, threshold, and cost remain unselected. Interactions between overlapping personal/upgraded marks, bonus stacking, and duration/source ownership still need explicit rules.
+
 ## Remaining Decisions
 
-Choose the shared stack-cap value, exact per-stack damage behavior, cap-increase rules, and limited stack-consumption ordering. DoT source scaling is dynamic; HoT and other periodic scaling policies remain open. Complete Charm targeting/break conditions, cross-type control overrides, and any simultaneous-event ordering. Marked's source-specific handling remains separate work in [[Open Questions]].
+Choose the shared stack-cap value, exact per-stack damage behavior, cap-increase rules, and limited stack-consumption ordering. DoT source scaling is dynamic; HoT and other periodic scaling policies remain open. Complete Charm targeting/break conditions, cross-type control overrides, and any simultaneous-event ordering. Mark Target's personal-to-party upgrade direction is settled; its multi-mark interactions and source-specific handling remain open as described above and in [[Open Questions]].

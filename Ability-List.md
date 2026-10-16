@@ -119,5 +119,6 @@ Perception's current direction is trap, false-wall, and similar environmental de
 ### Design Notes & Future Expansions
 
 *   **Strong Strike Upgrades:** The universal *Strong Strike* ability will eventually receive thematic upgrades at higher skill thresholds (e.g., *Mighty Cleave* for Sword, *Sniper's Focus* for Bow).
+*   **Mark Target Upgrade:** The base ability increases damage from its applying character by 10%. A later ability upgrade extends that mark's benefit to the party. The current base placement under Perception remains under review. The upgrade's name, threshold, cost, and multi-mark interactions remain open; its prototype milestone is unassigned.
 *   **Nature Magic HoT:** When Nature Magic is prototyped, its Level 1 default spell will be a Heal-over-Time (HoT) costing approximately **12-15 Mana**, following the same "slightly less spammable" healing cantrip rule as Mending Light.
 *   **Periodic Effects:** V1 Burn and Bleed use the Periodic Effect rules in [[Combat Overview]] and the fields in [[Status Effects Schema]]. Bleed ignores Armor; Burn is mitigated by Fire Resistance and blanket Magic Resistance.

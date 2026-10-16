@@ -174,7 +174,9 @@ Warding increases Magic Resistance by 5 percentage points, adding to the same bl
 
 **Resolved at-cap behavior:** A successful DoT reapplication at the cap refreshes that source's group duration without adding stacks, restarting its tick timer, or granting an extra tick. The applying ability's normal direct-damage resolution is unchanged.
 
-**Remaining decisions:** The shared cap value, exact per-stack damage behavior and cap-increase rules; limited-consumption ordering across sources; Charm targeting/break conditions; the override matrix and lifecycle of overridden controls; Marked source-specific attribution; and non-DoT periodic scaling policies. The earlier refresh-only DoT direction is superseded; no exact cap or new damage coefficient is selected.
+**Resolved Mark Target direction:** Personal and party-wide marks are the base ability and its later upgrade, respectively. The base retains its documented 10% damage bonus from the applying character; the upgrade extends that benefit to the party. Upgrade placement, threshold, cost, and interactions between overlapping marks remain open.
+
+**Remaining decisions:** The shared cap value, exact per-stack damage behavior and cap-increase rules; limited-consumption ordering across sources; Charm targeting/break conditions; the override matrix and lifecycle of overridden controls; Marked source-specific attribution, overlapping bonuses/durations, and upgrade authoring details; and non-DoT periodic scaling policies. The earlier refresh-only DoT direction is superseded; no exact cap or new damage coefficient is selected.
 
 **Source pages:** `Abilities-&-Spells.md`, `Affixes-&-Modularity.md`, `Status-Effects-Schema.md`, `Debuffs-List.md`.
 
