@@ -108,6 +108,8 @@ The following abilities are specified for the V1 Prototype to test the core comb
 
 Perception's current direction is trap, false-wall, and similar environmental detection. Its Level 1 ability needs authoring. The two older Level 2 entries below remain provisional and require review against that direction.
 
+**Mark Target placement:** Keep its early availability for prototype testing. Its final-game personal version belongs in mid progression, with the party-wide upgrade in late progression of its eventual owning skill. The Level 2 Perception entry below is the retained prototype placement, not the final unlock threshold.
+
 | Unlock / choice and ability | Cost and behavior |
 | --- | --- |
 | Level 1 - Detection ability pending design | No replacement ability, cost, cooldown, or reveal rules have been authored yet. |
@@ -119,6 +121,6 @@ Perception's current direction is trap, false-wall, and similar environmental de
 ### Design Notes & Future Expansions
 
 *   **Strong Strike Upgrades:** The universal *Strong Strike* ability will eventually receive thematic upgrades at higher skill thresholds (e.g., *Mighty Cleave* for Sword, *Sniper's Focus* for Bow).
-*   **Mark Target Upgrade:** The base ability increases damage from its applying character by 10%. A later ability upgrade extends that mark's benefit to the party. The current base placement under Perception remains under review. The upgrade's name, threshold, cost, and multi-mark interactions remain open; its prototype milestone is unassigned.
+*   **Mark Target Upgrade:** The mid-progression personal ability increases damage from its applying character by 10%; the late-progression upgrade unlocks a party-wide version while preserving personal access. Each character supplies one chosen type. A personal bonus and a party bonus add (10% + 10% = 20% at current values); same-type copies do not add further bonuses. Exact owning skill, thresholds, upgrade name, costs, and switching details remain open. The party upgrade's prototype milestone remains unassigned. See [[Status Stacking & Control]].
 *   **Nature Magic HoT:** When Nature Magic is prototyped, its Level 1 default spell will be a Heal-over-Time (HoT) costing approximately **12-15 Mana**, following the same "slightly less spammable" healing cantrip rule as Mending Light.
 *   **Periodic Effects:** V1 Burn and Bleed use the Periodic Effect rules in [[Combat Overview]] and the fields in [[Status Effects Schema]]. Bleed ignores Armor; Burn is mitigated by Fire Resistance and blanket Magic Resistance.

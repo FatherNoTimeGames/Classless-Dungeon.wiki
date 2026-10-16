@@ -209,6 +209,7 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 | `tags` | `marked` |
 | `duration_type` | Timed |
 | `duration` | 10.0 |
+| `instance_scope` | Source |
 | `stack_mode` | Refresh |
 | `modifiers` | `damage_taken_from_source`: +10% |
 | `dispellable` | true |
@@ -218,7 +219,8 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 **Notes**
 
 - This is a source-specific modifier. The engine must track `source_unit` at runtime.
-- This is the base Mark Target benefit. A later ability upgrade extends the mark's damage bonus to the party. Upgrade placement, cost, and interactions between multiple personal/upgraded marks remain open; see [[Status Stacking & Control]].
+- This is the personal base benefit. Each source's mark retains its own duration. The party-wide upgrade preserves access to the personal version, with each character supplying one chosen mark type. One personal and one party bonus add together (10% + 10% = 20% at current values); multiple copies of the same type do not add further bonuses. See [[Status Stacking & Control]].
+- Early prototype access is retained for testing. Final-game placement is mid progression for the personal ability and late progression for the party upgrade, within its eventual owning skill. Exact skill, thresholds, costs, and version-switching details remain open.
 
 ## Future Debuffs
 

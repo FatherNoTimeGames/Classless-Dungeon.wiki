@@ -40,10 +40,12 @@ Whether an overridden control is removed, continues to expire while suppressed, 
 
 ## Mark Target Progression
 
-The base Mark Target ability grants its applying character the documented 10% damage bonus against the target. A later ability upgrade extends that mark's benefit to the party. [[Status Catalog]] retains the base status definition; [[Ability List]] retains the provisional base ability placement.
+The base Mark Target ability grants its applying character the documented 10% damage bonus against the target. The party-wide upgrade grants the same benefit to the party, including its applying character. Learning the upgrade preserves access to the personal version; each character supplies one chosen mark type. [[Status Catalog]] retains the base status definition.
 
-The upgrade's name, skill placement, threshold, and cost remain unselected. Interactions between overlapping personal/upgraded marks, bonus stacking, and duration/source ownership still need explicit rules.
+**Overlap:** Marks retain their source and duration independently. A personal mark benefits its own source; a party mark benefits the party. Each attacker can receive one personal contribution and one party contribution, added together: at current values, 10% personal + 10% party = 20%. Additional marks of the same type do not add further damage bonuses. Thus one character can supply the party mark while another supplies a personal mark and benefits from both.
+
+**Progression:** Keep Mark Target available early for prototype testing. In the final game, the personal ability belongs in mid progression and the party-wide upgrade in late progression of whichever skill ultimately owns it. The retained Level 2 Perception entry in [[Ability List]] is a prototype test placement. Exact skill assignment, thresholds, upgrade name, and Skill Point costs remain open, as do active-version switching and target-count limits.
 
 ## Remaining Decisions
 
-Choose the shared stack-cap value, exact per-stack damage behavior, cap-increase rules, and limited stack-consumption ordering. DoT source scaling is dynamic; HoT and other periodic scaling policies remain open. Complete Charm targeting/break conditions, cross-type control overrides, and any simultaneous-event ordering. Mark Target's personal-to-party upgrade direction is settled; its multi-mark interactions and source-specific handling remain open as described above and in [[Open Questions]].
+Choose the shared stack-cap value, exact per-stack damage behavior, cap-increase rules, and limited stack-consumption ordering. DoT source scaling is dynamic; HoT and other periodic scaling policies remain open. Complete Charm targeting/break conditions, cross-type control overrides, and any simultaneous-event ordering. Mark Target's base/upgrade roles, additive personal-plus-party benefits, and final mid/late progression are settled; exact authoring and version-switching details remain open as described above and in [[Open Questions]].
