@@ -83,7 +83,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
 
   **Periodic scaling sources:**
   - Physical DoTs, such as Bleed, usually scale from weapon damage or STR/DEX.
-  - Magical DoTs, such as Burn, usually scale from INT.
+  - DoTs from magic schools use their school's 70/30 damage-scaling split; Burn uses Fire Magic's 70 INT / 30 WIS. Explicit stat-replacement effects require separate authoring.
   - Healing-over-Time effects usually scale from WIS.
   - See [[Core Stats & Progression]] and [[Derived Stats]].
 
@@ -104,7 +104,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
   This should be rare and intentionally authored.
 
 - `allow_crit` (Bool): If true, damage or healing ticks can critically strike or critically heal. Defaults to true for Damage and Heal actions. *(Shows if action == Damage or Heal)*
-  Ticks use the source unit's Critical Strike Chance. Damage applies target Anti-Crit; healing allies ignores their Anti-Crit, while actual healing of non-allies applies it. Determine the outcome before one critical roll: restorative Light against undead is WIS-scaled Holy damage, even on allies. See [[Healing & Undead]]; [[Derived Stats]] owns the critical multiplier.
+  Ticks use the source unit's Critical Strike Chance. Damage applies target Anti-Crit; healing allies ignores their Anti-Crit, while actual healing of non-allies applies it. Determine the outcome before one critical roll: every Light healing effect damages undead using Holy damage and the school's 70 WIS / 30 INT split. Friendly undead can receive critical damage from allied Light heals, with normal target Anti-Crit. See [[Healing & Undead]]; [[Derived Stats]] owns the critical multiplier.
 
 - `periodic_resource_type` (Enum: Stamina, Mana): Which resource is drained or gained. *(Shows if action == Resource Drain or Resource Gain)*
 - `periodic_apply_status` (StatusEffect Resource): Reference to the StatusEffect Resource applied each tick. *(Shows if action == Apply Status)*

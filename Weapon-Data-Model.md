@@ -21,6 +21,8 @@ Every weapon item carries the following authored fields:
 
 A weapon skill's split is the default guide for how most weapons of that type scale. Item deviations are allowed, but they should be rare. If every sword, club, or staff wildly changes its scaling, the weapon type stops feeling like a coherent archetype and the growth formula becomes harder to read.
 
+The weapon skill's split directly determines its growth contribution; the equipped item's authored profile determines actual weapon damage. Magic spells instead use their school skill's split directly for damage and growth. A weapon's differing profile does not change that school split. See [[Skill List]].
+
 Damage type split is separate from stat scaling split. For example, a Club may scale STR/WIS while dealing Blunt/Magic damage.
 
 ### Provisional Default Profiles

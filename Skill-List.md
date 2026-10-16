@@ -4,9 +4,9 @@
 
 This page catalogs trainable character and player-owned skills in **Classless Dungeon**. Character skills represent foundational training in a weapon type, support stance, armor type, magic school, or utility discipline. They level through combat or field use, grant character benefits, and provide permanent `accumulated_skill_bonus` growth to linked stats. Player-owned skills are listed separately and have independent progression rules.
 
-Character skills use a **70/30 primary/secondary split**. For weapon skills, this split serves a dual purpose: it is the skill's canonical **Growth Split** (feeding `accumulated_skill_bonus`), and it is the **default Damage Scaling profile** for that weapon type's items. Most weapons of a type should follow that default profile. Individual weapon items may deviate, but deviations should be rare so the weapon type remains readable and the growth formula continues to support the intended archetype.
+Character skills use a **70/30 primary/secondary Growth Split**, feeding `accumulated_skill_bonus`. For weapon skills, this split determines growth and describes the most common damage-scaling profile for that weapon type. Actual weapon damage uses the equipped item's authored 70/30 profile. Most items should follow their type's common profile; deviations should be rare so the weapon type remains readable and its growth supports its usual damage scaling.
 
-For non-weapon skills (armor, support, magic, utility), the split is purely the Growth Split. Damage scaling for spells is authored per ability. (See [[Derived Stats]] and [[Weapon Data Model]].)
+For **magic schools**, the skill's split directly determines both stat-growth contributions and spell damage scaling, independently of the equipped weapon's profile. Light Magic damage therefore uses 70 WIS / 30 INT; this includes every Light healing ability when it deals Holy damage to undead. Ability data still supplies magnitude and coefficients. Explicit stat-replacement effects, such as Blood Magic's planned Bleed-scaling ability, require separate authoring. Armor, support, and utility splits retain their growth role; their individual effects need explicit authoring. See [[Core Stats & Progression]], [[Weapon Data Model]], and [[Healing & Undead]].
 
 ## Weapon Skills (Melee)
 
@@ -73,7 +73,7 @@ Magic schools govern elemental damage, healing, buffs, debuffs, and summoning. H
 | Fire Magic | 70 INT / 30 WIS | Pure burst damage and DoTs. |  |
 | Frost Magic | 70 INT / 30 AGI | Slows, crowd control, and damage. *(Design Note: Must include a 0-cast-time directional "Ice Slide" movement ability to facilitate kiting).* |  |
 | Lightning Magic | 70 INT / 30 LCK | Volatile damage, chain effects, and shocks. *(Design Note: Deals ~25% less base damage to balance LCK scaling; subject to prototype tuning).* |  |
-| Light Magic | 70 WIS / 30 INT | Healing, buffs, and Light damage. | Restorative Light becomes WIS-scaled Holy damage against undead, including allies. See [[Healing & Undead]]. |
+| Light Magic | 70 WIS / 30 INT | Healing, buffs, and Light damage. | Every Light healing ability deals Holy damage to undead, including allies, scaled by 70 WIS / 30 INT. Friendly undead apply normal target Anti-Crit and can receive critical damage. See [[Healing & Undead]]. |
 | Nature Magic | 70 WIS / 30 VIT | Physical buffs, armor generation, and HoTs. |  |
 | Shadow Magic | 70 INT / 30 WIS | Debuffs, afflictions, curses, and dark damage. *(Disable / affliction / sneak-support identity.)* |  |
 | Blood Magic | 70 VIT / 30 WIS | Lifesteal, sustain, health-as-a-resource mechanics, and DoTs (Bleeds). Direct effects deal **physical** damage; **Bleed ignores Armor**. *(Design Note: Must include an ability that changes DoT damage scaling for Bleed to VIT for this skill).* |  |

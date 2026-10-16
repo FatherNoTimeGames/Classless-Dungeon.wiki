@@ -138,7 +138,7 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 | `periodic_interval` | 1.0 |
 | `periodic_action` | Damage |
 | `periodic_amount` | 0.50 |
-| `periodic_scaling` | INT |
+| `periodic_scaling` | Fire Magic school split: 70 INT / 30 WIS |
 | `periodic_mitigation_class` | Elemental |
 | `periodic_element` | fire |
 | `periodic_damage_tags` | `burn`, `fire`, `magical` |
@@ -152,6 +152,7 @@ These are the debuff statuses used for the V1 prototype. Values are provisional 
 
 - Burn is mitigated by Fire Resistance and the target's blanket Magic Resistance, subject to the total element cap.
 - Burn damage ticks generate threat normally: 1 damage = 1 threat.
+- The former INT-only scaling entry is superseded by Fire Magic's school split, which directly determines magic damage scaling and growth. The existing 0.50 coefficient is retained as a tuning baseline; its final magnitude and per-stack behavior require the V1 ability review.
 - Uses source-owned stacks and duration refresh without restarting ticks, following [[Status Stacking & Control]]. Source scaling updates dynamically each tick. This supersedes the former refresh-only behavior. The common stack cap and exact damage-per-stack behavior still need authoring; existing duration, interval, and scaling coefficient are retained.
 - Damage-classification metadata uses canonical `magical`; the former `magic` spelling is normalized without changing the status id or its behavior. Magic-themed status/dispel categories are a separate tag role; they do not classify a beneficial aura as damage.
 

@@ -18,7 +18,7 @@ These are separate authored properties. An ability's discovery skill determines 
 | Equipment requirements | Melee weapon | Which equipment can legally perform it. |
 | XP category / routing | Weapon / equipped hands | Which skills the qualifying action trains. |
 | Effect categories | Physical, Slash, Damage | Mitigation, effect queries, and matching. |
-| Target traits and conditional outcomes | Undead: Light restoration resolves as Holy damage | How an actor trait changes the resolved effect. Scaling and damage classification remain separate; see [[Healing & Undead]]. |
+| Target traits and conditional outcomes | Undead: every Light heal deals Holy damage using 70 WIS / 30 INT | How an actor trait changes the resolved effect. Scaling and damage classification remain separate; see [[Healing & Undead]]. |
 | Ability skill-scope identity | Axe | Which skill-scoped ability affixes match. |
 | Resolution policy | Guaranteed hit / Unavoidable / Unblockable | Which defensive checks the executed attack bypasses. |
 | Action kind, delivery, and target shape | Passive; next-attack modifier; projectile; ground area | How the ability operates; these are separate from skill identity and damage classification. |

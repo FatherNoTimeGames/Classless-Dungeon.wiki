@@ -106,7 +106,7 @@ The following abilities are specified for the V1 Prototype to test the core comb
 | Level 2 Choice A - Radiant Rebuke (Active) | (4 Mana) Ranged Holy projectile. Deals Holy damage. Standard spammable damage filler. |
 | Level 2 Choice B - Aura of Warding (Passive) | Grants `buff_aura_of_warding`, increasing Magic Resistance for self and nearby allies by 5 percentage points. Adds to the same blanket pool as WIS, protecting against generic and elemental magic. Total resistance to generic magic or any individual element caps at 75%. |
 
-**Undead interaction:** Restorative Light Magic resolves as WIS-scaled Holy damage against undead, including friendly undead, using damage defenses and threat. The Mending Light row above describes its normal healing outcome. Ordinary Light resurrection's planned reagent cost is separate from routine healing; Mending Light remains Mana-only. Legal-target/hit rules for the converted outcome and V1 test coverage still need the pre-Godot review. See [[Healing & Undead]].
+**Undead interaction:** Every Light Magic healing ability, including direct heals, HoTs, and future healing spells, deals Holy damage to undead using the school's 70 WIS / 30 INT split. Allied healing spells can critically damage friendly undead, whose Anti-Crit applies normally. Damage defenses and threat apply. The Mending Light row above describes its normal healing outcome. Ordinary Light resurrection's planned reagent cost is separate from routine healing; Mending Light remains Mana-only. Legal-target/hit rules for the damage outcome and V1 test coverage still need the pre-Godot review. See [[Healing & Undead]].
 
 ### 9. Perception (Utility)
 

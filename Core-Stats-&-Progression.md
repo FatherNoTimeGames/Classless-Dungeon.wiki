@@ -16,11 +16,11 @@ Recruits and generated enemies share seven core stats and derived-stat calculati
 | DEX | Dexterity | Governs Precision. Damage scaling is determined by the equipped weapon item's authored 70/30 profile. The Dagger skill's default profile is 70 DEX / 30 AGI; individual items may deviate. DEX also feeds the Dagger skill's Growth Split for `accumulated_skill_bonus`. |
 | VIT | Vitality | Governs Maximum Health. |
 | AGI | Agility | Governs Dodge Chance (Avoidance). Protects against both Physical Attacks and Projectile Magic. *(Note: Base movement speed is static for all characters to preserve RTwP tactical positioning; AGI does not increase movement speed).* |
-| INT | Intellect | Governs Maximum Mana capacity and Magic Damage (including Magical DoTs). |
+| INT | Intellect | Governs Maximum Mana capacity. Contributes spell/DoT damage according to the magic school's stat split. |
 | WIS | Wisdom | Governs Mana Regeneration rate, Healing Amount (including HoTs), and **Magic Resistance** (mitigation against elemental and generic magic damage). |
 | LCK | Luck | Governs **Critical Strike Chance** universally. Applies to physical attacks, magical spells, DoTs, and HoTs. LCK does not create a separate damage classification; an LCK-scaling source still deals its authored physical or magical damage. |
 
-**Scaling and classification are separate:** Restorative Light Magic converted against undead retains its WIS-based healing scaling while resolving as Holy damage. This explicit conditional outcome does not replace other spells' authored scaling profiles. See [[Healing & Undead]].
+**Growth and damage profiles:** Weapon skills' canonical 70/30 splits govern growth and describe their type's most common item profile; actual weapon damage uses the equipped item's authored profile. Magic schools' 70/30 splits directly determine both growth contributions and spell damage scaling. Magnitudes and coefficients remain ability data. Every Light healing ability deals Holy damage to undead using Light Magic's 70 WIS / 30 INT split. Scaling stats and damage classification remain separate; see [[Skill List]], [[Weapon Data Model]], and [[Healing & Undead]].
 
 ## Inherent vs. Effective Stats
 

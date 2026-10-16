@@ -10,7 +10,7 @@ Resolve the effect's outcome before its critical roll:
 | --- | --- |
 | Healing an ally, including self | Ignored. Use the healer's critical chance. |
 | Actual healing of a non-ally, when permitted by the ability | Applies against the healer's critical chance. |
-| Damage, including converted Light restoration | Applies as normal for damage, regardless of allegiance. |
+| Damage, including any Light healing effect damaging undead | Applies as normal for damage, regardless of allegiance; friendly undead remain eligible for critical damage. |
 
 Resolve one critical roll for the resulting effect. The existing baseline critical multiplier remains 2.0×; explicit damage-only modifiers retain their authored scope. Direct healing and HoTs follow the same relationship rule. [[Derived Stats]] and [[Combat Resolution]] own the underlying calculations.
 
@@ -18,8 +18,8 @@ Resolve one critical roll for the resulting effect. The existing baseline critic
 
 The `undead` actor trait applies regardless of allegiance, including friendly undead and necromantic minions.
 
-- **Light Magic:** Restorative Light effects deal **Holy damage** to undead instead of restoring Health. They retain their **WIS-based healing scaling** when converted. This is a target-dependent outcome; ordinary damaging Light abilities keep their authored scaling and damage profile.
-- **Damage resolution:** Converted restoration uses normal Holy/Magic Resistance mitigation, target Anti-Crit, and damage threat. It is not also credited as healing or healing threat. Ability costs remain as authored.
+- **All Light Magic healing:** Every Light healing ability, including direct heals, HoTs, and future healing spells, deals **Holy damage** to undead instead of restoring Health. Damage uses Light Magic's **70% WIS / 30% INT** school split, just as the school directly determines its other spell damage scaling. The weighted stat input is `0.70 × WIS + 0.30 × INT`; spell magnitude and coefficients remain authored separately.
+- **Damage resolution:** Every Light heal damaging undead uses normal Holy/Magic Resistance mitigation, target Anti-Crit, and damage threat. Friendly undead can receive critical damage from allied Light healing spells; their Anti-Crit reduces the critical chance as it does for other incoming damage. Resolve one critical roll, with no healing/healing-threat credit for that damage outcome. Ability costs remain as authored.
 - **Dark Magic:** Its healing is exclusive to undead, supporting necromantic minions and undead allies. Individual healing abilities and their values still need authoring.
 - **Other schools:** Their undead interactions require their own authored rules. The Light and Dark rules do not automatically change Nature or Blood healing.
 
