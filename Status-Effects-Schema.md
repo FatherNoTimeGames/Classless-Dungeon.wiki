@@ -57,7 +57,7 @@ When creating a new `StatusEffect` Resource in the Godot Inspector, fields shoul
   2. Specifically, by referencing this status's `id` directly (e.g., an Antidote item targeting `debuff_poison`).
 
 - `behavior_override` (Enum: None, Flee, Attack Source, Stun, Silence, Charm): Registered behavior type that overrides normal behavior while the status is active.
-- `on_remove_behavior` (Enum): Registered behavior type triggered when the status is removed. Defaults to `Resume Directives`. *(Shows if `behavior_override != None`)*
+- `on_remove_behavior` (Enum): Registered behavior type triggered when the status is removed. Defaults to `Resume Directives` when no other active control overrides normal behavior. Re-evaluate remaining active controls before resuming normal behavior. *(Shows if `behavior_override != None`)*
 
 - `visibility` (Enum: Visible, Hidden, Debug): Determines whether the status appears in UI panels.
   - *Visible*: Shown in target/party frames.
@@ -149,7 +149,7 @@ Behavior overrides use registered behavior handlers rather than raw function ref
 
 Current examples: `None`, `Flee`, `Attack Source`, `Stun`, `Silence`, `Charm`, `Resume Directives`.
 
-[[Status Stacking & Control]] owns Stun replacement, Fear source changes, autonomous Charm behavior, and authored control overrides. Stun's exact relationship to Frozen and the lifecycle of overridden effects remain open; the handler list is not an implicit priority order.
+[[Status Stacking & Control]] owns Stun replacement, Fear source changes, autonomous Charm behavior, and authored control overrides. By default, an overridden effect's behavior is suppressed while its duration continues in simulation time. It resumes after the override only if still active and no longer overridden; otherwise it expires normally. Exceptions require explicit authoring. Stun's exact relationship to Frozen and the full override matrix remain open; the handler list is not an implicit priority order.
 
 Authored status data should avoid opaque Callables. Use structured data fields, registered behavior types, documented behavior components, and explicit conditions/actions. Advanced modding may eventually support custom behavior scripts, but those scripts should implement a known interface rather than relying on arbitrary hidden function pointers.
 

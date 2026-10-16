@@ -36,7 +36,9 @@ Control effects use one active instance of a given control type on a target, rat
 
 Override relationships must be explicitly authored and intuitive. Stun is intended to override other control behavior; whether Frozen is an exception remains open. Frozen itself has no complete status definition yet. Do not infer a full universal priority order from these examples.
 
-Whether an overridden control is removed, continues to expire while suppressed, or resumes afterward still needs a rule. Reapplication and overrides do not bypass enemy immunities, CC meters, stagger, or recovery protection. See [[Enemy Behavior]].
+**Default override lifecycle:** Suppress the overridden control's behavior while its duration continues to elapse in simulation time. When the overriding effect ends, re-evaluate the remaining active controls: a suppressed effect resumes only if it still has duration remaining and is no longer overridden. An effect that expires while suppressed ends normally. For example, Fear with 5 seconds remaining overridden by a 2-second Stun resumes with 3 seconds remaining. Exceptions must be explicitly authored.
+
+Reapplication and overrides do not bypass enemy immunities, CC meters, stagger, or recovery protection. See [[Enemy Behavior]].
 
 ## Mark Target Progression
 
