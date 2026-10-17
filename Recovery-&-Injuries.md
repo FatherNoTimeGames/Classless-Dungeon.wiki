@@ -23,6 +23,10 @@ Resurrection restores a character during a run; Hub recovery treats a character 
 
 Downing preserves remaining Mana and Stamina, subject to applicable maximums. Normal regeneration of both resources pauses while downed and resumes after resurrection. Ordinary resurrection restores Health without adding Mana or Stamina; particular abilities can explicitly provide additional resource restoration. The restored Health amount and each resurrection ability's costs remain to be authored. [[Resources]] owns these resource rules.
 
+### Ongoing Effects from a Downed Source
+
+DoTs and HoTs already applied to other targets continue when the source goes down. Their durations, tick timing, ownership, and dynamic scaling remain unchanged. They generate no new threat for that source while downed; subsequent ticks resume normal threat generation after resurrection, without restoring cleared threat or banking threat from the downed interval. [[Status Stacking & Control]] owns this periodic-effect rule.
+
 ## Persistent Curses
 
 Some debuffs, such as curses, persist until removed. An appropriate ability can remove them in the dungeon or Hub. Triage provides a time-based alternative, with duration depending on the curse. Exact durations and treatment eligibility remain open. Eligible curse treatment can proceed concurrently with other treatment, as described below.
@@ -107,7 +111,7 @@ Upgrade costs/availability, authored curse durations, and treatment upgrades rem
 
 - Extend the named catalog beyond the two agreed initial entries while retaining equal selection weight and aiming for comparable practical severity. Test their magnitudes and the 50% per-value injury ceiling; decide a total concurrent-injury limit, if any. Duplicate injuries remain separate instances with additive penalties.
 - Resurrection ability roster and authored costs, restrictions, Health/resource restoration, and interruption behavior.
-- Behavior of temporary statuses on a downed target and ongoing effects owned by a downed source, including their threat generation.
+- Clarify persistent-curse exceptions to downed-target buff/debuff cleanup and the behavior of an aura provider going down. Source-owned DoT/HoT continuation and threat are settled above; minions and other source-owned effect types remain separate decisions.
 - Test the initial one-day minor-injury and two-day downed-recovery durations, unlimited patient capacity, and time-only routine treatment. Define upgrade costs/availability, curse-specific durations/eligibility, and treatment upgrades.
 - Major-injury escalation, limb loss/prosthetics, and party wipes: dedicated later discussions.
 - Engineering and the Tinkerer: explore a relationship analogous to [[Cartography]] and [[Hub Intel]] in a separate discussion; no ownership or progression structure is selected.

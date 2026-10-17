@@ -20,6 +20,14 @@ For example, if A has 3 Burn stacks and B has 2 on one enemy, another applicatio
 
 Each HoT tick uses the healer's current applicable stats and scaling modifiers. Buffs and debuffs affect active HoTs while present and expire normally rather than being snapshotted into the effect. This settles HoT scaling; HoT stacking and multi-source refresh behavior still need authoring. Other periodic effect types retain their authored scaling rules or remain open where unspecified.
 
+## Effects Owned by a Downed Source
+
+DoTs and HoTs already applied to other targets continue when their source enters the downed state. Source downing alone does not clear them. Their normal durations, tick schedules, ownership, attribution, and dynamic source scaling remain in effect.
+
+These effects generate no new threat for their source while that source is downed. After resurrection, subsequent ticks generate threat normally; no threat from the downed interval is accumulated or paid retroactively. Resurrection does not restore threat cleared on downing. See [[Threat & Targeting]].
+
+This rule concerns the source going down. Cleanup when the affected target goes down, persistent-curse exceptions, and aura-provider behavior are separate decisions in [[Recovery & Injuries]] and [[Open Questions]]. It does not select behavior for minions or other source-owned effect types.
+
 ## Stack-Consuming Abilities
 
 Default to consuming matching DoT stacks **from any source**, supporting cross-compatible builds and team combinations. Each ability must name the affected DoT or category and specify whether it consumes all matching stacks or a limited count. A limited-count ability also needs a selection rule across source groups.
